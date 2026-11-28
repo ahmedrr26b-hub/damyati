@@ -307,10 +307,9 @@ form.addEventListener("submit", async function(event){
   } catch (error) {
     console.error("Registration error:", error);
 
-    result.className = "error";
-    result.textContent =
-      "لم يتم إرسال الطلب. قد تكون هناك مشكلة في صلاحيات قاعدة البيانات أو قيمة حالة الطلب. برجاء إبلاغنا بالخطأ.";
-  }
+    result.className = "error"; 
+result.textContent =
+      "سبب الخطأ: " + error.message;
 
   result.style.display = "block";
   submitBtn.disabled = false;

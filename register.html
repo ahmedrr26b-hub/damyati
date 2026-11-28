@@ -3,22 +3,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174f52">
 <title>تسجيل المعارض والمصانع | دمياطي</title>
 
 <style>
-:root{
+:root {
   --petrol:#174f52;
-  --petrol-dark:#103b3e;
-  --petrol-light:#e7f0ee;
+  --dark:#103b3e;
+  --light:#e7f0ee;
   --beige:#e9d9c2;
   --cream:#faf7f1;
   --sand:#d5bd9c;
   --text:#293c3b;
   --muted:#7d8985;
   --line:#e8e1d6;
-  --danger:#a83c35;
-  --shadow:0 5px 20px rgba(16,59,62,.08);
 }
 *{box-sizing:border-box}
 body{
@@ -28,17 +27,16 @@ body{
   color:var(--text);
 }
 header{
-  background:rgba(255,255,255,.97);
+  background:white;
   padding:14px 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   border-bottom:3px double var(--sand);
-  box-shadow:0 3px 12px #103b3e12;
 }
 .logo{color:var(--petrol);font-size:25px;font-weight:900}
 .back{
-  background:var(--petrol-light);
+  background:var(--light);
   color:var(--petrol);
   text-decoration:none;
   padding:10px 15px;
@@ -46,13 +44,9 @@ header{
   font-size:14px;
   font-weight:bold;
 }
-.container{
-  max-width:700px;
-  margin:25px auto;
-  padding:0 14px 30px;
-}
-.welcome{
-  background:linear-gradient(125deg,var(--petrol-dark),var(--petrol));
+.container{max-width:680px;margin:25px auto;padding:0 14px 30px}
+.hero{
+  background:linear-gradient(125deg,var(--dark),var(--petrol));
   color:white;
   border:3px double var(--sand);
   border-radius:19px;
@@ -60,20 +54,15 @@ header{
   margin-bottom:17px;
   text-align:center;
 }
-.welcome h1{margin:0 0 10px;font-size:25px}
-.welcome p{margin:0;line-height:1.9;font-size:14px}
-.decoration{
-  color:var(--beige);
-  font-size:22px;
-  margin-top:13px;
-  letter-spacing:5px;
-}
+.hero h1{margin:0 0 10px;font-size:25px}
+.hero p{margin:0;line-height:1.9;font-size:14px}
+.decoration{color:var(--beige);font-size:22px;margin-top:13px;letter-spacing:5px}
 .card{
-  background:#fff;
+  background:white;
   border:1px solid var(--line);
   border-radius:17px;
   padding:22px;
-  box-shadow:var(--shadow);
+  box-shadow:0 5px 20px rgba(16,59,62,.08);
 }
 .section-title{
   color:var(--petrol);
@@ -84,13 +73,7 @@ header{
   padding-right:10px;
 }
 .section-title:first-child{margin-top:0}
-label{
-  display:block;
-  font-weight:bold;
-  font-size:14px;
-  margin:14px 0 7px;
-  color:var(--text);
-}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
 input,select,textarea{
   width:100%;
   padding:13px;
@@ -101,20 +84,12 @@ input,select,textarea{
   font-family:inherit;
   font-size:15px;
   outline:none;
-  margin-bottom:5px;
 }
 input:focus,select:focus,textarea:focus{
   border-color:var(--petrol);
-  background:white;
-  box-shadow:0 0 0 3px #e7f0ee;
+  box-shadow:0 0 0 3px var(--light);
 }
-textarea{
-  min-height:90px;
-  resize:vertical;
-  line-height:1.8;
-}
-input::placeholder,textarea::placeholder{color:#929b96}
-button{font-family:inherit;cursor:pointer}
+textarea{min-height:90px;resize:vertical;line-height:1.8}
 .submit{
   width:100%;
   background:var(--petrol);
@@ -125,37 +100,36 @@ button{font-family:inherit;cursor:pointer}
   font-size:17px;
   font-weight:bold;
   margin-top:22px;
+  cursor:pointer;
+  font-family:inherit;
 }
-.submit:hover{background:var(--petrol-dark)}
+.submit:hover{background:var(--dark)}
 .submit:disabled{opacity:.6;cursor:not-allowed}
 .notice{
-  background:var(--petrol-light);
+  background:var(--light);
   border:1px solid var(--sand);
   border-radius:12px;
   padding:14px;
   margin-top:18px;
   font-size:13px;
   line-height:1.9;
-  color:var(--petrol-dark);
+  color:var(--dark);
 }
 #result{
   display:none;
   margin-top:15px;
   padding:13px;
   border-radius:10px;
-  line-height:1.8;
+  line-height:1.9;
   font-size:14px;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
 }
-.success{display:block!important;background:var(--petrol-light);color:var(--petrol-dark)}
-.error{display:block!important;background:#f9e9e6;color:#a83c35}
-footer{
-  text-align:center;
-  color:var(--muted);
-  padding:10px 15px 25px;
-  font-size:13px;
-}
+#result.success{display:block;background:var(--light);color:var(--dark)}
+#result.error{display:block;background:#f9e9e6;color:#a83c35}
+footer{text-align:center;color:var(--muted);padding:10px 15px 25px;font-size:13px}
 @media(max-width:500px){
-  .welcome h1{font-size:21px}
+  .hero h1{font-size:21px}
   .card{padding:17px}
   .container{margin-top:15px}
 }
@@ -171,7 +145,7 @@ footer{
 
 <main class="container">
 
-<section class="welcome">
+<section class="hero">
   <h1>انضم إلى دمياطي</h1>
   <p>
     بوابتك إلى مجتمع الأثاث في دمياط.
@@ -182,18 +156,21 @@ footer{
 
 <section class="card">
 
-<h2 class="section-title">بيانات المعرض أو المصنع</h2>
-
 <form id="registerForm">
 
+<h2 class="section-title">بيانات المعرض أو المصنع</h2>
+
 <label for="name">اسم المعرض أو المصنع *</label>
-<input id="name" type="text" placeholder="اكتب الاسم التجاري" required>
+<input id="name" type="text" maxlength="150"
+placeholder="اكتب الاسم التجاري" required>
 
 <label for="owner">اسم صاحب المعرض أو المسؤول *</label>
-<input id="owner" type="text" placeholder="الاسم بالكامل" required>
+<input id="owner" type="text" maxlength="150"
+placeholder="الاسم بالكامل" required>
 
 <label for="phone">رقم الهاتف *</label>
-<input id="phone" type="tel" placeholder="01xxxxxxxxx" required>
+<input id="phone" type="tel" maxlength="20"
+placeholder="01xxxxxxxxx" required>
 
 <label for="type">نوع النشاط *</label>
 <select id="type" required>
@@ -208,39 +185,42 @@ footer{
 <label for="governorate">المحافظة *</label>
 <select id="governorate" required>
   <option value="">اختر المحافظة</option>
-  <option>دمياط</option>
-  <option>القاهرة</option>
-  <option>الجيزة</option>
-  <option>الإسكندرية</option>
-  <option>الدقهلية</option>
-  <option>الشرقية</option>
-  <option>بورسعيد</option>
-  <option>الغربية</option>
-  <option>المنوفية</option>
-  <option>القليوبية</option>
-  <option>كفر الشيخ</option>
-  <option>أخرى</option>
+  <option value="دمياط">دمياط</option>
+  <option value="القاهرة">القاهرة</option>
+  <option value="الجيزة">الجيزة</option>
+  <option value="الإسكندرية">الإسكندرية</option>
+  <option value="الدقهلية">الدقهلية</option>
+  <option value="الشرقية">الشرقية</option>
+  <option value="بورسعيد">بورسعيد</option>
+  <option value="الغربية">الغربية</option>
+  <option value="المنوفية">المنوفية</option>
+  <option value="القليوبية">القليوبية</option>
+  <option value="كفر الشيخ">كفر الشيخ</option>
+  <option value="أخرى">أخرى</option>
 </select>
 
 <label for="address">عنوان المعرض بالتفصيل *</label>
-<textarea id="address" placeholder="المدينة والمنطقة والشارع والعلامة المميزة" required></textarea>
+<textarea id="address" maxlength="500"
+placeholder="المدينة والمنطقة والشارع والعلامة المميزة" required></textarea>
 
 <h2 class="section-title">تفاصيل المنتجات</h2>
 
 <label for="products">أنواع الأثاث الذي تقدمه</label>
-<textarea id="products" placeholder="غرف نوم، سفرة، انتريهات، مطابخ..."></textarea>
+<textarea id="products" maxlength="1000"
+placeholder="غرف نوم، سفرة، انتريهات، مطابخ..."></textarea>
 
 <button class="submit" id="submitBtn" type="submit">
-  إرسال طلب التسجيل
+إرسال طلب التسجيل
 </button>
 
 </form>
 
-<div id="result" role="status"></div>
+<div id="result" role="status" aria-live="polite"></div>
 
 <div class="notice">
-  التسجيل في دمياطي يتيح تقديم بيانات المعرض للمراجعة.
-  صفة «معتمد من دمياطي» تُمنح بشكل منفصل بعد اجتياز فحص الجودة.
+<strong>ملحوظة:</strong>
+التسجيل يتيح تقديم بيانات النشاط للمراجعة.
+صفة «معتمد من دمياطي» تُمنح بشكل منفصل بعد اجتياز فحص الجودة.
 </div>
 
 </section>
@@ -251,23 +231,41 @@ footer{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+(function(){
+
+"use strict";
+
+const SUPABASE_URL =
+"https://lytlefegtvcjgfvfbwnu.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+
+const form = document.getElementById("registerForm");
+const result = document.getElementById("result");
+const submitBtn = document.getElementById("submitBtn");
+
+function showMessage(message,type){
+  result.className = type;
+  result.textContent = message;
+  result.style.display = "block";
+}
+
+if(!window.supabase){
+  showMessage("تعذر تحميل خدمة التسجيل. تحقق من الإنترنت وأعد تحميل الصفحة.","error");
+  return;
+}
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const form = document.getElementById("registerForm");
-const result = document.getElementById("result");
-const submitBtn = document.getElementById("submitBtn");
+form.addEventListener("submit",async function(event){
 
-form.addEventListener("submit", async function(event){
   event.preventDefault();
 
-  result.style.display = "none";
-  result.className = "";
+  if(!form.reportValidity()) return;
 
   const businessName = document.getElementById("name").value.trim();
   const owner = document.getElementById("owner").value.trim();
@@ -290,31 +288,49 @@ form.addEventListener("submit", async function(event){
 
   submitBtn.disabled = true;
   submitBtn.textContent = "جارٍ إرسال الطلب...";
+  result.style.display = "none";
 
-  try {
-    const { error } = await db
+  try{
+
+    const {data,error} = await db
       .from("showroom_requests")
-      .insert([record]);
+      .insert([record])
+      .select("id,created_at,status")
+      .single();
 
-    if (error) throw error;
+    if(error) throw error;
 
-    result.className = "success";
-    result.textContent =
-      "تم إرسال طلب التسجيل بنجاح. طلبك الآن قيد المراجعة.";
+    if(!data || !data.id){
+      throw new Error("لم يتم التأكد من حفظ الطلب.");
+    }
+
+    showMessage(
+      "تم حفظ طلب التسجيل بنجاح.\n" +
+      "رقم الطلب: " + data.id + "\n" +
+      "حالة الطلب: قيد المراجعة.",
+      "success"
+    );
 
     form.reset();
+    submitBtn.textContent = "تم إرسال الطلب";
 
-  } catch (error) {
-    console.error("Registration error:", error);
+  }catch(error){
 
-    result.className = "error"; 
-result.textContent =
-      "سبب الخطأ: " + error.message;
+    console.error("DAMYATI registration error:",error);
 
-  result.style.display = "block";
-  submitBtn.disabled = false;
-  submitBtn.textContent = "إرسال طلب التسجيل";
+    showMessage(
+      "تعذر حفظ طلب التسجيل.\n" +
+      "سبب الخطأ: " + (error.message || "خطأ غير معروف"),
+      "error"
+    );
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "إرسال طلب التسجيل";
+  }
+
 });
+
+})();
 </script>
 
 </body>

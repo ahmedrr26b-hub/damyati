@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -55,10 +56,25 @@ const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// السماح فقط بصفحات التحويل المحددة
+const params = new URLSearchParams(window.location.search);
+const requestedPage = params.get("next");
+
+const allowedPages = ["admin.html", "market.html"];
+
+const destination = allowedPages.includes(requestedPage)
+  ? requestedPage
+  : "market.html";
+
 async function login() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.textContent = "اكتب البريد الإلكتروني وكلمة المرور";
+    return;
+  }
 
   message.textContent = "جارٍ تسجيل الدخول...";
 
@@ -72,7 +88,7 @@ async function login() {
     return;
   }
 
-  window.location.href = "market.html";
+  window.location.href = destination;
 }
 </script>
 

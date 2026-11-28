@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة دمياطي الملكية</title>
-
+<title>DAMYATI ROYAL CONTROL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -12,282 +12,106 @@
   --dark:#103b3e;
   --petrol:#174f52;
   --gold:#c5a467;
-  --gold-light:#e8d5ad;
   --cream:#faf7f1;
-  --white:#fff;
   --text:#243b3c;
   --muted:#788786;
   --border:#e8e1d5;
 }
-
-* {
-  box-sizing:border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--cream);color:var(--text)}
+button{font-family:inherit;cursor:pointer}
+#loading,#denied{
+  min-height:100vh;background:var(--dark);color:white;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:20px
 }
-
-body {
-  margin:0;
-  font-family:Arial,Tahoma,sans-serif;
-  background:var(--cream);
-  color:var(--text);
-}
-
-button {
-  font-family:inherit;
-  cursor:pointer;
-}
-
-#loading {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:var(--gold-light);
-  background:var(--dark);
-  font-size:18px;
-  padding:20px;
-}
-
-#denied {
-  display:none;
-  min-height:100vh;
-  background:var(--dark);
-  color:white;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-}
-
-.denied-box {
-  max-width:400px;
-}
-
-.denied-box .crown {
-  font-size:55px;
-  color:var(--gold);
-}
-
-.denied-box button {
-  background:var(--gold);
-  color:var(--dark);
-  border:0;
-  border-radius:10px;
-  padding:13px 25px;
-  font-weight:bold;
-  margin-top:15px;
-}
-
-#dashboard {
-  display:none;
-}
-
-.header {
+#denied{display:none}
+#dashboard{display:none}
+.header{
   background:linear-gradient(135deg,var(--dark),var(--petrol));
-  color:white;
-  padding:25px 18px 30px;
-  border-bottom:4px solid var(--gold);
+  color:white;padding:25px 18px 30px;border-bottom:4px solid var(--gold)
 }
-
-.header-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  max-width:1100px;
-  margin:auto;
+.header-top,.welcome{max-width:1100px;margin:auto}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:53px;height:53px;border:2px solid var(--gold);
+  border-radius:15px;display:flex;align-items:center;
+  justify-content:center;font-size:27px;color:#e8d5ad
 }
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
+.brand h1{margin:0;font-size:23px;color:#e8d5ad}
+.brand small{display:block;margin-top:5px;color:#d9c9a9;font-size:10px;letter-spacing:2px}
+.logout{
+  border:1px solid var(--gold);background:transparent;color:#e8d5ad;
+  border-radius:9px;padding:10px 13px
 }
-
-.logo {
-  width:53px;
-  height:53px;
-  border:2px solid var(--gold);
-  border-radius:15px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:27px;
-  color:var(--gold-light);
+.welcome{margin-top:30px}
+.welcome h2{margin:0 0 8px;color:#e8d5ad}
+.welcome p{margin:0;color:#d9e4df;font-size:14px}
+.container{max-width:1100px;margin:25px auto;padding:0 15px 40px}
+.section-title{
+  font-size:18px;color:var(--dark);margin:28px 0 15px;
+  padding-right:11px;border-right:4px solid var(--gold)
 }
-
-.brand h1 {
-  margin:0;
-  font-size:23px;
-  color:var(--gold-light);
-  letter-spacing:1px;
+.admin-info{
+  background:white;border:1px solid var(--border);border-radius:14px;
+  padding:16px;display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap
 }
-
-.brand small {
-  display:block;
-  margin-top:5px;
-  color:#d9c9a9;
-  font-size:10px;
-  letter-spacing:2px;
+.admin-info strong{color:var(--dark)}
+.admin-info small{display:block;color:var(--muted);margin-top:6px;direction:ltr;font-size:11px}
+.verified{color:#287b51;background:#e9f5ed;padding:7px 12px;border-radius:20px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{
+  background:white;border:1px solid var(--border);border-radius:15px;
+  padding:18px 14px;min-height:145px;
+  box-shadow:0 3px 12px rgba(20,50,45,.04)
 }
-
-.logout {
-  border:1px solid var(--gold);
-  background:transparent;
-  color:var(--gold-light);
-  border-radius:9px;
-  padding:10px 13px;
-  font-size:12px;
+.card-icon{
+  width:43px;height:43px;border-radius:12px;background:#f5eddf;
+  color:#98743b;font-size:22px;display:flex;align-items:center;
+  justify-content:center;margin-bottom:12px
 }
-
-.welcome {
-  max-width:1100px;
-  margin:30px auto 0;
+.card h3{margin:0 0 7px;font-size:15px;color:var(--dark)}
+.card p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.card-status{display:inline-block;margin-top:10px;color:#8b6c37;background:#f8f0df;border-radius:20px;padding:5px 9px;font-size:10px}
+.requests-box{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:15px;margin-top:15px
 }
-
-.welcome h2 {
-  margin:0 0 8px;
-  font-size:25px;
-  color:var(--gold-light);
+.request{
+  border:1px solid var(--border);border-radius:12px;
+  padding:15px;margin-bottom:12px;background:#fffdfa
 }
-
-.welcome p {
-  margin:0;
-  color:#d9e4df;
-  font-size:14px;
+.request:last-child{margin-bottom:0}
+.request h4{margin:0 0 12px;color:var(--dark);font-size:17px}
+.request p{font-size:13px;line-height:1.8;margin:5px 0;color:var(--text);overflow-wrap:anywhere}
+.request strong{color:var(--petrol)}
+.request-status{
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  background:#f8f0df;color:#8b6c37;font-size:12px;margin:8px 0
 }
-
-.container {
-  max-width:1100px;
-  margin:25px auto;
-  padding:0 15px 40px;
+.request-actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.action{
+  border:0;border-radius:8px;padding:10px 16px;
+  font-weight:bold;font-size:12px
 }
-
-.section-title {
-  font-size:18px;
-  color:var(--dark);
-  margin:28px 0 15px;
-  padding-right:11px;
-  border-right:4px solid var(--gold);
+.accept{background:#e5f3e9;color:#216b3d}
+.reject{background:#fae9e7;color:#a33730}
+.refresh{background:var(--petrol);color:white;border:0;border-radius:9px;padding:10px 15px}
+.empty,.message{
+  padding:20px;text-align:center;color:var(--muted);
+  background:#faf7f1;border-radius:10px;font-size:13px;line-height:1.8
 }
-
-.admin-info {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
+.error{color:#a33730;background:#fff0ee}
+.notice{
+  margin-top:22px;padding:15px;border:1px solid #e7d5ae;
+  border-radius:12px;background:#fffaf0;color:#745a2d;
+  font-size:12px;line-height:1.8
 }
-
-.admin-info strong {
-  color:var(--dark);
-}
-
-.admin-info small {
-  display:block;
-  color:var(--muted);
-  margin-top:6px;
-  direction:ltr;
-  text-align:right;
-  font-size:11px;
-}
-
-.verified {
-  color:#287b51;
-  background:#e9f5ed;
-  padding:7px 12px;
-  border-radius:20px;
-  font-size:12px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:18px 14px;
-  min-height:145px;
-  box-shadow:0 3px 12px rgba(20,50,45,.04);
-}
-
-.card-icon {
-  width:43px;
-  height:43px;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#f5eddf;
-  color:#98743b;
-  font-size:22px;
-  margin-bottom:12px;
-}
-
-.card h3 {
-  margin:0 0 7px;
-  font-size:15px;
-  color:var(--dark);
-}
-
-.card p {
-  margin:0;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-}
-
-.card-status {
-  display:inline-block;
-  margin-top:10px;
-  color:#8b6c37;
-  background:#f8f0df;
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:10px;
-}
-
-.notice {
-  margin-top:22px;
-  padding:15px;
-  border:1px solid #e7d5ae;
-  border-radius:12px;
-  background:#fffaf0;
-  color:#745a2d;
-  font-size:12px;
-  line-height:1.8;
-}
-
-.footer {
-  text-align:center;
-  color:#9a927f;
-  font-size:11px;
-  padding:25px 10px;
-}
-
-@media(min-width:650px) {
-  .grid {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
-}
-
-@media(max-width:360px) {
-  .brand h1 {
-    font-size:19px;
-  }
-
-  .logout {
-    padding:8px;
-  }
-}
+.footer{text-align:center;color:#9a927f;font-size:11px;padding:25px 10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.brand h1{font-size:19px}.logout{padding:8px}}
 </style>
 </head>
 
@@ -301,12 +125,10 @@ button {
 </div>
 
 <div id="denied">
-  <div class="denied-box">
-    <div class="crown">♛</div>
+  <div>
+    <div style="font-size:55px;color:#c5a467">♛</div>
     <h2>الدخول غير مسموح</h2>
-    <p id="deniedMessage">
-      هذا الحساب ليس لديه صلاحية دخول لوحة إدارة دمياطي.
-    </p>
+    <p id="deniedMessage">هذا الحساب ليس لديه صلاحية الإدارة.</p>
     <button onclick="goLogin()">العودة لتسجيل الدخول</button>
   </div>
 </div>
@@ -314,7 +136,6 @@ button {
 <div id="dashboard">
 
 <header class="header">
-
   <div class="header-top">
     <div class="brand">
       <div class="logo">♛</div>
@@ -323,23 +144,18 @@ button {
         <small>ROYAL ADMINISTRATION</small>
       </div>
     </div>
-
-    <button class="logout" onclick="logout()">
-      تسجيل الخروج
-    </button>
+    <button class="logout" onclick="logout()">تسجيل الخروج</button>
   </div>
 
   <div class="welcome">
     <h2>مرحباً بك في إدارة دمياطي</h2>
     <p>مركز التحكم الرئيسي في منصة دمياطي للأثاث</p>
   </div>
-
 </header>
 
 <main class="container">
 
   <h3 class="section-title">بيانات المدير العام</h3>
-
   <div class="admin-info">
     <div>
       <strong>المدير العام</strong>
@@ -349,131 +165,47 @@ button {
   </div>
 
   <h3 class="section-title">إدارة المنصة</h3>
-
   <div class="grid">
+    <div class="card"><div class="card-icon">♙</div><h3>إدارة الأعضاء</h3><p>مراجعة الحسابات وإدارة العضويات والحظر.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">▤</div><h3>إدارة المنشورات</h3><p>مراجعة المحتوى وحذف المنشورات المخالفة.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">♧</div><h3>طلبات المعارض</h3><p>مراجعة طلبات التسجيل والقبول والرفض.</p><span class="card-status">مرتبط بقاعدة البيانات</span></div>
+    <div class="card"><div class="card-icon">♜</div><h3>المعارض المعتمدة</h3><p>اعتماد المعارض ومراجعة حالة الاعتماد.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">🚚</div><h3>شركات الشحن</h3><p>إدارة شركات الشحن وبياناتها وطلبات الانضمام.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">⚑</div><h3>الشكاوى والبلاغات</h3><p>متابعة البلاغات ومراجعة المخالفات.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">◈</div><h3>إدارة الإعلانات</h3><p>إنشاء الإعلانات وتحديد أماكن عرضها ومدتها.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">♕</div><h3>الرعاة والشركاء</h3><p>إدارة الرعاة والاتفاقيات التجارية.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">★</div><h3>العروض المميزة</h3><p>إدارة المعارض والمنتجات المميزة.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">▥</div><h3>الإحصائيات</h3><p>متابعة نمو الأعضاء والمنشورات والمعارض.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">⚙</div><h3>إعدادات الموقع</h3><p>إدارة إعدادات المنصة ووضع الصيانة.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">♧</div><h3>جودة الأثاث</h3><p>إدارة معايير الجودة ومراجعة المنتجات.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">◉</div><h3>التقارير المالية</h3><p>متابعة الإعلانات والإيرادات والعمولات.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">♧</div><h3>إدارة المشرفين</h3><p>إضافة مشرفين وتحديد صلاحياتهم.</p><span class="card-status">بانتظار الربط</span></div>
+    <div class="card"><div class="card-icon">⛨</div><h3>سجل العمليات</h3><p>متابعة عمليات الإدارة والتعديلات والحذف.</p><span class="card-status">بانتظار الربط</span></div>
+  </div>
 
-    <div class="card">
-      <div class="card-icon">♙</div>
-      <h3>إدارة الأعضاء</h3>
-      <p>مراجعة الحسابات وإدارة العضويات والحظر.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
+  <h3 class="section-title">♧ طلبات انضمام المعارض</h3>
 
-    <div class="card">
-      <div class="card-icon">▤</div>
-      <h3>إدارة المنشورات</h3>
-      <p>مراجعة المحتوى وحذف المنشورات المخالفة.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <p style="font-size:13px;color:#788786">طلبات التسجيل الواردة إلى منصة دمياطي</p>
+    <button class="refresh" onclick="loadRequests()">↻ تحديث الطلبات</button>
+  </div>
 
-    <div class="card">
-      <div class="card-icon">♧</div>
-      <h3>طلبات المعارض</h3>
-      <p>مراجعة طلبات التسجيل والقبول والرفض.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">♜</div>
-      <h3>المعارض المعتمدة</h3>
-      <p>اعتماد المعارض ومراجعة حالة الاعتماد.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🚚</div>
-      <h3>شركات الشحن</h3>
-      <p>إدارة شركات الشحن وبياناتها وطلبات الانضمام.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⚑</div>
-      <h3>الشكاوى والبلاغات</h3>
-      <p>متابعة البلاغات ومراجعة المخالفات.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">◈</div>
-      <h3>إدارة الإعلانات</h3>
-      <p>إنشاء الإعلانات وتحديد أماكن عرضها ومدتها.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">♕</div>
-      <h3>الرعاة والشركاء</h3>
-      <p>إدارة الرعاة والاتفاقيات التجارية.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">★</div>
-      <h3>العروض المميزة</h3>
-      <p>إدارة المعارض والمنتجات المميزة.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">▥</div>
-      <h3>الإحصائيات</h3>
-      <p>متابعة نمو الأعضاء والمنشورات والمعارض.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⚙</div>
-      <h3>إعدادات الموقع</h3>
-      <p>إدارة إعدادات المنصة ووضع الصيانة.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">♧</div>
-      <h3>جودة الأثاث</h3>
-      <p>إدارة معايير الجودة ومراجعة المنتجات.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">◉</div>
-      <h3>التقارير المالية</h3>
-      <p>متابعة الإعلانات والإيرادات والعمولات.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">♧</div>
-      <h3>إدارة المشرفين</h3>
-      <p>إضافة مشرفين وتحديد صلاحياتهم.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⛨</div>
-      <h3>سجل العمليات</h3>
-      <p>متابعة عمليات الإدارة والتعديلات والحذف.</p>
-      <span class="card-status">بانتظار الربط</span>
-    </div>
-
+  <div class="requests-box">
+    <div id="requestsMessage" class="message">جاري تحميل الطلبات...</div>
+    <div id="requestsList"></div>
   </div>
 
   <div class="notice">
     <strong>تنبيه أمني:</strong>
-    هذه لوحة الإدارة الأساسية. الأقسام المعروضة تحتاج إلى ربط
-    آمن بقاعدة البيانات والخدمات الإدارية قبل تنفيذ أي حذف أو
-    حظر أو تعديل. لا يتم تنفيذ هذه العمليات من هذه النسخة.
+    عمليات إدارة الطلبات متاحة للمدير المسجل فقط وفق سياسات قاعدة البيانات.
+    بقية أقسام الإدارة ما زالت تحتاج إلى ربط مستقل.
   </div>
 
 </main>
 
 <footer class="footer">
-  DAMYATI © 2026
-  <br>
-  جميع الحقوق محفوظة
+  DAMYATI © 2026<br>جميع الحقوق محفوظة
 </footer>
-
 </div>
 
 <script>
@@ -495,9 +227,7 @@ function showDenied(message) {
   document.getElementById("loading").style.display = "none";
   document.getElementById("dashboard").style.display = "none";
   document.getElementById("denied").style.display = "flex";
-
-  document.getElementById("deniedMessage").textContent =
-    message;
+  document.getElementById("deniedMessage").textContent = message;
 }
 
 function goLogin() {
@@ -506,62 +236,166 @@ function goLogin() {
 
 async function checkAdmin() {
   try {
-    const { data: sessionData, error: sessionError } =
+    const {data:sessionData,error:sessionError} =
       await db.auth.getSession();
 
-    if (sessionError) {
-      throw sessionError;
-    }
+    if(sessionError) throw sessionError;
 
     const user = sessionData.session?.user;
 
-    if (!user) {
+    if(!user) {
       showDenied("سجل الدخول بحسابك أولاً.");
       return;
     }
 
-    if (user.id !== ADMIN_ID) {
+    if(user.id !== ADMIN_ID) {
       showDenied("هذا الحساب غير مصرح له بدخول لوحة المدير العام.");
       return;
     }
 
-    const { data, error } = await db
+    const {data,error} = await db
       .from("admin_users")
       .select("user_id")
-      .eq("user_id", user.id)
+      .eq("user_id",user.id)
       .maybeSingle();
 
-    if (error) {
-      throw error;
-    }
+    if(error) throw error;
 
-    if (!data) {
+    if(!data) {
       showDenied("لم يتم العثور على صلاحية الإدارة لهذا الحساب.");
       return;
     }
 
-    document.getElementById("adminId").textContent =
-      user.id;
-
+    document.getElementById("adminId").textContent = user.id;
     document.getElementById("loading").style.display = "none";
-    document.getElementById("denied").style.display = "none";
     document.getElementById("dashboard").style.display = "block";
 
-  } catch (error) {
-    showDenied(
-      "تعذر التحقق من صلاحيات الإدارة: " + error.message
-    );
+    await loadRequests();
+
+  } catch(error) {
+    showDenied("تعذر التحقق من الصلاحيات: " + error.message);
   }
 }
 
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
+function statusLabel(status) {
+  if(status === "pending") return "قيد المراجعة";
+  if(status === "approved") return "تم القبول";
+  if(status === "rejected") return "مرفوض";
+  return status || "غير محدد";
+}
+
+async function loadRequests() {
+  const message = document.getElementById("requestsMessage");
+  const list = document.getElementById("requestsList");
+
+  message.style.display = "block";
+  message.className = "message";
+  message.textContent = "جاري تحميل الطلبات...";
+  list.innerHTML = "";
+
+  const {data,error} = await db
+    .from("showroom_requests")
+    .select("id,created_at,owner_name,phone,governorate,address,furniture_type,status")
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    message.className = "message error";
+    message.textContent = "تعذر تحميل الطلبات: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0) {
+    message.textContent = "لا توجد طلبات معارض حالياً. ستظهر الطلبات الجديدة هنا تلقائياً.";
+    return;
+  }
+
+  message.style.display = "none";
+
+  data.forEach(function(request) {
+    const item = document.createElement("div");
+    item.className = "request";
+
+    const date = request.created_at
+      ? new Date(request.created_at).toLocaleString("ar-EG")
+      : "غير محدد";
+
+    const isPending = request.status === "pending";
+
+    item.innerHTML = `
+      <h4>طلب معرض جديد</h4>
+      <p><strong>اسم المسؤول:</strong> ${escapeHTML(request.owner_name)}</p>
+      <p><strong>رقم الهاتف:</strong> ${escapeHTML(request.phone)}</p>
+      <p><strong>المحافظة:</strong> ${escapeHTML(request.governorate)}</p>
+      <p><strong>العنوان:</strong> ${escapeHTML(request.address)}</p>
+      <p><strong>نوع الأثاث:</strong> ${escapeHTML(request.furniture_type)}</p>
+      <p><strong>تاريخ الطلب:</strong> ${escapeHTML(date)}</p>
+      <span class="request-status">${escapeHTML(statusLabel(request.status))}</span>
+      ${isPending ? `
+        <div class="request-actions">
+          <button class="action accept" data-action="approved">قبول الطلب</button>
+          <button class="action reject" data-action="rejected">رفض الطلب</button>
+        </div>
+      ` : ""}
+    `;
+
+    if(isPending) {
+      item.querySelectorAll("[data-action]").forEach(function(button) {
+        button.addEventListener("click",function() {
+          updateRequest(request.id,button.dataset.action);
+        });
+      });
+    }
+
+    list.appendChild(item);
+  });
+}
+
+async function updateRequest(id,newStatus) {
+  const label = newStatus === "approved" ? "قبول" : "رفض";
+
+  if(!confirm("هل أنت متأكد من " + label + " هذا الطلب؟")) {
+    return;
+  }
+
+  const {data,error} = await db
+    .from("showroom_requests")
+    .update({status:newStatus})
+    .eq("id",id)
+    .select("id,status")
+    .maybeSingle();
+
+  if(error) {
+    alert("تعذر تحديث الطلب: " + error.message);
+    return;
+  }
+
+  if(!data) {
+    alert("لم يتم تحديث الطلب. تحقق من صلاحيات قاعدة البيانات.");
+    return;
+  }
+
+  alert("تم تحديث حالة الطلب بنجاح.");
+  await loadRequests();
+}
+
 async function logout() {
-  const confirmed = confirm("هل تريد تسجيل الخروج من إدارة دمياطي؟");
+  if(!confirm("هل تريد تسجيل الخروج من إدارة دمياطي؟")) return;
 
-  if (!confirmed) return;
+  const {error} = await db.auth.signOut();
 
-  const { error } = await db.auth.signOut();
-
-  if (error) {
+  if(error) {
     alert("تعذر تسجيل الخروج: " + error.message);
     return;
   }

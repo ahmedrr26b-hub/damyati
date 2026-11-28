@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,405 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAMYATI ROYAL CONTROL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --dark:#103b3e;
-  --petrol:#174f52;
-  --gold:#c5a467;
-  --cream:#faf7f1;
-  --text:#243b3c;
-  --muted:#788786;
-  --border:#e8e1d5;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--cream);color:var(--text)}
-button{font-family:inherit;cursor:pointer}
-#loading,#denied{
-  min-height:100vh;background:var(--dark);color:white;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:20px
-}
-#denied{display:none}
-#dashboard{display:none}
-.header{
-  background:linear-gradient(135deg,var(--dark),var(--petrol));
-  color:white;padding:25px 18px 30px;border-bottom:4px solid var(--gold)
-}
-.header-top,.welcome{max-width:1100px;margin:auto}
-.header-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-  width:53px;height:53px;border:2px solid var(--gold);
-  border-radius:15px;display:flex;align-items:center;
-  justify-content:center;font-size:27px;color:#e8d5ad
-}
-.brand h1{margin:0;font-size:23px;color:#e8d5ad}
-.brand small{display:block;margin-top:5px;color:#d9c9a9;font-size:10px;letter-spacing:2px}
-.logout{
-  border:1px solid var(--gold);background:transparent;color:#e8d5ad;
-  border-radius:9px;padding:10px 13px
-}
-.welcome{margin-top:30px}
-.welcome h2{margin:0 0 8px;color:#e8d5ad}
-.welcome p{margin:0;color:#d9e4df;font-size:14px}
-.container{max-width:1100px;margin:25px auto;padding:0 15px 40px}
-.section-title{
-  font-size:18px;color:var(--dark);margin:28px 0 15px;
-  padding-right:11px;border-right:4px solid var(--gold)
-}
-.admin-info{
-  background:white;border:1px solid var(--border);border-radius:14px;
-  padding:16px;display:flex;justify-content:space-between;
-  align-items:center;gap:10px;flex-wrap:wrap
-}
-.admin-info strong{color:var(--dark)}
-.admin-info small{display:block;color:var(--muted);margin-top:6px;direction:ltr;font-size:11px}
-.verified{color:#287b51;background:#e9f5ed;padding:7px 12px;border-radius:20px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{
-  background:white;border:1px solid var(--border);border-radius:15px;
-  padding:18px 14px;min-height:145px;
-  box-shadow:0 3px 12px rgba(20,50,45,.04)
-}
-.card-icon{
-  width:43px;height:43px;border-radius:12px;background:#f5eddf;
-  color:#98743b;font-size:22px;display:flex;align-items:center;
-  justify-content:center;margin-bottom:12px
-}
-.card h3{margin:0 0 7px;font-size:15px;color:var(--dark)}
-.card p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
-.card-status{display:inline-block;margin-top:10px;color:#8b6c37;background:#f8f0df;border-radius:20px;padding:5px 9px;font-size:10px}
-.requests-box{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;padding:15px;margin-top:15px
-}
-.request{
-  border:1px solid var(--border);border-radius:12px;
-  padding:15px;margin-bottom:12px;background:#fffdfa
-}
-.request:last-child{margin-bottom:0}
-.request h4{margin:0 0 12px;color:var(--dark);font-size:17px}
-.request p{font-size:13px;line-height:1.8;margin:5px 0;color:var(--text);overflow-wrap:anywhere}
-.request strong{color:var(--petrol)}
-.request-status{
-  display:inline-block;padding:6px 10px;border-radius:20px;
-  background:#f8f0df;color:#8b6c37;font-size:12px;margin:8px 0
-}
-.request-actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
-.action{
-  border:0;border-radius:8px;padding:10px 16px;
-  font-weight:bold;font-size:12px
-}
-.accept{background:#e5f3e9;color:#216b3d}
-.reject{background:#fae9e7;color:#a33730}
-.refresh{background:var(--petrol);color:white;border:0;border-radius:9px;padding:10px 15px}
-.empty,.message{
-  padding:20px;text-align:center;color:var(--muted);
-  background:#faf7f1;border-radius:10px;font-size:13px;line-height:1.8
-}
-.error{color:#a33730;background:#fff0ee}
-.notice{
-  margin-top:22px;padding:15px;border:1px solid #e7d5ae;
-  border-radius:12px;background:#fffaf0;color:#745a2d;
-  font-size:12px;line-height:1.8
-}
-.footer{text-align:center;color:#9a927f;font-size:11px;padding:25px 10px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:360px){.brand h1{font-size:19px}.logout{padding:8px}}
+:root{--dark:#103b3e;--petrol:#174f52;--gold:#c5a467;--cream:#faf7f1;--text:#243b3c;--muted:#788786;--border:#e8e1d5;--red:#a33730;--green:#216b3d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--cream);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+#loading,#denied{min-height:100vh;background:var(--dark);color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}#denied{display:none}#dashboard{display:none}
+.header{background:linear-gradient(135deg,var(--dark),var(--petrol));color:white;padding:22px 16px 26px;border-bottom:4px solid var(--gold)}.header-top,.welcome{max-width:1200px;margin:auto}.header-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border:2px solid var(--gold);border-radius:15px;display:grid;place-items:center;font-size:27px;color:#e8d5ad}.brand h1{margin:0;font-size:23px;color:#e8d5ad}.brand small{display:block;margin-top:5px;color:#d9c9a9;font-size:10px;letter-spacing:2px}.logout{border:1px solid var(--gold);background:transparent;color:#e8d5ad;border-radius:9px;padding:10px 13px}.welcome{margin-top:24px}.welcome h2{margin:0 0 8px;color:#e8d5ad}.welcome p{margin:0;color:#d9e4df;font-size:14px}
+.container{max-width:1200px;margin:22px auto;padding:0 14px 40px}.admin-info{background:white;border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.admin-info small{display:block;color:var(--muted);margin-top:6px;direction:ltr;font-size:11px}.verified{color:var(--green);background:#e9f5ed;padding:7px 12px;border-radius:20px;font-size:12px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:0;background:var(--cream);z-index:5}.nav button{white-space:nowrap;border:1px solid var(--border);background:white;color:var(--dark);border-radius:9px;padding:10px 13px;font-size:13px}.nav button.active{background:var(--petrol);color:white;border-color:var(--petrol)}
+.panel{display:none}.panel.active{display:block}.section-title{font-size:18px;color:var(--dark);margin:22px 0 14px;padding-right:11px;border-right:4px solid var(--gold)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:16px}.stat b{font-size:25px;color:var(--petrol);display:block;margin-bottom:5px}.stat span{font-size:12px;color:var(--muted)}
+.box{background:white;border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px}.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:170px}.field,input,textarea,select{border:1px solid var(--border);border-radius:9px;padding:10px;background:white;color:var(--text);width:100%}.field{margin:7px 0}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:12px;background:var(--petrol);color:white}.btn.gold{background:#f5eddf;color:#785b2c}.btn.red{background:#fae9e7;color:var(--red)}.btn.green{background:#e5f3e9;color:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}.message,.empty{padding:18px;text-align:center;color:var(--muted);background:#faf7f1;border-radius:10px;font-size:13px;line-height:1.8}.error{color:var(--red);background:#fff0ee}.item{border:1px solid var(--border);border-radius:12px;padding:13px;margin:10px 0;background:#fffdfa;overflow-wrap:anywhere}.item h4{margin:0 0 9px;color:var(--dark)}.item p{font-size:13px;line-height:1.7;margin:5px 0}.muted{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{display:inline-block;padding:5px 9px;border-radius:18px;background:#f8f0df;color:#8b6c37;font-size:11px;margin-top:7px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;padding:18px;overflow:auto}.modal-card{max-width:520px;margin:7vh auto;background:white;border-radius:15px;padding:18px}.modal-card h3{color:var(--dark);margin-top:0}.close{float:left;background:#eee;color:#333}.footer{text-align:center;color:#9a927f;font-size:11px;padding:25px 10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:360px){.brand h1{font-size:19px}.logout{padding:8px}}
 </style>
 </head>
-
 <body>
-
-<div id="loading">
-  <div>
-    <div style="font-size:45px;color:#e8d5ad">♛</div>
-    جاري التحقق من صلاحيات الإدارة...
-  </div>
-</div>
-
-<div id="denied">
-  <div>
-    <div style="font-size:55px;color:#c5a467">♛</div>
-    <h2>الدخول غير مسموح</h2>
-    <p id="deniedMessage">هذا الحساب ليس لديه صلاحية الإدارة.</p>
-    <button onclick="goLogin()">العودة لتسجيل الدخول</button>
-  </div>
-</div>
-
+<div id="loading"><div><div style="font-size:45px;color:#e8d5ad">♛</div>جاري التحقق من صلاحيات الإدارة...</div></div>
+<div id="denied"><div><div style="font-size:55px;color:#c5a467">♛</div><h2>الدخول غير مسموح</h2><p id="deniedMessage">هذا الحساب ليس لديه صلاحية الإدارة.</p><button class="btn" onclick="goLogin()">العودة لتسجيل الدخول</button></div></div>
 <div id="dashboard">
-
-<header class="header">
-  <div class="header-top">
-    <div class="brand">
-      <div class="logo">♛</div>
-      <div>
-        <h1>DAMYATI</h1>
-        <small>ROYAL ADMINISTRATION</small>
-      </div>
-    </div>
-    <button class="logout" onclick="logout()">تسجيل الخروج</button>
-  </div>
-
-  <div class="welcome">
-    <h2>مرحباً بك في إدارة دمياطي</h2>
-    <p>مركز التحكم الرئيسي في منصة دمياطي للأثاث</p>
-  </div>
-</header>
-
+<header class="header"><div class="header-top"><div class="brand"><div class="logo">♛</div><div><h1>DAMYATI</h1><small>ROYAL ADMINISTRATION</small></div></div><button class="logout" onclick="logout()">تسجيل الخروج</button></div><div class="welcome"><h2>مرحباً بك في إدارة دمياطي</h2><p>مركز التحكم الرئيسي في منصة دمياطي للأثاث</p></div></header>
 <main class="container">
-
-  <h3 class="section-title">بيانات المدير العام</h3>
-  <div class="admin-info">
-    <div>
-      <strong>المدير العام</strong>
-      <small id="adminId"></small>
-    </div>
-    <span class="verified">✓ تم التحقق من الصلاحية</span>
-  </div>
-
-  <h3 class="section-title">إدارة المنصة</h3>
-  <div class="grid">
-    <div class="card"><div class="card-icon">♙</div><h3>إدارة الأعضاء</h3><p>مراجعة الحسابات وإدارة العضويات والحظر.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">▤</div><h3>إدارة المنشورات</h3><p>مراجعة المحتوى وحذف المنشورات المخالفة.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">♧</div><h3>طلبات المعارض</h3><p>مراجعة طلبات التسجيل والقبول والرفض.</p><span class="card-status">مرتبط بقاعدة البيانات</span></div>
-    <div class="card"><div class="card-icon">♜</div><h3>المعارض المعتمدة</h3><p>اعتماد المعارض ومراجعة حالة الاعتماد.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">🚚</div><h3>شركات الشحن</h3><p>إدارة شركات الشحن وبياناتها وطلبات الانضمام.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">⚑</div><h3>الشكاوى والبلاغات</h3><p>متابعة البلاغات ومراجعة المخالفات.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">◈</div><h3>إدارة الإعلانات</h3><p>إنشاء الإعلانات وتحديد أماكن عرضها ومدتها.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">♕</div><h3>الرعاة والشركاء</h3><p>إدارة الرعاة والاتفاقيات التجارية.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">★</div><h3>العروض المميزة</h3><p>إدارة المعارض والمنتجات المميزة.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">▥</div><h3>الإحصائيات</h3><p>متابعة نمو الأعضاء والمنشورات والمعارض.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">⚙</div><h3>إعدادات الموقع</h3><p>إدارة إعدادات المنصة ووضع الصيانة.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">♧</div><h3>جودة الأثاث</h3><p>إدارة معايير الجودة ومراجعة المنتجات.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">◉</div><h3>التقارير المالية</h3><p>متابعة الإعلانات والإيرادات والعمولات.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">♧</div><h3>إدارة المشرفين</h3><p>إضافة مشرفين وتحديد صلاحياتهم.</p><span class="card-status">بانتظار الربط</span></div>
-    <div class="card"><div class="card-icon">⛨</div><h3>سجل العمليات</h3><p>متابعة عمليات الإدارة والتعديلات والحذف.</p><span class="card-status">بانتظار الربط</span></div>
-  </div>
-
-  <h3 class="section-title">♧ طلبات انضمام المعارض</h3>
-
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <p style="font-size:13px;color:#788786">طلبات التسجيل الواردة إلى منصة دمياطي</p>
-    <button class="refresh" onclick="loadRequests()">↻ تحديث الطلبات</button>
-  </div>
-
-  <div class="requests-box">
-    <div id="requestsMessage" class="message">جاري تحميل الطلبات...</div>
-    <div id="requestsList"></div>
-  </div>
-
-  <div class="notice">
-    <strong>تنبيه أمني:</strong>
-    عمليات إدارة الطلبات متاحة للمدير المسجل فقط وفق سياسات قاعدة البيانات.
-    بقية أقسام الإدارة ما زالت تحتاج إلى ربط مستقل.
-  </div>
-
-</main>
-
-<footer class="footer">
-  DAMYATI © 2026<br>جميع الحقوق محفوظة
-</footer>
+<div class="admin-info"><div><strong>المدير العام</strong><small id="adminId"></small></div><span class="verified">✓ تم التحقق من الصلاحية</span></div>
+<nav class="nav" id="nav">
+<button class="active" data-panel="overview">الرئيسية</button><button data-panel="members">الأعضاء</button><button data-panel="showrooms">طلبات المعارض</button><button data-panel="shipping">شركات الشحن</button><button data-panel="reports">البلاغات</button><button data-panel="ads">الإعلانات</button><button data-panel="partners">الرعاة والشركاء</button><button data-panel="featured">العروض المميزة</button><button data-panel="quality">جودة الأثاث</button><button data-panel="finance">التقارير المالية</button><button data-panel="admins">المشرفون</button><button data-panel="logs">سجل العمليات</button><button data-panel="settings">الإعدادات</button><button data-panel="posts">المنشورات</button>
+</nav>
+<section class="panel active" id="panel-overview"><h3 class="section-title">ملخص المنصة</h3><div class="grid">
+<div class="stat"><b id="countMembers">—</b><span>الأعضاء المسجلون</span></div><div class="stat"><b id="countShowrooms">—</b><span>طلبات المعارض</span></div><div class="stat"><b id="countShipping">—</b><span>شركات الشحن</span></div><div class="stat"><b id="countReports">—</b><span>البلاغات</span></div>
+</div><div class="box"><p class="muted">الأقسام المرتبطة تظهر بياناتها هنا. لا يتم تنفيذ إجراءات حظر أو حذف لحسابات Auth من المتصفح؛ هذه العمليات تحتاج خادماً آمناً بصلاحيات إدارية.</p><button class="btn" onclick="refreshAll()">تحديث الملخص</button></div></section>
+<section class="panel" id="panel-members"><h3 class="section-title">إدارة الأعضاء</h3><div class="toolbar"><input id="memberSearch" placeholder="ابحث بالبريد أو رقم الحساب" oninput="filterMembers()"><button class="btn" onclick="loadMembers()">تحديث</button></div><div class="box"><div id="membersMessage" class="message">جاري تحميل الأعضاء...</div><div id="membersList"></div></div></section>
+<section class="panel" id="panel-showrooms"><h3 class="section-title">طلبات انضمام المعارض</h3><div class="toolbar"><span class="muted">طلبات التسجيل الواردة إلى منصة دمياطي</span><button class="btn" onclick="loadShowrooms()">↻ تحديث</button></div><div class="box"><div id="showroomsMessage" class="message">جاري تحميل الطلبات...</div><div id="showroomsList"></div></div></section>
+<section class="panel" id="panel-shipping"><h3 class="section-title">شركات الشحن</h3><div class="toolbar"><button class="btn" onclick="openCreate('shipping')">إضافة شركة شحن</button><button class="btn gold" onclick="loadTable('shipping')">تحديث</button></div><div class="box"><div id="shippingMessage" class="message">جاري التحميل...</div><div id="shippingList"></div></div></section>
+<section class="panel" id="panel-reports"><h3 class="section-title">الشكاوى والبلاغات</h3><div class="toolbar"><button class="btn gold" onclick="loadTable('reports')">تحديث</button></div><div class="box"><div id="reportsMessage" class="message">جاري التحميل...</div><div id="reportsList"></div></div></section>
+<section class="panel" id="panel-ads"><h3 class="section-title">إدارة الإعلانات</h3><div class="toolbar"><button class="btn" onclick="openCreate('ads')">إضافة إعلان</button><button class="btn gold" onclick="loadTable('ads')">تحديث</button></div><div class="box"><div id="adsMessage" class="message">جاري التحميل...</div><div id="adsList"></div></div></section>
+<section class="panel" id="panel-partners"><h3 class="section-title">الرعاة والشركاء</h3><div class="toolbar"><button class="btn" onclick="openCreate('partners')">إضافة شريك</button><button class="btn gold" onclick="loadTable('partners')">تحديث</button></div><div class="box"><div id="partnersMessage" class="message">جاري التحميل...</div><div id="partnersList"></div></div></section>
+<section class="panel" id="panel-featured"><h3 class="section-title">العروض المميزة</h3><div class="toolbar"><button class="btn" onclick="openCreate('featured')">إضافة عرض مميز</button><button class="btn gold" onclick="loadTable('featured')">تحديث</button></div><div class="box"><div id="featuredMessage" class="message">جاري التحميل...</div><div id="featuredList"></div></div></section>
+<section class="panel" id="panel-quality"><h3 class="section-title">معايير جودة الأثاث</h3><div class="toolbar"><button class="btn" onclick="openCreate('quality')">إضافة معيار</button><button class="btn gold" onclick="loadTable('quality')">تحديث</button></div><div class="box"><div id="qualityMessage" class="message">جاري التحميل...</div><div id="qualityList"></div></div></section>
+<section class="panel" id="panel-finance"><h3 class="section-title">التقارير المالية</h3><div class="toolbar"><button class="btn" onclick="openCreate('finance')">إضافة حركة مالية</button><button class="btn gold" onclick="loadTable('finance')">تحديث</button></div><div class="box"><div id="financeMessage" class="message">جاري التحميل...</div><div id="financeList"></div></div></section>
+<section class="panel" id="panel-admins"><h3 class="section-title">المشرفون</h3><p class="muted">هذه القائمة تعرض المديرين المسجلين في جدول صلاحيات الإدارة.</p><div class="toolbar"><button class="btn gold" onclick="loadTable('admins')">تحديث</button></div><div class="box"><div id="adminsMessage" class="message">جاري التحميل...</div><div id="adminsList"></div></div></section>
+<section class="panel" id="panel-logs"><h3 class="section-title">سجل العمليات</h3><div class="toolbar"><button class="btn gold" onclick="loadTable('logs')">تحديث</button></div><div class="box"><div id="logsMessage" class="message">جاري التحميل...</div><div id="logsList"></div></div></section>
+<section class="panel" id="panel-settings"><h3 class="section-title">إعدادات الموقع</h3><div class="box"><div id="settingsMessage" class="message">جاري التحميل...</div><div id="settingsList"></div><button class="btn" onclick="openCreate('settings')">إضافة إعداد</button></div></section>
+<section class="panel" id="panel-posts"><h3 class="section-title">إدارة المنشورات</h3><div class="box"><div class="message">لم يتم ربط هذا القسم بعد لأن أسماء أعمدة جدول posts الحالي لم يتم فحصها. لن نخمن أسماء الأعمدة حتى لا تتعطل المنشورات الموجودة.</div></div></section>
+<div class="box muted">تنبيه أمني: كل عمليات القراءة والكتابة في جداول الإدارة محمية بسياسات قاعدة البيانات. إدارة كلمات المرور أو حذف حسابات Authentication أو الحظر الفعلي تتطلب وظيفة خادمية آمنة، ولا تتم بمفتاح المتصفح العام.</div>
+</main><footer class="footer">DAMYATI © 2026<br>جميع الحقوق محفوظة</footer>
 </div>
-
+<div class="modal" id="editModal"><div class="modal-card"><button class="btn close" onclick="closeModal()">إغلاق</button><h3 id="modalTitle">إضافة عنصر</h3><div id="modalFields"></div><button class="btn" onclick="saveModal()">حفظ</button></div></div>
 <script>
-const SUPABASE_URL =
-  "https://lytlefegtvcjgfvfbwnu.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-
-const ADMIN_ID =
-  "a6ec737d-7904-4323-a658-321e4d03cb3b";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-function showDenied(message) {
-  document.getElementById("loading").style.display = "none";
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("denied").style.display = "flex";
-  document.getElementById("deniedMessage").textContent = message;
-}
-
-function goLogin() {
-  window.location.href = "login.html?next=admin.html";
-}
-
-async function checkAdmin() {
-  try {
-    const {data:sessionData,error:sessionError} =
-      await db.auth.getSession();
-
-    if(sessionError) throw sessionError;
-
-    const user = sessionData.session?.user;
-
-    if(!user) {
-      showDenied("سجل الدخول بحسابك أولاً.");
-      return;
-    }
-
-    if(user.id !== ADMIN_ID) {
-      showDenied("هذا الحساب غير مصرح له بدخول لوحة المدير العام.");
-      return;
-    }
-
-    const {data,error} = await db
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id",user.id)
-      .maybeSingle();
-
-    if(error) throw error;
-
-    if(!data) {
-      showDenied("لم يتم العثور على صلاحية الإدارة لهذا الحساب.");
-      return;
-    }
-
-    document.getElementById("adminId").textContent = user.id;
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
-
-    await loadRequests();
-
-  } catch(error) {
-    showDenied("تعذر التحقق من الصلاحيات: " + error.message);
-  }
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[char];
-  });
-}
-
-function statusLabel(status) {
-  if(status === "pending") return "قيد المراجعة";
-  if(status === "approved") return "تم القبول";
-  if(status === "rejected") return "مرفوض";
-  return status || "غير محدد";
-}
-
-async function loadRequests() {
-  const message = document.getElementById("requestsMessage");
-  const list = document.getElementById("requestsList");
-
-  message.style.display = "block";
-  message.className = "message";
-  message.textContent = "جاري تحميل الطلبات...";
-  list.innerHTML = "";
-
-  const {data,error} = await db
-    .from("showroom_requests")
-    .select("id,created_at,owner_name,phone,governorate,address,furniture_type,status")
-    .order("created_at",{ascending:false});
-
-  if(error) {
-    message.className = "message error";
-    message.textContent = "تعذر تحميل الطلبات: " + error.message;
-    return;
-  }
-
-  if(!data || data.length === 0) {
-    message.textContent = "لا توجد طلبات معارض حالياً. ستظهر الطلبات الجديدة هنا تلقائياً.";
-    return;
-  }
-
-  message.style.display = "none";
-
-  data.forEach(function(request) {
-    const item = document.createElement("div");
-    item.className = "request";
-
-    const date = request.created_at
-      ? new Date(request.created_at).toLocaleString("ar-EG")
-      : "غير محدد";
-
-    const isPending = request.status === "pending";
-
-    item.innerHTML = `
-      <h4>طلب معرض جديد</h4>
-      <p><strong>اسم المسؤول:</strong> ${escapeHTML(request.owner_name)}</p>
-      <p><strong>رقم الهاتف:</strong> ${escapeHTML(request.phone)}</p>
-      <p><strong>المحافظة:</strong> ${escapeHTML(request.governorate)}</p>
-      <p><strong>العنوان:</strong> ${escapeHTML(request.address)}</p>
-      <p><strong>نوع الأثاث:</strong> ${escapeHTML(request.furniture_type)}</p>
-      <p><strong>تاريخ الطلب:</strong> ${escapeHTML(date)}</p>
-      <span class="request-status">${escapeHTML(statusLabel(request.status))}</span>
-      ${isPending ? `
-        <div class="request-actions">
-          <button class="action accept" data-action="approved">قبول الطلب</button>
-          <button class="action reject" data-action="rejected">رفض الطلب</button>
-        </div>
-      ` : ""}
-    `;
-
-    if(isPending) {
-      item.querySelectorAll("[data-action]").forEach(function(button) {
-        button.addEventListener("click",function() {
-          updateRequest(request.id,button.dataset.action);
-        });
-      });
-    }
-
-    list.appendChild(item);
-  });
-}
-
-async function updateRequest(id,newStatus) {
-  const label = newStatus === "approved" ? "قبول" : "رفض";
-
-  if(!confirm("هل أنت متأكد من " + label + " هذا الطلب؟")) {
-    return;
-  }
-
-  const {data,error} = await db
-    .from("showroom_requests")
-    .update({status:newStatus})
-    .eq("id",id)
-    .select("id,status")
-    .maybeSingle();
-
-  if(error) {
-    alert("تعذر تحديث الطلب: " + error.message);
-    return;
-  }
-
-  if(!data) {
-    alert("لم يتم تحديث الطلب. تحقق من صلاحيات قاعدة البيانات.");
-    return;
-  }
-
-  alert("تم تحديث حالة الطلب بنجاح.");
-  await loadRequests();
-}
-
-async function logout() {
-  if(!confirm("هل تريد تسجيل الخروج من إدارة دمياطي؟")) return;
-
-  const {error} = await db.auth.signOut();
-
-  if(error) {
-    alert("تعذر تسجيل الخروج: " + error.message);
-    return;
-  }
-
-  window.location.href = "login.html";
-}
-
+const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co";
+const SUPABASE_KEY="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+const ADMIN_ID="a6ec737d-7904-4323-a658-321e4d03cb3b";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const CONFIG={
+ shipping:{table:"shipping_companies",title:"شركة شحن",fields:[["name","اسم الشركة"],["phone","رقم الهاتف"],["governorate","المحافظة"],["address","العنوان"],["description","وصف الخدمة"]],show:["name","phone","governorate","address","description"]},
+ reports:{table:"platform_reports",title:"بلاغ",fields:[],show:["reporter_name","reporter_contact","category","details","status","created_at"]},
+ ads:{table:"platform_ads",title:"إعلان",fields:[["title","عنوان الإعلان"],["description","الوصف"],["image_url","رابط الصورة"],["target_url","رابط الوجهة"],["starts_at","بداية العرض"],["ends_at","نهاية العرض"],["active","نشط (true/false)"]],show:["title","description","image_url","target_url","starts_at","ends_at","active"]},
+ partners:{table:"platform_partners",title:"شريك",fields:[["name","اسم الشريك"],["phone","رقم التواصل"],["description","الوصف"],["website","الموقع الإلكتروني"]],show:["name","phone","description","website"]},
+ featured:{table:"featured_offers",title:"عرض مميز",fields:[["title","عنوان العرض"],["description","الوصف"],["owner_name","اسم المعرض/العضو"],["image_url","رابط الصورة"],["active","نشط (true/false)"]],show:["title","description","owner_name","image_url","active"]},
+ quality:{table:"quality_standards",title:"معيار جودة",fields:[["title","اسم المعيار"],["description","التفاصيل"],["required","إلزامي (true/false)"]],show:["title","description","required"]},
+ finance:{table:"financial_entries",title:"حركة مالية",fields:[["entry_type","النوع (income/expense)"],["category","التصنيف"],["amount","المبلغ"],["currency","العملة"],["notes","ملاحظات"],["entry_date","التاريخ"]],show:["entry_type","category","amount","currency","notes","entry_date"]},
+ settings:{table:"site_settings",title:"إعداد",fields:[["setting_key","مفتاح الإعداد"],["setting_value","قيمة الإعداد"],["description","الوصف"]],show:["setting_key","setting_value","description"]},
+ admins:{table:"admin_users",title:"مشرف",fields:[],show:["user_id","created_at"]},
+ logs:{table:"admin_activity_logs",title:"عملية",fields:[],show:["admin_id","action","target_table","target_id","details","created_at"]}
+};
+let currentUser=null,currentCreateType=null,membersCache=[];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function showDenied(m){document.getElementById("loading").style.display="none";document.getElementById("dashboard").style.display="none";document.getElementById("denied").style.display="flex";document.getElementById("deniedMessage").textContent=m;}
+function goLogin(){location.href="login.html?next=admin.html";}
+async function checkAdmin(){try{const {data:s,error:se}=await db.auth.getSession();if(se)throw se;currentUser=s.session?.user;if(!currentUser){showDenied("سجل الدخول بحسابك أولاً.");return;}if(currentUser.id!==ADMIN_ID){showDenied("هذا الحساب غير مصرح له بدخول لوحة المدير العام.");return;}const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;if(!data){showDenied("لم يتم العثور على صلاحية الإدارة لهذا الحساب.");return;}document.getElementById("adminId").textContent=currentUser.id;document.getElementById("loading").style.display="none";document.getElementById("dashboard").style.display="block";await refreshAll();}catch(e){showDenied("تعذر التحقق من الصلاحيات: "+e.message);}}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-panel]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="panel-"+b.dataset.panel));});
+async function loadMembers(){const msg=document.getElementById("membersMessage"),list=document.getElementById("membersList");msg.className="message";msg.textContent="جاري تحميل الأعضاء...";list.innerHTML="";const {data,error}=await db.from("profiles").select("id,email,created_at").order("created_at",{ascending:false});if(error){msg.className="message error";msg.textContent="تعذر تحميل الأعضاء: "+error.message;return;}membersCache=data||[];document.getElementById("countMembers").textContent=membersCache.length;renderMembers(membersCache);msg.style.display=membersCache.length?"none":"block";if(!membersCache.length)msg.textContent="لا يوجد أعضاء مسجلون حتى الآن.";}
+function renderMembers(rows){const list=document.getElementById("membersList");list.innerHTML="";rows.forEach(u=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<h4>${esc(u.email||"بريد غير متاح")}</h4><p><b>معرّف الحساب:</b> ${esc(u.id)}</p><p><b>تاريخ التسجيل:</b> ${esc(u.created_at?new Date(u.created_at).toLocaleString("ar-EG"):"غير محدد")}</p>`;list.appendChild(d);});}
+function filterMembers(){const q=document.getElementById("memberSearch").value.toLowerCase();renderMembers(membersCache.filter(x=>(x.email||"").toLowerCase().includes(q)||x.id.toLowerCase().includes(q)));}
+async function loadShowrooms(){const msg=document.getElementById("showroomsMessage"),list=document.getElementById("showroomsList");msg.className="message";msg.textContent="جاري تحميل الطلبات...";list.innerHTML="";const {data,error}=await db.from("showroom_requests").select("id,created_at,owner_name,phone,governorate,address,furniture_type,status").order("created_at",{ascending:false});if(error){msg.className="message error";msg.textContent="تعذر تحميل الطلبات: "+error.message;return;}document.getElementById("countShowrooms").textContent=(data||[]).length;if(!data?.length){msg.textContent="لا توجد طلبات معارض حالياً.";return;}msg.style.display="none";data.forEach(r=>{const d=document.createElement("div");d.className="item";const pending=r.status==="pending";d.innerHTML=`<h4>طلب معرض جديد</h4><p><b>اسم المسؤول:</b> ${esc(r.owner_name)}</p><p><b>الهاتف:</b> ${esc(r.phone)}</p><p><b>المحافظة:</b> ${esc(r.governorate)}</p><p><b>العنوان:</b> ${esc(r.address)}</p><p><b>نوع الأثاث:</b> ${esc(r.furniture_type)}</p><p><b>التاريخ:</b> ${esc(r.created_at?new Date(r.created_at).toLocaleString("ar-EG"):"غير محدد")}</p><span class="pill">${esc(statusLabel(r.status))}</span>${pending?`<div class="actions"><button class="btn green" data-status="approved">قبول الطلب</button><button class="btn red" data-status="rejected">رفض الطلب</button></div>`:""}`;d.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>updateShowroom(r.id,b.dataset.status)));list.appendChild(d);});}
+function statusLabel(s){return s==="pending"?"قيد المراجعة":s==="approved"?"تم القبول":s==="rejected"?"مرفوض":s||"غير محدد";}
+async function updateShowroom(id,status){const word=status==="approved"?"قبول":"رفض";if(!confirm("هل أنت متأكد من "+word+" الطلب؟"))return;const {data,error}=await db.from("showroom_requests").update({status}).eq("id",id).select("id,status").maybeSingle();if(error){alert("تعذر تحديث الطلب: "+error.message);return;}if(!data){alert("لم يتم تحديث الطلب. تحقق من الصلاحيات.");return;}await logAction("تغيير حالة طلب معرض","showroom_requests",id,status);alert("تم تحديث حالة الطلب.");loadShowrooms();}
+async function loadTable(type){const c=CONFIG[type],msg=document.getElementById(type+"Message"),list=document.getElementById(type+"List");if(!c||!msg||!list)return;msg.className="message";msg.textContent="جاري التحميل...";list.innerHTML="";const {data,error}=await db.from(c.table).select("*").order("created_at",{ascending:false}).limit(200);if(error){msg.className="message error";msg.textContent="تعذر تحميل "+c.title+": "+error.message;return;}if(type==="shipping")document.getElementById("countShipping").textContent=(data||[]).length;if(type==="reports")document.getElementById("countReports").textContent=(data||[]).length;if(!data?.length){msg.textContent="لا توجد بيانات في هذا القسم حالياً.";return;}msg.style.display="none";data.forEach(row=>{const d=document.createElement("div");d.className="item";const heading=row.name||row.title||row.setting_key||row.category||c.title;let html=`<h4>${esc(heading)}</h4>`;c.show.forEach(k=>{if(row[k]!==undefined&&row[k]!==null)html+=`<p><b>${esc(k)}:</b> ${esc(typeof row[k]==="object"?JSON.stringify(row[k]):row[k])}</p>`;});if(type==="reports"){html+=`<div class="actions"><button class="btn green" data-report="resolved">تمت المعالجة</button><button class="btn gold" data-report="reviewing">قيد المراجعة</button></div>`;}if(type==="ads"||type==="featured"){html+=`<div class="actions"><button class="btn gold" data-toggle="1">تبديل حالة النشر</button></div>`;}d.innerHTML=html;if(type==="reports"){d.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>updateGeneric(type,row.id,{status:b.dataset.report})));}if(type==="ads"||type==="featured"){d.querySelector("[data-toggle]").addEventListener("click",()=>updateGeneric(type,row.id,{active:!row.active}));}list.appendChild(d);});}
+async function updateGeneric(type,id,changes){const c=CONFIG[type];const {error}=await db.from(c.table).update(changes).eq("id",id);if(error){alert("تعذر التحديث: "+error.message);return;}await logAction("تحديث "+c.title,c.table,id,changes);loadTable(type);}
+function openCreate(type){const c=CONFIG[type];if(!c?.fields?.length)return;currentCreateType=type;document.getElementById("modalTitle").textContent="إضافة "+c.title;const wrap=document.getElementById("modalFields");wrap.innerHTML="";c.fields.forEach(([key,label])=>{const el=document.createElement(key==="description"||key==="notes"?"textarea":"input");el.className="field";el.dataset.key=key;el.placeholder=label;if(key==="active"||key==="required")el.value="true";wrap.appendChild(el);});document.getElementById("editModal").style.display="block";}
+function closeModal(){document.getElementById("editModal").style.display="none";}
+async function saveModal(){const type=currentCreateType,c=CONFIG[type],obj={};document.querySelectorAll("#modalFields [data-key]").forEach(el=>{let v=el.value.trim();if(["active","required"].includes(el.dataset.key))v=v.toLowerCase()==="true";if(el.dataset.key==="amount")v=Number(v);obj[el.dataset.key]=v;});const {data,error}=await db.from(c.table).insert(obj).select("id").maybeSingle();if(error){alert("تعذر الحفظ: "+error.message);return;}await logAction("إضافة "+c.title,c.table,data?.id||null,obj);closeModal();loadTable(type);alert("تمت الإضافة.");}
+async function logAction(action,table,id,details){try{await db.from("admin_activity_logs").insert({admin_id:currentUser.id,action,target_table:table,target_id:id?String(id):null,details:JSON.stringify(details??{})});}catch(e){/* سجل العمليات لا يعطل الإجراء الأساسي */}}
+async function refreshAll(){await Promise.all([loadMembers(),loadShowrooms(),loadTable("shipping"),loadTable("reports"),loadTable("ads"),loadTable("partners"),loadTable("featured"),loadTable("quality"),loadTable("finance"),loadTable("admins"),loadTable("logs"),loadTable("settings")]);}
+async function logout(){if(!confirm("هل تريد تسجيل الخروج من إدارة دمياطي؟"))return;const {error}=await db.auth.signOut();if(error){alert("تعذر تسجيل الخروج: "+error.message);return;}location.href="login.html";}
 checkAdmin();
 </script>
-
 </body>
 </html>

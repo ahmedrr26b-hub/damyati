@@ -308,17 +308,14 @@ form.reset();
 submitBtn.textContent = "تم إرسال الطلب";
 
     if(error) throw error;
+showMessage(
+  "تم إرسال طلب التسجيل بنجاح.\n" +
+  "طلبك الآن قيد المراجعة.",
+  "success"
+);
 
-    if(!data || !data.id){
-      throw new Error("لم يتم التأكد من حفظ الطلب.");
-    }
-
-    showMessage(
-      "تم حفظ طلب التسجيل بنجاح.\n" +
-      "رقم الطلب: " + data.id + "\n" +
-      "حالة الطلب: قيد المراجعة.",
-      "success"
-    );
+form.reset();
+submitBtn.textContent = "تم إرسال الطلب";
 
     form.reset();
     submitBtn.textContent = "تم إرسال الطلب";

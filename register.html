@@ -292,11 +292,20 @@ form.addEventListener("submit",async function(event){
 
   try{
 
-    const {data,error} = await db
-      .from("showroom_requests")
-      .insert([record])
-      .select("id,created_at,status")
-      .single();
+    const { error } = await db
+  .from("showroom_requests")
+  .insert([record]);
+
+if(error) throw error;
+
+showMessage(
+  "تم إرسال طلب التسجيل بنجاح.\n" +
+  "طلبك الآن قيد المراجعة.",
+  "success"
+);
+
+form.reset();
+submitBtn.textContent = "تم إرسال الطلب";
 
     if(error) throw error;
 
@@ -335,3 +344,4 @@ form.addEventListener("submit",async function(event){
 
 </body>
 </html>
+ 

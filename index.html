@@ -275,6 +275,7 @@ async function signupCustomer(){
     showAuthMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع إلى دمياطي وسجّل الدخول.");
   }
 }
+
 async function signupShowroom(){
   const name=document.getElementById("showroomName").value.trim();
   const owner=document.getElementById("showroomOwner").value.trim();
@@ -286,14 +287,50 @@ async function signupShowroom(){
   const email=document.getElementById("showroomEmail").value.trim();
   const password=document.getElementById("showroomPassword").value;
   const confirm=document.getElementById("showroomPasswordConfirm").value;
+
   const validation=validatePassword(password,confirm);
-  if(!name||!owner||!phone||!governorate||!address||!email){showAuthMessage("أكمل البيانات الأساسية للمعرض.",true);return;}
-  if(validation){showAuthMessage(validation,true);return;}
+
+  if(!name||!owner||!phone||!governorate||!address||!email){
+    showAuthMessage("أكمل البيانات الأساسية للمعرض.",true);
+    return;
+  }
+
+  if(validation){
+    showAuthMessage(validation,true);
+    return;
+  }
+
   setBusy("showroomSignupBtn",true,"جارٍ إرسال الطلب...");
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:owner,showroom_name:name,phone,governorate,account_type:"showroom"}}});
-  if(error){setBusy("showroomSignupBtn",false);showAuthMessage("تعذر إنشاء الحساب: "+error.message,true);return;}
-  if(!data.user){setBusy("showroomSignupBtn",false);showAuthMessage("تم استلام التسجيل، لكن لم يرجع النظام بيانات الحساب. حاول تسجيل الدخول أو تواصل مع الإدارة.",true);return;}
+
+  const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{
+      emailRedirectTo:"https://damyati.vercel.app/index.html",
+      data:{
+        full_name:owner,
+        showroom_name:name,
+        phone,
+        governorate,
+        account_type:"showroom"
+      }
+    }
+  });
+
+  if(error){
+    setBusy("showroomSignupBtn",false);
+    showAuthMessage("تعذر إنشاء الحساب: "+error.message,true);
+    return;
+  }
+
+  if(!data.user){
+    setBusy("showroomSignupBtn",false);
+    showAuthMessage("تم استلام التسجيل، لكن لم يرجع النظام بيانات الحساب.",true);
+    return;
+  }
+
   const {error:requestError}=await db.from("showroom_requests").insert({
+    user_id:data.user.id,
     owner_name:"اسم المعرض: "+name+" - المسؤول: "+owner+" - النشاط: "+activity+" - المنتجات: "+(products||"غير محدد"),
     phone:phone,
     governorate:governorate,
@@ -301,18 +338,23 @@ async function signupShowroom(){
     furniture_type:activity+" - "+(products||"غير محدد"),
     status:"pending"
   });
+
   setBusy("showroomSignupBtn",false);
+
   if(requestError){
-    showAuthMessage("تم إنشاء حساب الدخول، لكن تعذر حفظ طلب المعرض في جدول الطلبات: "+requestError.message+" . لا تعِد التسجيل بنفس البريد؛ تواصل مع الإدارة لإكمال الطلب.",true);
+    showAuthMessage("تم إنشاء حساب الدخول، لكن تعذر حفظ طلب المعرض: "+requestError.message+" . لا تعِد التسجيل بنفس البريد.",true);
     return;
   }
+
   if(data.session){
-    currentUser=data.user;updateAccountUI();
+    currentUser=data.user;
+    updateAccountUI();
     showAuthMessage("تم إنشاء الحساب وإرسال طلب المعرض للمراجعة.");
   }else{
     showAuthMessage("تم إنشاء الحساب وإرسال طلب المعرض. افتح بريدك واضغط رابط التأكيد، ثم سجّل الدخول.");
   }
 }
+
 async function logoutAccount(){
   const {error}=await db.auth.signOut();
   if(error){showAuthMessage("تعذر تسجيل الخروج: "+error.message,true);return;}

@@ -122,18 +122,17 @@ document.getElementById("signupForm").addEventListener("submit", async function(
       email: document.getElementById("email").value.trim(),
       password: document.getElementById("password").value,
       options: {
-        data: {
-          full_name: document.getElementById("name").value.trim(),
-          phone: document.getElementById("phone").value.trim(),
-          account_type: accountType,
-          showroom_name: showroomName,
-          governorate: governorate,
-          address: address,
-          furniture_type: furnitureType
-        }
-      }
-    });
-
+  emailRedirectTo: "https://damyati.vercel.app/index.html",
+  data: {
+    full_name: document.getElementById("name").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    account_type: accountType,
+    showroom_name: showroomName,
+    governorate: governorate,
+    address: address,
+    furniture_type: furnitureType
+  }
+}
     if(error){
       msg.textContent = "تعذر التسجيل: " + error.message;
     } else {

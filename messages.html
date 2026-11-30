@@ -4,57 +4,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رسائل دمياطي</title>
+<title>DAMYATI CHAT - دمياطي</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f4f7;color:#203040;font-family:Arial}
-header{background:#173448;color:white;padding:16px;display:flex;justify-content:space-between}
-header a{color:white;text-decoration:none}
-main{max-width:650px;margin:18px auto;padding:12px}
-.panel{background:white;border-radius:12px;padding:15px;margin-bottom:15px}
-h2,h3{margin-top:0}
-input,textarea,button{width:100%;padding:12px;margin-top:10px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-button{background:#159dc5;color:white;border:0;font-weight:bold}
-button:disabled{opacity:.5}
-.message{padding:11px;margin:8px 0;border-radius:10px;background:#edf2f5;max-width:85%;overflow-wrap:anywhere}
-.mine{background:#d7f3ff;margin-right:auto}
-.theirs{margin-left:auto}
-.small{font-size:12px;color:#71808c}
-#chat{min-height:180px;max-height:400px;overflow-y:auto}
-.item{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
-.item:last-child{border:0}
-#status{color:#b34b35}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf4fc;
+ color:#172f49;
+}
+header{
+ height:68px;
+ background:linear-gradient(110deg,#073b70,#1264a3);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 20px;
+ box-shadow:0 4px 15px #123b6020;
+}
+.brand{font-size:21px;font-weight:bold;letter-spacing:.5px}
+.brand span{font-size:12px;display:block;letter-spacing:3px;margin-top:3px}
+header a{color:white;text-decoration:none;font-size:14px}
+.app{
+ max-width:1050px;
+ height:calc(100dvh - 88px);
+ min-height:480px;
+ margin:10px auto;
+ background:white;
+ border-radius:20px;
+ overflow:hidden;
+ display:grid;
+ grid-template-columns:320px 1fr;
+ box-shadow:0 8px 35px #173e6515;
+ border:1px solid #dce8f5;
+}
+.sidebar{
+ display:flex;
+ flex-direction:column;
+ border-left:1px solid #e7edf5;
+ min-height:0;
+ background:#fff;
+}
+.side-head{padding:22px 18px 15px}
+.side-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:17px;
+}
+.side-title h2{font-size:21px;margin:0;color:#103d6a}
+.new-chat{
+ width:40px;height:40px;border:0;border-radius:13px;
+ background:#e7f2ff;color:#1264a3;font-size:22px;
+ cursor:pointer;
+}
+.search{
+ width:100%;padding:13px 15px;border:1px solid #e2ebf5;
+ border-radius:13px;background:#f4f8fd;
+ outline:none;font-size:14px;
+}
+.inbox{overflow-y:auto;flex:1}
+.item{
+ padding:15px 13px;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ cursor:pointer;
+ border-bottom:1px solid #f0f3f8;
+ transition:.2s;
+}
+.item:hover,.item.active{background:#eaf4ff}
+.avatar{
+ width:49px;height:49px;flex-shrink:0;
+ border-radius:17px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#dceeff,#edf6ff);
+ color:#1264a3;font-size:22px;
+}
+.item-info{flex:1;min-width:0}
+.item-top{display:flex;justify-content:space-between;gap:5px}
+.item-name{font-size:14px;font-weight:bold}
+.item-time{font-size:10px;color:#8294a7;white-space:nowrap}
+.item-preview{
+ margin-top:7px;font-size:12px;color:#8190a0;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.chat-area{
+ display:flex;flex-direction:column;
+ min-width:0;min-height:0;
+ background:#f4f8fd;
+}
+.chat-head{
+ height:76px;background:white;
+ border-bottom:1px solid #e6edf5;
+ display:flex;align-items:center;
+ padding:12px 20px;gap:13px;
+}
+.chat-head .avatar{width:48px;height:48px}
+.chat-info{flex:1}
+.chat-name{font-weight:bold;font-size:16px;color:#153b60}
+.chat-sub{font-size:11px;color:#8798aa;margin-top:5px}
+.online-dot{
+ display:inline-block;width:8px;height:8px;
+ border-radius:50%;background:#22bd83;margin-left:5px;
+}
+.head-action{
+ border:0;background:#f0f6fd;color:#1264a3;
+ width:38px;height:38px;border-radius:12px;
+ font-size:17px;cursor:pointer;
+}
+.mobile-back{display:none}
+.chat-body{
+ flex:1;overflow-y:auto;padding:23px;
+ display:flex;flex-direction:column;gap:13px;
+ background:
+ radial-gradient(circle at 10% 20%,#e2edfa 0,transparent 25%),
+ radial-gradient(circle at 90% 80%,#e5effb 0,transparent 25%),
+ #f5f8fd;
+}
+.date-label{
+ align-self:center;background:#e4edf8;
+ color:#627c99;padding:8px 15px;
+ border-radius:20px;font-size:11px;margin-bottom:5px;
+}
+.bubble{
+ max-width:78%;padding:13px 16px;
+ border-radius:17px;
+ font-size:14px;line-height:1.8;
+ overflow-wrap:anywhere;
+ box-shadow:0 3px 10px #193c5d0c;
+}
+.mine{
+ align-self:flex-start;
+ color:white;
+ background:linear-gradient(135deg,#1264a3,#084579);
+ border-bottom-right-radius:5px;
+}
+.theirs{
+ align-self:flex-end;
+ background:white;color:#203950;
+ border:1px solid #e7edf5;
+ border-bottom-left-radius:5px;
+}
+.msg-time{
+ text-align:left;font-size:10px;
+ margin-top:5px;opacity:.7;
+}
+.empty{
+ margin:auto;text-align:center;
+ color:#8396a9;line-height:2;font-size:14px;
+}
+.empty-icon{
+ font-size:38px;display:block;margin-bottom:12px;
+ color:#1264a3;
+}
+.composer{
+ background:white;
+ padding:13px 16px;
+ display:flex;align-items:center;gap:10px;
+ border-top:1px solid #e8eef5;
+}
+.composer textarea{
+ flex:1;resize:none;max-height:100px;
+ border:1px solid #e1eaf4;
+ background:#f5f8fc;border-radius:17px;
+ padding:13px 15px;
+ outline:none;font-family:Arial;font-size:14px;
+}
+.composer textarea:focus{border-color:#78a9d8}
+.tool-btn{
+ width:42px;height:42px;flex-shrink:0;
+ border:0;border-radius:13px;
+ background:#edf5fd;color:#1264a3;
+ font-size:20px;cursor:pointer;
+}
+.send{
+ width:47px;height:47px;flex-shrink:0;
+ border:0;border-radius:15px;
+ background:linear-gradient(135deg,#1264a3,#073e70);
+ color:white;font-size:20px;cursor:pointer;
+ box-shadow:0 4px 12px #1264a340;
+}
+.send:disabled{opacity:.4}
+#status{
+ font-size:11px;color:#1264a3;
+ padding:0 17px 7px;margin:0;
+}
+@media(max-width:650px){
+ header{height:60px;padding:0 14px}
+ .brand{font-size:18px}
+ .app{
+  height:calc(100dvh - 60px);
+  min-height:0;margin:0;border-radius:0;
+  display:block;position:relative;border:0;
+ }
+ .sidebar,.chat-area{height:100%;width:100%}
+ .chat-area{display:none}
+ .app.chat-open .sidebar{display:none}
+ .app.chat-open .chat-area{display:flex}
+ .mobile-back{
+  display:block;width:35px;height:35px;
+  border:0;border-radius:10px;
+  background:#edf5fd;color:#1264a3;font-size:21px;
+ }
+ .chat-head{height:67px;padding:8px 12px}
+ .chat-body{padding:15px 12px}
+ .bubble{max-width:88%;font-size:14px}
+ .composer{padding:10px 9px;gap:6px}
+ .tool-btn{width:36px;height:40px;font-size:17px}
+ .send{width:42px;height:42px}
+ .composer textarea{min-width:0;padding:12px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<strong>💬 رسائل دمياطي</strong>
-<a href="market.html">العودة للسوق</a>
+ <div class="brand">دمياطي <span>DAMYATI CHAT</span></div>
+ <a href="index.html">الرئيسية ←</a>
 </header>
 
-<main>
-<div class="panel">
-<h3>محادثة جديدة</h3>
-<input id="recipient" placeholder="رقم حساب المستخدم (User ID)">
-<button onclick="openChat()">فتح المحادثة</button>
-<p class="small">يمكن بدء المحادثة عند معرفة رقم حساب المعرض أو العميل.</p>
-</div>
+<div class="app" id="app">
 
-<div class="panel">
-<h3 id="chatTitle">المحادثة</h3>
-<div id="chat"><p class="small">اختر محادثة للبدء.</p></div>
-<textarea id="messageText" placeholder="اكتب رسالتك هنا..." rows="3"></textarea>
-<button id="sendBtn" onclick="sendMessage()">إرسال الرسالة</button>
-<p id="status"></p>
-</div>
+ <section class="sidebar">
+  <div class="side-head">
+   <div class="side-title">
+    <h2>محادثاتي</h2>
+    <button class="new-chat" title="محادثاتك">✎</button>
+   </div>
+   <input class="search" id="search"
+    placeholder="ابحث في محادثاتك...">
+  </div>
+  <div class="inbox" id="inbox">
+   <div class="empty">جارٍ تحميل المحادثات...</div>
+  </div>
+ </section>
 
-<div class="panel">
-<h3>محادثاتي</h3>
-<div id="inbox">جارٍ تحميل المحادثات...</div>
+ <section class="chat-area">
+
+  <div class="chat-head">
+   <button class="mobile-back" onclick="backToInbox()">›</button>
+   <div class="avatar">🏬</div>
+   <div class="chat-info">
+    <div class="chat-name" id="chatTitle">مراسلات دمياطي</div>
+    <div class="chat-sub" id="chatSub">
+     <span class="online-dot"></span>محادثات خاصة
+    </div>
+   </div>
+   <button class="head-action" title="معلومات المحادثة">⋮</button>
+  </div>
+
+  <div class="chat-body" id="chat">
+   <div class="empty">
+    <span class="empty-icon">✉</span>
+    أهلاً بك في مراسلات دمياطي<br>
+    اختر محادثة للبدء
+   </div>
+  </div>
+
+  <div class="composer">
+   <button class="tool-btn" title="إرفاق ملف" disabled>＋</button>
+   <textarea id="messageText" rows="1"
+    placeholder="اكتب رسالتك هنا..."></textarea>
+   <button class="send" id="sendBtn"
+    onclick="sendMessage()" disabled>➤</button>
+  </div>
+  <p id="status"></p>
+
+ </section>
 </div>
-</main>
 
 <script>
 const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co";
@@ -63,125 +285,217 @@ const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
 let otherUser=null;
+let inboxData=[];
 
+const app=document.getElementById("app");
 const chat=document.getElementById("chat");
+const inbox=document.getElementById("inbox");
+const sendBtn=document.getElementById("sendBtn");
 const statusText=document.getElementById("status");
+
+function validId(id){
+ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||"");
+}
+
+function dateText(date){
+ return new Date(date).toLocaleTimeString("ar-EG",{
+  hour:"2-digit",minute:"2-digit"
+ });
+}
 
 async function start(){
  const {data,error}=await db.auth.getUser();
- if(error || !data.user){
-  document.getElementById("inbox").textContent="سجل دخولك أولاً لعرض رسائلك.";
-  document.getElementById("sendBtn").disabled=true;
+
+ if(error||!data.user){
+  inbox.textContent="سجل دخولك أولاً لاستخدام الرسائل.";
+  chat.textContent="يجب تسجيل الدخول أولاً.";
   return;
  }
- currentUser=data.user;
 
- const params=new URLSearchParams(location.search);
- const to=params.get("to");
- if(to){
-  document.getElementById("recipient").value=to;
+ currentUser=data.user;
+ await loadInbox();
+
+ const to=new URLSearchParams(location.search).get("to");
+ if(to && validId(to)){
   await selectChat(to);
  }
- await loadInbox();
-}
-
-async function openChat(){
- const id=document.getElementById("recipient").value.trim();
- if(!id){alert("اكتب رقم حساب المستخدم أولاً");return;}
- await selectChat(id);
 }
 
 async function selectChat(id){
- if(!currentUser)return;
- if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){
-  alert("رقم الحساب غير صحيح");
-  return;
- }
- if(id===currentUser.id){alert("لا يمكنك مراسلة حسابك الشخصي");return;}
+ if(!currentUser||!validId(id)||id===currentUser.id)return;
+
  otherUser=id;
- document.getElementById("chatTitle").textContent="المحادثة";
- document.getElementById("recipient").value=id;
+ sendBtn.disabled=false;
+ statusText.textContent="";
+
+ document.getElementById("chatTitle").textContent="محادثة دمياطي";
+ document.getElementById("chatSub").textContent="مراسلات خاصة";
+
+ app.classList.add("chat-open");
+ renderInbox();
  await loadChat();
+}
+
+function backToInbox(){
+ app.classList.remove("chat-open");
 }
 
 async function loadChat(){
  if(!otherUser)return;
+
  const {data,error}=await db.from("direct_messages")
  .select("*")
- .or("and(sender_id.eq."+currentUser.id+",receiver_id.eq."+otherUser+"),and(sender_id.eq."+otherUser+",receiver_id.eq."+currentUser.id+")")
+ .or(
+  "and(sender_id.eq."+currentUser.id+",receiver_id.eq."+otherUser+"),and(sender_id.eq."+otherUser+",receiver_id.eq."+currentUser.id+")"
+ )
  .order("created_at",{ascending:true});
 
  chat.replaceChildren();
- if(error){chat.textContent="تعذر تحميل المحادثة: "+error.message;return;}
- if(!data.length){chat.textContent="ابدأ المحادثة بإرسال أول رسالة." ;return;}
+
+ if(error){
+  chat.textContent="تعذر تحميل الرسائل. تحقق من صلاحيات قاعدة البيانات.";
+  return;
+ }
+
+ if(!data||!data.length){
+  chat.innerHTML='<div class="empty"><span class="empty-icon">✉</span>ابدأ محادثتك الآن<br>أرسل أول رسالة</div>';
+  return;
+ }
 
  data.forEach(m=>{
-  const div=document.createElement("div");
-  div.className="message "+(m.sender_id===currentUser.id?"mine":"theirs");
-  div.textContent=m.message;
+  const bubble=document.createElement("div");
+  bubble.className="bubble "+(m.sender_id===currentUser.id?"mine":"theirs");
+  bubble.textContent=m.message;
+
   const time=document.createElement("div");
-  time.className="small";
-  time.textContent=new Date(m.created_at).toLocaleString("ar-EG");
-  div.appendChild(time);
-  chat.appendChild(div);
+  time.className="msg-time";
+  time.textContent=dateText(m.created_at);
+
+  bubble.appendChild(time);
+  chat.appendChild(bubble);
  });
+
  chat.scrollTop=chat.scrollHeight;
 }
 
 async function sendMessage(){
- const text=document.getElementById("messageText").value.trim();
- const btn=document.getElementById("sendBtn");
- if(!currentUser){statusText.textContent="سجل دخولك أولاً";return;}
- if(!otherUser){statusText.textContent="اختر محادثة أولاً";return;}
- if(!text)return;
+ const field=document.getElementById("messageText");
+ const message=field.value.trim();
 
- btn.disabled=true;
+ if(!currentUser||!otherUser||!message)return;
+
+ sendBtn.disabled=true;
  statusText.textContent="جارٍ الإرسال...";
 
  const {error}=await db.from("direct_messages").insert({
   sender_id:currentUser.id,
   receiver_id:otherUser,
-  message:text
+  message:message
  });
 
- btn.disabled=false;
- if(error){statusText.textContent="تعذر الإرسال: "+error.message;return;}
+ if(error){
+  statusText.textContent="تعذر الإرسال: "+error.message;
+  sendBtn.disabled=false;
+  return;
+ }
 
- document.getElementById("messageText").value="";
- statusText.textContent="تم إرسال الرسالة";
+ field.value="";
+ statusText.textContent="";
  await loadChat();
  await loadInbox();
+
+ sendBtn.disabled=false;
+ field.focus();
 }
 
 async function loadInbox(){
- const inbox=document.getElementById("inbox");
  if(!currentUser)return;
 
  const {data,error}=await db.from("direct_messages")
  .select("*")
  .or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id)
  .order("created_at",{ascending:false})
- .limit(100);
+ .limit(200);
 
+ if(error){
+  inbox.textContent="تعذر تحميل المحادثات.";
+  return;
+ }
+
+ inboxData=data||[];
+ renderInbox();
+}
+
+function renderInbox(){
  inbox.replaceChildren();
- if(error){inbox.textContent="تعذر تحميل المحادثات";return;}
- if(!data.length){inbox.textContent="لا توجد محادثات حتى الآن.";return;}
 
+ const search=document.getElementById("search").value.trim();
  const seen=new Set();
- data.forEach(m=>{
+
+ inboxData.forEach(m=>{
   const id=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
+
   if(seen.has(id))return;
   seen.add(id);
 
+  if(search&&!m.message.includes(search))return;
+
   const item=document.createElement("div");
-  item.className="item";
-  item.textContent="محادثة مع حساب: "+id;
+  item.className="item"+(id===otherUser?" active":"");
+
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent="👤";
+
+  const info=document.createElement("div");
+  info.className="item-info";
+
+  const top=document.createElement("div");
+  top.className="item-top";
+
+  const name=document.createElement("span");
+  name.className="item-name";
+  name.textContent="محادثة";
+
+  const time=document.createElement("span");
+  time.className="item-time";
+  time.textContent=dateText(m.created_at);
+
+  const preview=document.createElement("div");
+  preview.className="item-preview";
+  preview.textContent=m.message;
+
+  top.append(name,time);
+  info.append(top,preview);
+  item.append(avatar,info);
+
   item.onclick=()=>selectChat(id);
   inbox.appendChild(item);
  });
+
+ if(!inbox.children.length){
+  inbox.innerHTML='<div class="empty"><span class="empty-icon">✉</span>لا توجد محادثات حتى الآن</div>';
+ }
+}
+
+document.getElementById("search").addEventListener("input",renderInbox);
+
+document.getElementById("messageText").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
+
+async function refresh(){
+ if(!currentUser)return;
+ await loadInbox();
+ if(otherUser)await loadChat();
 }
 
 start();
+setInterval(refresh,6000);
 </script>
+
 </body>
 </html>

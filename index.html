@@ -387,11 +387,25 @@ function toggleComposer(forceOpen){
   form.classList.toggle("open",open);if(open)document.getElementById("description").focus();
 }
 async function startPage(){
-  try{const {data,error}=await db.auth.getUser();if(error)console.warn(error.message);currentUser=data?.user||null;}
-  catch(error){console.warn("تعذر التحقق من تسجيل الدخول",error);}
-  updateAccountUI();await loadPosts();
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) console.warn(error.message);
+
+    currentUser = data?.session?.user || null;
+
+  } catch(error) {
+    console.warn("تعذر التحقق من تسجيل الدخول", error);
+  }
+
+  updateAccountUI();
+  await loadPosts();
 }
-db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountUI();});
+
+db.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user || null;
+  updateAccountUI();
+});
 
 async function loadPosts(){
   const status=document.getElementById("status"),area=document.getElementById("posts");

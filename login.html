@@ -60,7 +60,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const params = new URLSearchParams(window.location.search);
 const requestedPage = params.get("next");
 
-const allowedPages = ["admin.html", "market.html"];
+const allowedPages = ["admin.html", "market.html", "index.html", "profile.html"];
 
 const destination = allowedPages.includes(requestedPage)
   ? requestedPage

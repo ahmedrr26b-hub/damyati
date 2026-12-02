@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل الحساب | دمياطي</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f4f6f7;
+color:#142021;
+padding-bottom:30px
+}
+header{
+background:#fff;
+border-bottom:1px solid #e2e7e8;
+padding:14px 16px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+.brand{
+text-decoration:none;
+color:#092325;
+font-size:19px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:8px
+}
+.mark{
+width:34px;height:34px;
+border-radius:9px;
+background:#092325;
+color:#d4a96a;
+display:flex;
+align-items:center;
+justify-content:center
+}
+.back{
+text-decoration:none;
+background:#e8f1f0;
+color:#134245;
+padding:9px 13px;
+border-radius:10px;
+font-size:13px;
+font-weight:bold
+}
+.wrap{
+max-width:600px;
+margin:22px auto;
+padding:0 14px
+}
+.card{
+background:#fff;
+border:1px solid #e2e7e8;
+border-radius:18px;
+padding:20px;
+margin-bottom:15px
+}
+.hero{
+background:linear-gradient(145deg,#092325,#134245);
+color:#fff;
+text-align:center;
+padding:25px 15px
+}
+.avatar{
+width:75px;height:75px;
+margin:0 auto 12px;
+border-radius:50%;
+background:#fbf6ee;
+color:#092325;
+border:3px solid #d4a96a;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:27px;
+font-weight:bold
+}
+h2{font-size:19px;margin:0 0 7px}
+.hero p{font-size:12px;color:#d2e4e5;margin:0}
+h3{font-size:15px;margin:0 0 15px;color:#134245}
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin:13px 0 6px
+}
+input,textarea{
+width:100%;
+padding:12px;
+border:1px solid #d8dfe0;
+border-radius:10px;
+font-family:inherit;
+font-size:13px;
+background:#fff;
+outline:none
+}
+input:focus,textarea:focus{
+border-color:#134245;
+box-shadow:0 0 0 2px rgba(19,66,69,.08)
+}
+textarea{resize:vertical;min-height:85px}
+.hint{font-size:11px;color:#788687;margin-top:6px}
+.buttons{display:flex;gap:9px;margin-top:20px}
+button{
+border:0;
+border-radius:11px;
+padding:12px;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+cursor:pointer
+}
+.save{
+background:#134245;
+color:#fff;
+flex:1
+}
+.cancel{
+background:#e8f1f0;
+color:#134245;
+text-decoration:none;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:12px 18px;
+border-radius:11px;
+font-size:13px;
+font-weight:bold
+}
+.msg{
+font-size:12px;
+margin-top:12px;
+font-weight:bold
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="brand" href="index.html">
+<span class="mark">د</span>
+<span>دمياطي</span>
+</a>
+<a class="back" href="profile.html">العودة لحسابي</a>
+</header>
+
+<div class="wrap">
+
+<div class="card hero">
+<div class="avatar" id="avatar">د</div>
+<h2>تعديل الملف الشخصي</h2>
+<p>حدّث بياناتك لتظهر بشكل أفضل في دمياطي</p>
+</div>
+
+<div class="card">
+<h3>البيانات الشخصية</h3>
+
+<label>الاسم أو اسم المعرض</label>
+<input id="name" type="text" placeholder="اكتب اسمك">
+
+<label>رقم الهاتف</label>
+<input id="phone" type="tel" placeholder="01xxxxxxxxx">
+
+<label>نبذة تعريفية</label>
+<textarea id="bio" placeholder="اكتب نبذة مختصرة عنك أو عن معرضك"></textarea>
+
+<label>رابط الصورة الشخصية</label>
+<input id="photo" type="url" placeholder="https://...">
+<div class="hint">يمكنك إضافة رابط صورة متاح على الإنترنت.</div>
+
+<div class="buttons">
+<button class="save" onclick="saveProfile()">حفظ التعديلات</button>
+<a class="cancel" href="profile.html">إلغاء</a>
+</div>
+
+<div class="msg" id="msg"></div>
+</div>
+
+</div>
+
+<script>
+var PK="damyati_p_simple";
+
+function getProfile(){
+try{
+return JSON.parse(localStorage.getItem(PK))||{};
+}catch(e){
+return {};
+}
+}
+
+function loadProfile(){
+var p=getProfile();
+document.getElementById("name").value=p.name||"";
+document.getElementById("phone").value=p.phone||"";
+document.getElementById("bio").value=p.bio||"";
+document.getElementById("photo").value=p.photo||"";
+document.getElementById("avatar").textContent=
+(p.name||"د").trim().charAt(0)||"د";
+}
+
+function saveProfile(){
+var p=getProfile();
+
+p.name=document.getElementById("name").value.trim();
+p.phone=document.getElementById("phone").value.trim();
+p.bio=document.getElementById("bio").value.trim();
+p.photo=document.getElementById("photo").value.trim();
+
+if(!p.name){
+document.getElementById("msg").style.color="#c6372d";
+document.getElementById("msg").textContent="من فضلك اكتب الاسم.";
+return;
+}
+
+try{
+localStorage.setItem(PK,JSON.stringify(p));
+document.getElementById("msg").style.color="#167942";
+document.getElementById("msg").textContent="تم حفظ البيانات بنجاح.";
+}catch(e){
+document.getElementById("msg").style.color="#c6372d";
+document.getElementById("msg").textContent="تعذر حفظ البيانات.";
+}
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

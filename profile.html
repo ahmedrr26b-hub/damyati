@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0c2e30">
-<title>حسابي | دمياطي</title>
+<title>الملف الشخصي | دمياطي</title>
 <style>
 :root{
   --petrol:#14494c;
@@ -131,6 +131,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
 }
 .msg{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.6}
 .msg.ok{display:block;background:#e8f6ee;color:var(--ok)}
+.msg.err{display:block;background:#fdecea;color:var(--danger)}
 
 .my-post{
   border:1px solid var(--line);border-radius:15px;padding:13px;
@@ -178,7 +179,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
       <div class="hero-identity">
         <h1 id="uName" class="hero-title">الملف الشخصي</h1>
         <div id="uEmail" class="hero-sub">حساب دمياطي للأثاث</div>
-        <span class="hero-badge">دمياطي • هوية بترولية وذهبية</span>
+        <span class="hero-badge">دمياطي • معارض وورش الأثاث</span>
       </div>
     </div>
 
@@ -198,7 +199,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
     </div>
   </section>
 
-  <section id="editCard" class="card" style="display:none">
+  <section id="editCard" class="card">
     <h2>تعديل البيانات والسيرة الذاتية والصورة</h2>
 
     <label for="fName">الاسم أو اسم المعرض / الورشة</label>
@@ -220,7 +221,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
     <div id="saveMsg" class="msg" role="status" aria-live="polite"></div>
   </section>
 
-  <section id="newPostCard" class="card" style="display:none">
+  <section id="newPostCard" class="card">
     <h2>إضافة منشور جديد من البروفايل</h2>
     <label for="npType">النوع</label>
     <select id="npType">
@@ -238,6 +239,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
     <input id="npPrice" type="number" min="0" placeholder="مثال: 38000">
 
     <button class="submit-btn" type="button" onclick="addProfilePost()">نشر في حسابي والسوق</button>
+    <div id="postMsg" class="msg" role="status" aria-live="polite"></div>
   </section>
 
   <section class="card">
@@ -245,7 +247,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
       <h2>منشوراتي</h2>
       <button class="mini-btn" type="button" onclick="toggleSection('newPostCard')">+ إضافة منشور</button>
     </div>
-    <div id="postsArea" class="empty">لا توجد منشورات بعد — اضغط «+ إضافة منشور» أو اذهب إلى السوق.</div>
+    <div id="postsArea" class="empty">لا توجد منشورات بعد — أضف منشوراً جديداً من النموذج بالأعلى أو من السوق.</div>
   </section>
 </main>
 
@@ -253,7 +255,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
   <a href="index.html">الرئيسية</a>
   <a href="reels.html">الريلز</a>
   <a href="messages.html">الرسائل</a>
-  <a href="my-profile.html" class="active">حسابي</a>
+  <a href="profile.html" class="active">حسابي</a>
 </nav>
 
 <script>
@@ -288,16 +290,7 @@ function esc(v) {
 function toggleSection(id) {
   var el = document.getElementById(id);
   if (!el) return;
-  var show = el.style.display === "none";
-  el.style.display = show ? "block" : "none";
-  if (show && id === "editCard") {
-    var p = readJson(PROFILE_KEY, {});
-    document.getElementById("fName").value = p.name || "";
-    document.getElementById("fEmail").value = p.email || "";
-    document.getElementById("fPhone").value = p.phone || "";
-    document.getElementById("fBio").value = p.bio || "";
-    document.getElementById("fAvatarUrl").value = p.avatar || "";
-  }
+  el.style.display = el.style.display === "none" ? "block" : "none";
 }
 
 function applyAvatar(src) {
@@ -310,6 +303,15 @@ function applyAvatar(src) {
     img.src = "";
     box.classList.remove("has-img");
   }
+}
+
+function syncInputsFromProfile() {
+  var p = readJson(PROFILE_KEY, {});
+  document.getElementById("fName").value = p.name || "";
+  document.getElementById("fEmail").value = p.email || "";
+  document.getElementById("fPhone").value = p.phone || "";
+  document.getElementById("fBio").value = p.bio || "";
+  document.getElementById("fAvatarUrl").value = p.avatar || "";
 }
 
 function renderProfileView() {
@@ -360,7 +362,14 @@ function addProfilePost() {
   var desc = document.getElementById("npDesc").value.trim();
   var type = document.getElementById("npType").value;
   var price = document.getElementById("npPrice").value.trim();
-  if (!title && !desc) return;
+  var postMsg = document.getElementById("postMsg");
+
+  if (!title && !desc) {
+    postMsg.textContent = "من فضلك اكتب عنواناً أو وصفاً للمنشور.";
+    postMsg.className = "msg err";
+    postMsg.style.display = "block";
+    return;
+  }
 
   var prof = readJson(PROFILE_KEY, {});
   var posts = readJson(POSTS_KEY, []);
@@ -380,7 +389,10 @@ function addProfilePost() {
   document.getElementById("npTitle").value = "";
   document.getElementById("npDesc").value = "";
   document.getElementById("npPrice").value = "";
-  document.getElementById("newPostCard").style.display = "none";
+
+  postMsg.textContent = "تمت إضافة المنشور إلى حسابك والسوق.";
+  postMsg.className = "msg ok";
+  postMsg.style.display = "block";
 
   renderMyPosts();
 }
@@ -398,7 +410,7 @@ function renderMyPosts() {
   var wrap = document.getElementById("postsArea");
 
   if (!posts.length) {
-    wrap.innerHTML = '<div class="empty">لا توجد منشورات بعد — اضغط «+ إضافة منشور» أو اذهب إلى السوق.</div>';
+    wrap.innerHTML = '<div class="empty">لا توجد منشورات بعد — أضف منشوراً جديداً من النموذج بالأعلى أو من السوق.</div>';
     return;
   }
 
@@ -412,4 +424,19 @@ function renderMyPosts() {
     html += '<article class="my-post">' +
       '<div class="my-post-top">' +
         '<div><h3 class="my-post-title">' + esc(p.title) + '</h3><span style="font-size:11.5px;color:var(--muted);font-weight:700">' + esc(p.type || "عرض أثاث") + '</span></div>' +
-        '<button type="button
+        '<button type="button" class="del-btn" onclick="deleteMyPost(' + p.id + ')">حذف</button>' +
+      '</div>' +
+      (p.desc ? '<p class="my-post-desc">' + esc(p.desc) + '</p>' : '') +
+      priceHtml +
+    '</article>';
+  }
+
+  wrap.innerHTML = html;
+}
+
+renderProfileView();
+syncInputsFromProfile();
+renderMyPosts();
+</script>
+</body>
+</html>

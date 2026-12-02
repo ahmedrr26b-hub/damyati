@@ -2,346 +2,411 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الملف الشخصي - دمياطي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0c2e30">
+<title>حسابي | دمياطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
- --navy:#193f55;--navy2:#123449;--cream:#f2eee5;--sand:#ddc9a7;
- --ink:#263d4a;--muted:#8a8983;--white:#fff;--line:#e9e5dc;
+  --petrol:#14494c;
+  --petrol-dark:#0c2e30;
+  --petrol-soft:#ebf3f2;
+  --gold:#c59b5f;
+  --gold-soft:#fbf6ee;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --text:#1c2727;
+  --muted:#6d7b7a;
+  --line:#e5e8eb;
+  --danger:#c93b32;
+  --success:#1b7a43;
+  --warning:#b26200;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-sm:0 2px 10px rgba(12,46,48,.05);
+  --shadow-md:0 10px 28px rgba(12,46,48,.08);
 }
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f2eee5;margin:0;color:var(--ink)}
-.topbar{height:58px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1000px)/2));position:sticky;top:0;z-index:5;color:#fff}
-.brand{font-size:22px;font-weight:800;letter-spacing:5px;color:#fff}
-.top-actions{display:flex;gap:8px}
-.small-btn{border:1px solid #ffffff45;background:#ffffff12;color:#fff;padding:9px 13px;border-radius:10px;font-weight:bold;cursor:pointer}
-.page{max-width:960px;margin:20px auto;padding:0 12px}
-.profile-card,.panel{background:var(--cream);border-radius:24px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 18px #172f3d12}
-.cover{min-height:210px;background:linear-gradient(125deg,#173c52,#214e65);position:relative;color:#fff;padding:28px 30px 22px;text-align:right}
-.cover-brand{font-size:24px;letter-spacing:7px;margin-bottom:24px}
-.cover h1{font-size:32px;font-weight:500;margin:0 0 12px}
-.cover p{font-size:16px;color:#d6e1e4;margin:0;line-height:1.7}
-.profile-main{padding:24px 22px 20px}
-.identity{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-.person{display:flex;align-items:center;gap:18px;min-width:0}
-.avatar-wrap{width:124px;height:124px;flex:0 0 124px;border-radius:24px;border:0;background:var(--sand);position:relative;overflow:visible}
-#avatar{width:100%;height:100%;border-radius:24px;object-fit:cover;display:block}
-.camera{position:absolute;bottom:-7px;left:-7px;background:#fff;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;cursor:pointer}
-#avatarFile{display:none}
-.name{font-size:24px;font-weight:700;margin:0 0 7px;color:#1d2529}
-.sub{color:var(--muted);font-size:14px;line-height:1.7}
-.status{display:inline-block;background:#d9eadb;color:#35734d;border-radius:20px;padding:6px 13px;font-size:13px;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.stat{background:#fff;border-radius:20px;padding:17px 10px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:9px}
-.stat b{font-size:29px;font-weight:500;color:var(--navy)}
-.stat span{font-size:14px;color:var(--muted)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.primary,.secondary{border:0;border-radius:18px;padding:16px 14px;font-size:17px;font-weight:500;cursor:pointer}
-.primary{background:var(--navy);color:white}
-.secondary{background:var(--sand);color:var(--navy)}
-.tabs{display:flex;gap:8px;padding:0 20px 16px;overflow:auto}
-.tab{border:0;background:#fff;padding:12px 18px;color:var(--muted);font-weight:bold;cursor:pointer;white-space:nowrap;border-radius:14px}
-.tab.active{background:var(--navy);color:#fff}
-.content-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.panel{padding:20px;background:#fff}
-.panel h3{margin:0 0 8px;font-size:21px;color:#202a2f}
-.panel-sub{font-size:13px;color:#aaa49a;margin-bottom:16px}
-.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.info-row{padding:13px;background:#f7f5f0;border-radius:12px;font-size:14px;line-height:1.7;min-width:0;overflow-wrap:anywhere}
-.info-label{color:var(--muted);display:block;font-size:12px;margin-bottom:3px}
-.posts-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.posts-head h3{margin:0}
-.post{border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;background:#fff}
-.post:last-child{margin-bottom:0}
-.post-title{font-size:17px;margin:0 0 8px}
-.post-desc{line-height:1.8;margin:0 0 10px;white-space:pre-wrap}
-.post-date{font-size:12px;color:var(--muted);margin-bottom:10px}
-.post-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.post-images img{width:100%;height:190px;object-fit:cover;border-radius:13px;background:#e8ebed}
-.price{font-weight:bold;color:#087b55;margin-top:10px}
-.empty,.loading{color:var(--muted);text-align:center;padding:24px 10px;line-height:1.8}
-.message{padding:12px 15px;background:#fff4e5;color:#84520b;border-radius:10px;margin-bottom:14px;display:none}
-.hidden{display:none!important}
-@media(max-width:700px){
- .page{margin:12px auto;padding:0 9px}.cover{min-height:178px;padding:22px 20px}
- .cover-brand{font-size:20px;margin-bottom:18px}.cover h1{font-size:27px}
- .profile-main{padding:20px 14px 16px}.avatar-wrap{width:100px;height:100px;flex-basis:100px;border-radius:20px}
- #avatar{border-radius:20px}.identity{align-items:center}.person{gap:13px}
- .name{font-size:20px}.stats{gap:8px}.stat{min-height:100px;padding:12px 5px;border-radius:16px}
- .stat b{font-size:25px}.stat span{font-size:13px}
- .actions{gap:8px}.primary,.secondary{font-size:15px;padding:14px 8px;border-radius:15px}
- .panel{padding:16px}.info-grid{grid-template-columns:1fr 1fr}
- .post-images img{height:135px}.profile-card{border-radius:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:84px;
 }
+button,input,textarea{font:inherit}
+button{cursor:pointer;transition:.18s}
+button:disabled{opacity:.55;cursor:not-allowed}
+
+header{
+  position:sticky;top:0;z-index:25;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(14px);
+  padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-icon{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+  color:var(--gold);display:grid;place-items:center;
+  font-weight:900;font-size:18px;
+}
+.logo{color:var(--petrol-dark);font-size:20px;font-weight:900}
+.back{
+  background:var(--petrol-soft);color:var(--petrol);
+  text-decoration:none;padding:8px 14px;border-radius:11px;
+  font-size:13px;font-weight:700;
+}
+
+.container{max-width:680px;margin:16px auto;padding:0 14px}
+
+.profile-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-xl);padding:20px;margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+.profile-top{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.avatar-lg{
+  width:72px;height:72px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--gold);background:var(--petrol-soft);flex-shrink:0;
+}
+.profile-info{flex:1;min-width:0}
+.profile-name{margin:0;font-size:20px;font-weight:900;color:var(--petrol-dark);overflow-wrap:anywhere}
+.profile-email{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.badges-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{
+  font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;
+  background:var(--petrol-soft);color:var(--petrol);
+}
+.pill.gold{background:var(--gold-soft);color:#8f6426;border:1px solid #ebd5b3}
+.pill.pending{background:#fff3e0;color:var(--warning)}
+.pill.approved{background:#e8f6ee;color:var(--success)}
+.pill.rejected{background:#fdecea;color:var(--danger)}
+
+.actions-bar{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:800}
+.primary{background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));color:#fff}
+.secondary{background:var(--petrol-soft);color:var(--petrol)}
+.danger{background:#fdecea;color:var(--danger)}
+
+.section-title{color:var(--petrol-dark);font-size:17px;font-weight:900;margin:18px 0 10px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+input{
+  width:100%;padding:11px 13px;border:1px solid var(--line);
+  border-radius:var(--radius-md);background:#fafbfc;color:var(--text);
+  font-size:14px;outline:none;
+}
+input:focus{background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft)}
+
+#statusMsg{
+  display:none;margin-top:12px;padding:11px 13px;
+  border-radius:12px;font-size:13px;font-weight:700;line-height:1.7;
+}
+#statusMsg.ok{display:block;background:#e8f6ee;color:var(--success)}
+#statusMsg.err{display:block;background:#fdecea;color:var(--danger)}
+
+.my-post{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:15px;margin-bottom:12px;
+  box-shadow:var(--shadow-sm);
+}
+.my-post-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.my-post-date{font-size:12px;color:var(--muted)}
+.my-post-text{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.del-mini{
+  border:0;background:#fdecea;color:var(--danger);
+  border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800;
+}
+
+.empty-card{
+  background:#fff;border:1px dashed #cfd6da;border-radius:var(--radius-xl);
+  padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;
+}
+
+.bottom-nav{
+  position:fixed;bottom:10px;left:12px;right:12px;z-index:25;
+  max-width:620px;margin:0 auto;
+  display:flex;justify-content:space-around;align-items:center;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 8px 28px rgba(12,46,48,.12);padding:7px 6px;
+}
+.bottom-nav a{
+  flex:1;color:var(--muted);text-decoration:none;text-align:center;
+  font-size:11px;font-weight:700;padding:4px 2px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.bottom-nav a span{font-size:18px;line-height:1.1}
+.bottom-nav a.active,.bottom-nav a:hover{color:var(--petrol);background:var(--petrol-soft)}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">DAMYATI</div>
-  <div class="top-actions">
-    <button class="small-btn" onclick="location.href='index.html'">الرئيسية</button>
-    <button class="small-btn" onclick="location.href='messages.html'">الرسائل</button>
-  </div>
+
+<header>
+  <a href="index.html" class="brand">
+    <div class="brand-icon">د</div>
+    <span class="logo">دمياطي</span>
+  </a>
+  <a class="back" href="index.html">الرئيسية ←</a>
 </header>
 
-<main class="page">
-  <div id="message" class="message">جارٍ تحميل بيانات الحساب...</div>
-  <section class="profile-card">
-    <div class="cover">
-      <div class="cover-brand">DAMYATI</div>
-      <h1>مساحتك في دمياطي</h1>
-      <p>مكانك لعرض أعمالك والتواصل مع مجتمع الأثاث</p>
-    </div>
-    <div class="profile-main">
-      <div class="identity">
-        <div class="person">
-          <div class="avatar-wrap">
-            <img id="avatar" src="https://placehold.co/300x300/ddc9a7/193f55?text=+" alt="الصورة الشخصية">
-            <label class="camera" for="avatarFile" title="تغيير الصورة">📷</label>
-            <input type="file" id="avatarFile" accept="image/*">
-          </div>
-          <div>
-            <h2 class="name" id="name">جارٍ التحميل...</h2>
-            <div class="sub" id="accountLine">عضو في مجتمع دمياطي</div>
-            <span class="status">حساب نشط</span>
+<main class="container">
+  <div id="guestBox" class="empty-card" style="display:none">
+    <p style="margin:0 0 12px;font-weight:800;color:var(--petrol-dark)">أنت غير مسجل الدخول حالياً</p>
+    <p style="margin:0 0 14px">سجّل دخولك أو أنشئ حساباً جديداً لإدارة ملفك الشخصي أو بيانات معرضك/ورشتك.</p>
+    <a href="index.html" class="primary" style="display:inline-block;text-decoration:none">الذهاب إلى الرئيسية لتسجيل الدخول</a>
+  </div>
+
+  <div id="profileContent" style="display:none">
+    <section class="profile-card">
+      <div class="profile-top">
+        <img id="profileAvatar" class="avatar-lg" src="https://placehold.co/120x120/ebf3f2/14494c?text=D" alt="الصورة الشخصية">
+        <div class="profile-info">
+          <h1 id="profileTitle" class="profile-name">عضو في دمياطي</h1>
+          <div id="profileEmail" class="profile-email"></div>
+          <div class="badges-row">
+            <span id="accountBadge" class="pill gold">حساب عضو</span>
+            <span id="requestBadge" class="pill" style="display:none"></span>
           </div>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat"><b id="postCount">0</b><span>منشور</span></div>
-        <div class="stat"><b id="photoCount">0</b><span>صور أعمال</span></div>
-        <div class="stat"><b id="likeCount">0</b><span>إعجاب</span></div>
+      <div class="actions-bar">
+        <button type="button" class="secondary" onclick="location.href='messages.html'">💬 الرسائل</button>
+        <button type="button" class="danger" onclick="signOutUser()">تسجيل الخروج</button>
       </div>
-
-      <div class="actions">
-        <button class="primary" onclick="location.href='index.html'">إضافة منشور +</button>
-        <button class="secondary" onclick="editProfile()">تعديل بياناتي</button>
-      </div>
-
-      <nav class="tabs">
-        <button class="tab active" data-tab="posts" onclick="showTab('posts',this)">معرض أعمالي</button>
-        <button class="tab" data-tab="photos" onclick="showTab('photos',this)">الصور فقط</button>
-        <button class="tab" data-tab="about" onclick="showTab('about',this)">معلومات الحساب</button>
-      </nav>
-    </div>
-  </section>
-
-  <div class="content-grid">
-    <aside id="aboutPanel" class="panel hidden">
-      <h3>معلومات الحساب</h3>
-      <div class="panel-sub">بيانات حسابك على دمياطي</div>
-      <div class="info-grid">
-        <div class="info-row"><span class="info-label">الاسم</span><span id="aboutName">—</span></div>
-        <div class="info-row"><span class="info-label">نوع الحساب</span><span id="type">—</span></div>
-        <div class="info-row" id="showroomRow" hidden><span class="info-label">اسم المعرض</span><span id="showroom"></span></div>
-        <div class="info-row"><span class="info-label">المحافظة</span><span id="governorate">غير مسجلة</span></div>
-        <div class="info-row"><span class="info-label">رقم الهاتف</span><span id="phone">غير مسجل</span></div>
-        <div class="info-row"><span class="info-label">البريد الإلكتروني</span><span id="email">—</span></div>
-      </div>
-      <button class="secondary" style="width:100%;margin-top:14px" onclick="logout()">تسجيل الخروج</button>
-    </aside>
-
-    <section class="panel" id="postsPanel">
-      <div class="posts-head"><h3 id="postsHeading">معرض أعمالي</h3></div>
-      <div class="panel-sub">أحدث الصور والمنتجات التي تعرضها</div>
-      <div id="myPosts" class="loading">جارٍ تحميل منشوراتك...</div>
     </section>
+
+    <section class="profile-card">
+      <h2 class="section-title" style="margin-top:0">تعديل بيانات الحساب</h2>
+      <label for="displayNameInput">الاسم أو اسم المعرض / المصنع / الورشة</label>
+      <input id="displayNameInput" type="text" placeholder="اكتب الاسم الظاهر">
+
+      <label for="phoneInput">رقم الهاتف</label>
+      <input id="phoneInput" type="tel" placeholder="01xxxxxxxxx">
+
+      <label for="avatarFile">تغيير الصورة الشخصية أو شعار النشاط</label>
+      <input id="avatarFile" type="file" accept="image/*">
+
+      <button type="button" id="saveProfileBtn" class="primary" style="width:100%;margin-top:14px" onclick="saveProfile()">حفظ التعديلات</button>
+      <div id="statusMsg" role="status" aria-live="polite"></div>
+    </section>
+
+    <h2 class="section-title">منشوراتي</h2>
+    <div id="myPostsList"></div>
   </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<nav class="bottom-nav">
+  <a href="index.html"><span>🏠</span>الرئيسية</a>
+  <a href="reels.html"><span>🎬</span>الريلز</a>
+  <a href="messages.html"><span>💬</span>الرسائل</a>
+  <a href="profile.html" class="active"><span>👤</span>حسابي</a>
+</nav>
+
 <script>
 const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let cachedPosts = [];
 
-function setMessage(text, show=true) {
-  const el = document.getElementById("message");
-  el.textContent = text;
-  el.style.display = show ? "block" : "none";
+let currentUser = null;
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
 
-function showTab(tab, button) {
-  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-  button.classList.add("active");
-  const about = document.getElementById("aboutPanel");
-  const posts = document.getElementById("postsPanel");
-  if (tab === "about") {
-    about.classList.remove("hidden");
-    posts.classList.add("hidden");
+function showMsg(text, isErr = false) {
+  const box = document.getElementById("statusMsg");
+  box.textContent = text;
+  box.className = isErr ? "err" : "ok";
+  box.style.display = "block";
+}
+
+function getDisplayName(user) {
+  const m = user?.user_metadata || {};
+  return m.showroom_name || m.full_name || user?.email || "عضو في دمياطي";
+}
+
+async function loadRequestStatus(userId) {
+  const badge = document.getElementById("requestBadge");
+  badge.style.display = "none";
+  const { data } = await db
+    .from("showroom_requests")
+    .select("status")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (!data?.status) return;
+  badge.style.display = "inline-block";
+  if (data.status === "approved") {
+    badge.className = "pill approved";
+    badge.textContent = "طلب النشاط: مقبول";
+  } else if (data.status === "rejected") {
+    badge.className = "pill rejected";
+    badge.textContent = "طلب النشاط: مرفوض";
   } else {
-    about.classList.add("hidden");
-    posts.classList.remove("hidden");
-    renderPosts(tab);
+    badge.className = "pill pending";
+    badge.textContent = "طلب النشاط: قيد المراجعة";
   }
 }
 
-async function uploadAvatar() {
-  const button = document.getElementById("uploadButton");
-  const file = document.getElementById("avatarFile").files[0];
-  if (!file) { alert("اختار صورة أولاً من علامة الكاميرا"); return; }
-  if (!file.type.startsWith("image/")) { alert("اختار ملف صورة فقط"); return; }
-  if (file.size > 5 * 1024 * 1024) { alert("حجم الصورة يجب ألا يتجاوز 5 ميجابايت"); return; }
+async function loadMyPosts(userId) {
+  const wrap = document.getElementById("myPostsList");
+  wrap.innerHTML = '<div class="empty-card">جارٍ تحميل منشوراتك...</div>';
 
-  button.disabled = true;
-  button.textContent = "جارٍ الرفع...";
+  const { data, error } = await db
+    .from("posts")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  if (error) {
+    wrap.innerHTML = '<div class="empty-card">تعذر تحميل منشوراتك حالياً.</div>';
+    return;
+  }
+  if (!data || !data.length) {
+    wrap.innerHTML = '<div class="empty-card">لم تنشر أي منشورات بعد. يمكنك النشر من الصفحة الرئيسية.</div>';
+    return;
+  }
+
+  wrap.innerHTML = data.map(p => {
+    const dt = p.created_at ? new Date(p.created_at).toLocaleDateString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+    return `
+      <article class="my-post">
+        <div class="my-post-head">
+          <span class="my-post-date">${esc(dt)}</span>
+          <button type="button" class="del-mini" onclick="deleteMyPost(${Number(p.id)})">حذف</button>
+        </div>
+        ${p.title ? `<div style="font-weight:800;margin-bottom:4px;color:var(--petrol-dark)">${esc(p.title)}</div>` : ""}
+        <div class="my-post-text">${esc(p.description || "")}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function deleteMyPost(postId) {
+  if (!currentUser) return;
+  if (!confirm("هل تريد حذف هذا المنشور؟")) return;
+  const { error } = await db.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
+  if (error) {
+    alert("تعذر حذف المنشور: " + error.message);
+    return;
+  }
+  await loadMyPosts(currentUser.id);
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  const btn = document.getElementById("saveProfileBtn");
+  const nameVal = document.getElementById("displayNameInput").value.trim();
+  const phoneVal = document.getElementById("phoneInput").value.trim();
+  const avatarFile = document.getElementById("avatarFile").files?.[0] || null;
+
+  if (!nameVal) {
+    showMsg("من فضلك اكتب الاسم الظاهر.", true);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "جارٍ الحفظ...";
+
   try {
-    const { data: userData, error: userError } = await db.auth.getUser();
-    if (userError || !userData.user) { alert("سجل الدخول أولاً"); return; }
-    const user = userData.user;
-    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
-    const path = user.id + "/" + Date.now() + "." + ext;
-    const { error: uploadError } = await db.storage.from("profile-images").upload(path, file, { upsert: false, contentType: file.type });
-    if (uploadError) { alert("تعذر رفع الصورة: " + uploadError.message); return; }
-    const { data } = db.storage.from("profile-images").getPublicUrl(path);
-    const imageUrl = data.publicUrl;
-    const { error: updateError } = await db.auth.updateUser({ data: { avatar_url: imageUrl } });
-    if (updateError) { alert("تم رفع الصورة لكن تعذر حفظ بياناتها: " + updateError.message); return; }
-    document.getElementById("avatar").src = imageUrl;
-    alert("تم تحديث الصورة الشخصية بنجاح");
+    let avatarUrl = currentUser.user_metadata?.avatar_url || null;
+    if (avatarFile) {
+      if (!avatarFile.type.startsWith("image/")) {
+        throw new Error("اختر ملف صورة صحيح.");
+      }
+      const ext = (avatarFile.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+      const path = `${currentUser.id}/avatar_${Date.now()}.${ext}`;
+      const { error: upErr } = await db.storage.from("post-images").upload(path, avatarFile);
+      if (upErr) throw upErr;
+      const { data: pub } = db.storage.from("post-images").getPublicUrl(path);
+      avatarUrl = pub.publicUrl;
+    }
+
+    const meta = { ...(currentUser.user_metadata || {}) };
+    if (meta.account_type === "showroom") {
+      meta.showroom_name = nameVal;
+    } else {
+      meta.full_name = nameVal;
+    }
+    meta.phone = phoneVal;
+    if (avatarUrl) meta.avatar_url = avatarUrl;
+
+    const { data, error } = await db.auth.updateUser({ data: meta });
+    if (error) throw error;
+    currentUser = data.user;
     document.getElementById("avatarFile").value = "";
-  } catch (e) {
-    alert("حدث خطأ أثناء رفع الصورة: " + e.message);
+    renderProfile();
+    showMsg("تم حفظ بيانات حسابك بنجاح.");
+  } catch (err) {
+    showMsg("تعذر حفظ التعديلات: " + (err.message || "خطأ غير معروف"), true);
   } finally {
-    button.disabled = false;
-    button.textContent = "حفظ الصورة";
+    btn.disabled = false;
+    btn.textContent = "حفظ التعديلات";
   }
 }
 
-async function loadProfile() {
-  const { data, error } = await db.auth.getUser();
-  if (error || !data.user) {
-    setMessage("يرجى تسجيل الدخول أولاً.");
-    document.getElementById("myPosts").textContent = "سجل الدخول لعرض منشوراتك.";
+async function signOutUser() {
+  await db.auth.signOut();
+  currentUser = null;
+  renderProfile();
+}
+
+function renderProfile() {
+  const guestBox = document.getElementById("guestBox");
+  const content = document.getElementById("profileContent");
+
+  if (!currentUser) {
+    guestBox.style.display = "block";
+    content.style.display = "none";
     return;
   }
-  const user = data.user;
-  const info = user.user_metadata || {};
-  const fullName = info.full_name || info.showroom_name || "عضو دمياطي";
-  document.getElementById("name").textContent = fullName;
-  document.getElementById("aboutName").textContent = fullName;
-  document.getElementById("email").textContent = user.email || "—";
-  document.getElementById("phone").textContent = info.phone || "غير مسجل";
-  document.getElementById("type").textContent = info.account_type === "business" ? "معرض / نشاط تجاري" : "عميل";
-  document.getElementById("accountLine").textContent = info.account_type === "business" ? "حساب معرض أو نشاط تجاري" : "عضو في مجتمع دمياطي";
-  document.getElementById("governorate").textContent = info.governorate || "غير مسجلة";
-  if (info.avatar_url) document.getElementById("avatar").src = info.avatar_url;
-  if (info.showroom_name) {
-    document.getElementById("showroom").textContent = info.showroom_name;
-    document.getElementById("showroomRow").hidden = false;
-  }
-  setMessage("", false);
+
+  guestBox.style.display = "none";
+  content.style.display = "block";
+
+  const meta = currentUser.user_metadata || {};
+  const isShowroom = meta.account_type === "showroom";
+  const displayName = getDisplayName(currentUser);
+
+  document.getElementById("profileTitle").textContent = displayName;
+  document.getElementById("profileEmail").textContent = currentUser.email || "";
+  document.getElementById("profileAvatar").src = meta.avatar_url || "https://placehold.co/120x120/ebf3f2/14494c?text=D";
+  document.getElementById("accountBadge").textContent = isShowroom ? (meta.activity_type ? `حساب ${meta.activity_type}` : "حساب معرض / ورشة") : "حساب عميل";
+  document.getElementById("displayNameInput").value = displayName;
+  document.getElementById("phoneInput").value = meta.phone || "";
+
+  loadRequestStatus(currentUser.id);
+  loadMyPosts(currentUser.id);
 }
 
-async function editProfile() {
-  const { data, error } = await db.auth.getUser();
-  if (error || !data.user) { alert("سجل الدخول أولاً"); return; }
-  const current = data.user.user_metadata || {};
-  const name = prompt("اكتب الاسم الذي تريد ظهوره في حسابك:", current.full_name || current.showroom_name || "");
-  if (name === null) return;
-  const bio = prompt("اكتب نبذة قصيرة عنك أو عن معرضك:", current.bio || "");
-  if (bio === null) return;
-  const { error: updateError } = await db.auth.updateUser({ data: { full_name: name.trim(), bio: bio.trim() } });
-  if (updateError) { alert("تعذر تحديث البيانات: " + updateError.message); return; }
-  document.getElementById("name").textContent = name.trim() || "عضو دمياطي";
-  document.getElementById("aboutName").textContent = name.trim() || "عضو دمياطي";
-  alert("تم تحديث بياناتك بنجاح");
-}
-
-function makeImage(url) {
-  const img = document.createElement("img");
-  img.src = url;
-  img.alt = "صورة من المنشور";
-  img.loading = "lazy";
-  return img;
-}
-
-function renderPosts(mode="posts") {
-  const box = document.getElementById("myPosts");
-  box.innerHTML = "";
-  let posts = cachedPosts;
-  if (mode === "photos") posts = posts.filter(p => p.image_url || (p.extraImages && p.extraImages.length));
-  document.getElementById("postsHeading").textContent = mode === "photos" ? "صوري" : "منشوراتي";
-  if (!posts.length) {
-    box.className = "empty";
-    box.textContent = mode === "photos" ? "لا توجد صور منشورة حتى الآن" : "لم تنشر أي منشورات حتى الآن";
-    return;
-  }
-  box.className = "";
-  posts.forEach(post => {
-    const item = document.createElement("article");
-    item.className = "post";
-    if (post.title) {
-      const title = document.createElement("h4");
-      title.className = "post-title";
-      title.textContent = post.title;
-      item.append(title);
-    }
-    if (post.description) {
-      const desc = document.createElement("p");
-      desc.className = "post-desc";
-      desc.textContent = post.description;
-      item.append(desc);
-    }
-    const date = document.createElement("div");
-    date.className = "post-date";
-    date.textContent = post.created_at ? new Date(post.created_at).toLocaleString("ar-EG") : "";
-    item.append(date);
-    const urls = [];
-    if (post.image_url) urls.push(post.image_url);
-    (post.extraImages || []).forEach(x => { if (x.image_url && !urls.includes(x.image_url)) urls.push(x.image_url); });
-    if (urls.length) {
-      const images = document.createElement("div");
-      images.className = "post-images";
-      urls.forEach(url => images.append(makeImage(url)));
-      item.append(images);
-    }
-    if (post.price) {
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = "السعر: " + post.price + " جنيه";
-      item.append(price);
-    }
-    box.append(item);
+async function init() {
+  const { data } = await db.auth.getSession();
+  currentUser = data?.session?.user || null;
+  renderProfile();
+  db.auth.onAuthStateChange((_ev, session) => {
+    currentUser = session?.user || null;
+    renderProfile();
   });
 }
 
-async function loadMyPosts() {
-  const box = document.getElementById("myPosts");
-  const { data: userData, error: userError } = await db.auth.getUser();
-  const user = userData && userData.user;
-  if (userError || !user) { box.textContent = "سجل الدخول لعرض منشوراتك."; return; }
-
-  const { data, error } = await db.from("posts").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
-  if (error) { box.textContent = "تعذر تحميل المنشورات: " + error.message; return; }
-  cachedPosts = data || [];
-  if (cachedPosts.length) {
-    const ids = cachedPosts.map(p => p.id);
-    const { data: images, error: imagesError } = await db.from("post_images").select("post_id,image_url").in("post_id", ids);
-    if (!imagesError && images) {
-      cachedPosts.forEach(post => post.extraImages = images.filter(img => String(img.post_id) === String(post.id)));
-    }
-  }
-  document.getElementById("postCount").textContent = cachedPosts.length;
-  const photoTotal = cachedPosts.reduce((sum, post) => sum + (post.image_url ? 1 : 0) + (post.extraImages || []).length, 0);
-  document.getElementById("photoCount").textContent = photoTotal;
-  if (ids.length) {
-    const { count } = await db.from("post_likes").select("*", { count: "exact", head: true }).in("post_id", ids);
-    document.getElementById("likeCount").textContent = count || 0;
-  }
-  renderPosts("posts");
-}
-
-async function logout() {
-  const { error } = await db.auth.signOut();
-  if (error) { alert("تعذر تسجيل الخروج: " + error.message); return; }
-  location.href = "login.html";
-}
-
-loadProfile();
-loadMyPosts();
+init();
 </script>
 </body>
 </html>

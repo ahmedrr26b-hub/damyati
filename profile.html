@@ -85,10 +85,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--petrol);background:#f
       <h2 style="margin-bottom:6px">تعديل بيانات الحساب والصورة والسيرة الذاتية</h2>
 
       <label for="editName">الاسم أو اسم المعرض / الورشة / المصنع *</label>
-      <input id="editName" type="text" placeholder="مثال: ربيع الجزار للأثاث">
+      <input id="editName" type="text" autocomplete="name" placeholder="مثال: ربيع الجزار للأثاث">
 
       <label for="editPhone">رقم الهاتف</label>
-      <input id="editPhone" type="tel" placeholder="01xxxxxxxxx">
+      <input id="editPhone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
 
       <label for="editBio">السيرة الذاتية / نبذة عن النشاط أو الخبرة</label>
       <textarea id="editBio" rows="3" placeholder="اكتب نبذة مختصرة عن تخصصك أو معرضك أو ورشتك..."></textarea>
@@ -103,10 +103,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--petrol);background:#f
     <form id="quickLoginForm" class="login-box" onsubmit="doQuickLogin(event)">
       <div style="font-weight:900;font-size:14px;color:var(--dark);margin-bottom:4px">تسجيل الدخول السريع لحسابك</div>
       <label for="loginEmail">البريد الإلكتروني</label>
-      <input id="loginEmail" type="email" required placeholder="example@mail.com">
+      <input id="loginEmail" type="email" autocomplete="email" required placeholder="example@mail.com">
       <label for="loginPass">كلمة المرور</label>
-      <input id="loginPass" type="password" required placeholder="••••••••">
+      <input id="loginPass" type="password" autocomplete="current-password" required placeholder="••••••••">
       <button id="loginSubmitBtn" class="btn" type="submit" style="width:100%;margin-top:12px">دخول إلى حسابي</button>
+      <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
     </form>
 
     <div id="debugErr"></div>
@@ -126,17 +127,3 @@ input:focus,textarea:focus{outline:none;border-color:var(--petrol);background:#f
 </nav>
 
 <script>
-const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
-
-let currentUser = null;
-
-function esc(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-}
-
-function withTimeout(promise, ms = 3500) {
-  return Promise.race([
-    promise,
-    new Promise(resolve => setTimeout

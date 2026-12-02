@@ -35,6 +35,7 @@ button,input,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.55;cursor:not-allowed}
 
+/* Header */
 .wa-header{
   position:sticky;top:0;z-index:20;
   background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
@@ -48,7 +49,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   font-size:17px;display:grid;place-items:center;flex-shrink:0;
 }
 .wa-avatar{
-  width:38px;height:38px;border-radius:50%;
+  width:40px;height:40px;border-radius:50%;object-fit:cover;
   background:rgba(255,255,255,.16);border:1.5px solid var(--gold);
   color:#f7e4c4;display:grid;place-items:center;
   font-weight:900;font-size:16px;flex-shrink:0;
@@ -63,6 +64,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 .wrap{max-width:560px;margin:10px auto 0;padding:0 10px}
 
+/* New / Direct Contact Bar */
 .peer-box{
   display:none;background:#fff;border:1px solid var(--line);
   border-radius:14px;padding:10px;margin-bottom:10px;gap:8px;align-items:center;
@@ -74,31 +76,36 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 .peer-box input:focus{border-color:var(--petrol);background:#fff}
 
+/* Separate Conversations Drawer */
 .chats-box{
   display:none;background:#fff;border:1px solid var(--line);
   border-radius:16px;padding:12px;margin-bottom:10px;
+  box-shadow:0 4px 16px rgba(12,46,48,.07);
 }
 .chats-box.open{display:block}
 .chats-head{
   display:flex;align-items:center;justify-content:space-between;
   font-weight:900;color:var(--petrol-dark);font-size:13.5px;margin-bottom:8px;
 }
-.chats-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.chats-list{display:flex;flex-direction:column;gap:6px;max-height:250px;overflow:auto}
 .chat-row{
   width:100%;border:1px solid var(--line);background:#f9fafb;text-align:right;
-  padding:9px 12px;border-radius:12px;display:flex;align-items:center;gap:10px;
+  padding:9px 11px;border-radius:14px;display:flex;align-items:center;gap:10px;
 }
 .chat-row.active,.chat-row:hover{background:var(--petrol-soft);border-color:var(--petrol)}
 .chat-mini-av{
-  width:36px;height:36px;border-radius:50%;
+  width:40px;height:40px;border-radius:50%;object-fit:cover;
   background:var(--petrol-soft);color:var(--petrol-dark);
   border:1px solid var(--gold);display:grid;place-items:center;
-  font-weight:900;font-size:14px;flex-shrink:0;
+  font-weight:900;font-size:15px;flex-shrink:0;
 }
 .chat-mini-txt{flex:1;min-width:0}
-.chat-mini-name{font-size:13px;font-weight:800}
-.chat-mini-last{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-mini-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.chat-mini-name{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-mini-time{font-size:10.5px;color:var(--muted);flex-shrink:0}
+.chat-mini-last{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 
+/* Active Individual Thread */
 .chat-card{
   background:var(--surface);border:1px solid var(--line);
   border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(12,46,48,.07);
@@ -152,6 +159,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 .err-msg.show{display:block}
 
+/* Stickers & Emoji Tray */
 .tray{
   display:none;background:#fafbfc;border-top:1px solid var(--line);
   padding:10px 12px;max-height:190px;overflow:auto;
@@ -170,6 +178,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   padding:4px 8px;font-size:17px;line-height:1.25;
 }
 
+/* Composer */
 .composer{
   background:#f7f8fa;border-top:1px solid var(--line);
   padding:8px 10px;display:flex;align-items:flex-end;gap:7px;
@@ -211,25 +220,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <body>
 
 <header class="wa-header">
-  <button type="button" class="h-btn" onclick="toggleChats()" title="المحادثات" aria-label="المحادثات">☰</button>
-  <div class="wa-avatar">د</div>
+  <button type="button" class="h-btn" onclick="toggleChats()" title="محادثات الأشخاص" aria-label="محادثات الأشخاص">☰</button>
+  <img id="peerAvatar" class="wa-avatar" src="https://placehold.co/80x80/ebf3f2/14494c?text=D" alt="">
   <div class="wa-title-wrap">
-    <div class="wa-title" id="peerName">دمياطي شات</div>
-    <div class="wa-sub" id="peerSub">جارٍ التحميل...</div>
+    <div class="wa-title" id="peerName">محادثات دمياطي</div>
+    <div class="wa-sub" id="peerSub">كل شخص له محادثة خاصة منفصلة</div>
   </div>
-  <button type="button" class="h-btn" onclick="togglePeerBar()" title="معرف المستلم" aria-label="معرف المستلم">👤</button>
+  <button type="button" class="h-btn" onclick="togglePeerBar()" title="بدء محادثة جديدة" aria-label="بدء محادثة جديدة">👤</button>
   <a class="wa-home" href="index.html">الرئيسية</a>
 </header>
 
 <div class="wrap">
   <div class="peer-box" id="peerBar">
-    <input id="receiverIdInput" type="text" placeholder="معرف المستلم (User ID)" oninput="updatePeer()">
-    <button type="button" class="wa-home" style="border:0;background:var(--petrol)" onclick="togglePeerBar(false)">تم</button>
+    <input id="receiverIdInput" type="text" placeholder="أدخل معرف الشخص (User ID) لفتح محادثته الخاصة" oninput="updatePeer()">
+    <button type="button" class="wa-home" style="border:0;background:var(--petrol)" onclick="togglePeerBar(false)">فتح</button>
   </div>
 
   <div class="chats-box" id="chatsBox">
     <div class="chats-head">
-      <span>المحادثات الأخيرة</span>
+      <span>محادثات الأشخاص الخاصة</span>
       <button type="button" class="h-btn" style="width:28px;height:28px;font-size:15px;background:var(--petrol-soft);color:var(--petrol-dark)" onclick="toggleChats(false)">×</button>
     </div>
     <div class="chats-list" id="chatsList">
@@ -241,7 +250,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div id="messagesArea" class="messages-area">
       <div class="empty-bubble">
         <div class="empty-title">مرحباً بك في رسائل دمياطي</div>
-        <div class="empty-desc">جارٍ التحقق من الحساب والمحادثات...</div>
+        <div class="empty-desc">جارٍ التحقق من الحساب والمحادثات الخاصة...</div>
       </div>
     </div>
 
@@ -256,7 +265,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
     <div class="composer">
       <button type="button" class="emo-btn" onclick="toggleTray()" title="الاستيكرات" aria-label="الاستيكرات">😊</button>
-      <textarea id="msgInput" class="msg-ta" rows="1" placeholder="اكتب رسالتك..." onkeydown="onEnter(event)"></textarea>
+      <textarea id="msgInput" class="msg-ta" rows="1" placeholder="اكتب رسالتك في هذه المحادثة الخاصة..." onkeydown="onEnter(event)"></textarea>
       <button type="button" id="sendBtn" class="send-btn" onclick="sendText()" title="إرسال" aria-label="إرسال">➤</button>
     </div>
   </section>
@@ -287,6 +296,35 @@ let db = null;
 let user = null;
 let messages = [];
 let partnerId = "";
+const contactsMeta = new Map();
+
+function getContactInfo(id) {
+  if (contactsMeta.has(id)) return contactsMeta.get(id);
+  return {
+    name: "عضو (" + id.slice(0, 6) + ")",
+    avatar: "https://placehold.co/80x80/ebf3f2/14494c?text=D"
+  };
+}
+
+async function loadKnownContacts() {
+  if (!db) return;
+  try {
+    const [pRes, rRes] = await Promise.all([
+      db.from("posts").select("user_id,user_name,user_avatar").limit(120),
+      db.from("reels").select("user_id,user_name,user_avatar").limit(120)
+    ]);
+    const rows = [...(pRes.data || []), ...(rRes.data || [])];
+    rows.forEach(r => {
+      if (!r.user_id) return;
+      if (!contactsMeta.has(r.user_id)) {
+        contactsMeta.set(r.user_id, {
+          name: r.user_name || ("عضو (" + r.user_id.slice(0, 6) + ")"),
+          avatar: r.user_avatar || "https://placehold.co/80x80/ebf3f2/14494c?text=D"
+        });
+      }
+    });
+  } catch (_) {}
+}
 
 function buildTray() {
   const sBox = document.getElementById("stickerGrid");
@@ -347,9 +385,16 @@ function formatClock(iso) {
 
 function updatePeer() {
   partnerId = document.getElementById("receiverIdInput").value.trim();
-  document.getElementById("peerName").textContent = partnerId ? "عضو: " + partnerId.slice(0, 10) + "..." : "دمياطي شات";
-  if (user) {
-    document.getElementById("peerSub").textContent = partnerId ? "متصل عبر دمياطي" : "اضغط 👤 لإدخال معرف أو ☰ للمحادثات";
+  const av = document.getElementById("peerAvatar");
+  if (partnerId) {
+    const info = getContactInfo(partnerId);
+    document.getElementById("peerName").textContent = info.name;
+    av.src = info.avatar;
+    if (user) document.getElementById("peerSub").textContent = "محادثة خاصة • المعرف: " + partnerId.slice(0, 8) + "...";
+  } else {
+    document.getElementById("peerName").textContent = "محادثات دمياطي";
+    av.src = "https://placehold.co/80x80/ebf3f2/14494c?text=D";
+    if (user) document.getElementById("peerSub").textContent = "اختر شخصاً من ☰ أو أضف معرفاً من 👤";
   }
   renderChatsList();
   renderStream();
@@ -358,49 +403,69 @@ function updatePeer() {
 function renderChatsList() {
   const list = document.getElementById("chatsList");
   if (!user) return;
-  const peers = new Map();
+
+  // تجميع كل شخص في محادثة مستقلة بآخر رسالة وتوقيتها
+  const threads = new Map();
   messages.forEach(m => {
     const other = m.sender_id === user.id ? m.receiver_id : m.sender_id;
-    if (other && other !== user.id) peers.set(other, m.content || "");
+    if (!other || other === user.id) return;
+    threads.set(other, {
+      lastText: m.content || "",
+      lastTime: m.created_at || ""
+    });
   });
-  if (partnerId && partnerId !== user.id && !peers.has(partnerId)) {
-    peers.set(partnerId, "محادثة جديدة");
+
+  if (partnerId && partnerId !== user.id && !threads.has(partnerId)) {
+    threads.set(partnerId, { lastText: "محادثة جديدة", lastTime: "" });
   }
-  if (!peers.size) {
-    list.innerHTML = '<div class="chat-mini-last" style="padding:6px">لا توجد محادثات بعد.</div>';
+
+  if (!threads.size) {
+    list.innerHTML = '<div class="chat-mini-last" style="padding:6px">لا توجد محادثات بعد. اضغط مراسلة على أي منشور أو ريل.</div>';
     return;
   }
-  list.innerHTML = "";
-  peers.forEach((last, pid) => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = "chat-row" + (pid === partnerId ? " active" : "");
 
-    const av = document.createElement("div");
+  list.innerHTML = "";
+  threads.forEach((meta, pid) => {
+    const contact = getContactInfo(pid);
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "chat-row" + (pid === partnerId ? " active" : "");
+
+    const av = document.createElement("img");
     av.className = "chat-mini-av";
-    av.textContent = "د";
+    av.src = contact.avatar;
+    av.alt = "";
 
     const txt = document.createElement("div");
     txt.className = "chat-mini-txt";
 
+    const top = document.createElement("div");
+    top.className = "chat-mini-top";
+
     const nm = document.createElement("div");
     nm.className = "chat-mini-name";
-    nm.textContent = "عضو: " + pid.slice(0, 8) + "...";
+    nm.textContent = contact.name;
+
+    const tm = document.createElement("div");
+    tm.className = "chat-mini-time";
+    tm.textContent = formatClock(meta.lastTime);
 
     const pv = document.createElement("div");
     pv.className = "chat-mini-last";
-    pv.textContent = last;
+    pv.textContent = meta.lastText;
 
-    txt.append(nm, pv);
-    item.append(av, txt);
-    item.addEventListener("click", () => {
+    top.append(nm, tm);
+    txt.append(top, pv);
+    row.append(av, txt);
+
+    row.addEventListener("click", () => {
       partnerId = pid;
       document.getElementById("receiverIdInput").value = pid;
       hideErr();
       updatePeer();
       toggleChats(false);
     });
-    list.appendChild(item);
+    list.appendChild(row);
   });
 }
 
@@ -408,32 +473,37 @@ function renderStream() {
   const box = document.getElementById("messagesArea");
   if (!user) {
     box.innerHTML = `<div class="empty-bubble">
-      <div class="empty-title">سجّل دخولك لفتح الشات</div>
-      <div class="empty-desc">تواصل مباشرة مع الورش والمعارض والأعضاء في دمياطي.</div>
+      <div class="empty-title">سجّل دخولك لفتح محادثاتك</div>
+      <div class="empty-desc">كل شخص له محادثة خاصة مستقلة مع الورش والمعارض والأعضاء.</div>
       <a href="index.html" class="empty-cta">الذهاب إلى الرئيسية</a>
     </div>`;
     return;
   }
   if (!partnerId) {
     box.innerHTML = `<div class="empty-bubble">
-      <div class="empty-title">ابدأ محادثة جديدة</div>
-      <div class="empty-desc">اضغط أيقونة 👤 بالأعلى لإدخال معرف المستلم أو ☰ لعرض محادثاتك السابقة.</div>
+      <div class="empty-title">اختر محادثة شخصية</div>
+      <div class="empty-desc">اضغط ☰ لعرض محادثات الأشخاص الخاصة أو 👤 لفتح محادثة جديدة بمعرف الشخص.</div>
     </div>`;
     return;
   }
-  const list = messages.filter(m =>
+
+  // فلترة صارمة بحيث تظهر رسائل هذا الشخص فقط في محادثته الخاصة
+  const threadMsgs = messages.filter(m =>
     (m.sender_id === user.id && m.receiver_id === partnerId) ||
     (m.sender_id === partnerId && m.receiver_id === user.id)
   );
-  if (!list.length) {
+
+  if (!threadMsgs.length) {
+    const contact = getContactInfo(partnerId);
     box.innerHTML = `<div class="empty-bubble">
-      <div class="empty-title">لا توجد رسائل بعد</div>
-      <div class="empty-desc">اكتب رسالتك في الأسفل أو اختر استيكر جاهز من أيقونة 😊</div>
+      <div class="empty-title">محادثة خاصة مع ${contact.name}</div>
+      <div class="empty-desc">لا توجد رسائل بعد في هذه المحادثة. ابدأ الرسالة الأولى أو اختر استيكر من 😊</div>
     </div>`;
     return;
   }
+
   box.innerHTML = "";
-  list.forEach(m => {
+  threadMsgs.forEach(m => {
     const mine = m.sender_id === user.id;
     const row = document.createElement("div");
     row.className = "m-row " + (mine ? "me" : "other");
@@ -459,7 +529,7 @@ async function fetchMessages() {
     .select("*")
     .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
     .order("created_at", { ascending: true })
-    .limit(180);
+    .limit(240);
 
   if (error) {
     showErr("تعذر تحميل الرسائل: تأكد من إنشاء جدول messages في Supabase (" + error.message + ")");
@@ -467,8 +537,7 @@ async function fetchMessages() {
   }
   hideErr();
   messages = data || [];
-  renderChatsList();
-  renderStream();
+  updatePeer();
 }
 
 async function sendPayload(rawText) {
@@ -480,8 +549,81 @@ async function sendPayload(rawText) {
   const text = (rawText || "").trim();
   if (!to) {
     togglePeerBar(true);
-    showErr("اكتب معرف المستلم أولاً.");
+    showErr("حدد الشخص أولاً.");
     return;
   }
   if (to === user.id) {
-    show
+    showErr("لا يمكنك مراسلة نفسك.");
+    return;
+  }
+  if (!text) return;
+
+  const btn = document.getElementById("sendBtn");
+  btn.disabled = true;
+  hideErr();
+
+  try {
+    const { error } = await db.from("messages").insert({
+      sender_id: user.id,
+      receiver_id: to,
+      content: text
+    });
+    if (error) throw error;
+    partnerId = to;
+    document.getElementById("msgInput").value = "";
+    toggleTray(false);
+    await fetchMessages();
+  } catch (err) {
+    showErr("تعذر الإرسال: " + (err.message || "خطأ غير معروف"));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function sendText() {
+  sendPayload(document.getElementById("msgInput").value);
+}
+function onEnter(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendText();
+  }
+}
+
+async function startChat() {
+  buildTray();
+  const params = new URLSearchParams(location.search);
+  const to = (params.get("to") || "").trim();
+  if (to) {
+    partnerId = to;
+    document.getElementById("receiverIdInput").value = to;
+  }
+
+  try {
+    if (!window.supabase) {
+      document.getElementById("peerSub").textContent = "تعذر تحميل مكتبة الاتصال";
+      renderStream();
+      return;
+    }
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    await loadKnownContacts();
+
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+    user = data?.session?.user || null;
+    document.getElementById("peerSub").textContent = user
+      ? "كل شخص له محادثة خاصة منفصلة"
+      : "غير مسجل الدخول";
+    updatePeer();
+    if (user) await fetchMessages();
+  } catch (err) {
+    document.getElementById("peerSub").textContent = "تنبيه اتصال";
+    renderStream();
+    showErr("ملاحظة: " + (err.message || "تعذر الاتصال بقاعدة البيانات"));
+  }
+}
+
+startChat();
+</script>
+</body>
+</html>

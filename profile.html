@@ -303,6 +303,13 @@ const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
 let db = null;
 let currentUser = null;
 
+function withTimeout(promise, ms = 5000) {
+  return Promise.race([
+    promise,
+    new Promise(resolve => setTimeout(() => resolve({ timedOut: true }), ms))
+  ]);
+}
+
 function esc(v) {
   return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
@@ -333,14 +340,17 @@ async function loadRequestStatus(userId) {
   const badge = document.getElementById("requestBadge");
   badge.style.display = "none";
   try {
-    const { data } = await db
-      .from("showroom_requests")
-      .select("status,governorate")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
+    const res = await withTimeout(
+      db
+        .from("showroom_requests")
+        .select("status,governorate")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      5000
+    );
+    const data = res?.data;
     if (data?.governorate) {
       document.getElementById("statGov").textContent = data.governorate;
     }
@@ -366,15 +376,21 @@ async function loadMyPosts(userId) {
   wrap.innerHTML = '<div class="empty-card">جارٍ تحميل منشوراتك...</div>';
 
   try {
-    const { data, error } = await db
-      .from("posts")
-      .select("*")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(36);
+    const res = await withTimeout(
+      db
+        .from("posts")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(36),
+      5000
+    );
 
-    if (error) throw error;
-    const rows = data || [];
+    if (res?.timedOut || res?.error) {
+      wrap.innerHTML = '<div class="empty-card">لا توجد منشورات معروضة حالياً أو تعذر الوصول لجدول المنشورات.</div>';
+      return;
+    }
+    const rows = res?.data || [];
     document.getElementById("statMyPosts").textContent = rows.length;
 
     if (!rows.length) {
@@ -426,15 +442,21 @@ async function loadMyReels(userId) {
   wrap.innerHTML = '<div class="empty-card">جارٍ تحميل الريلز...</div>';
 
   try {
-    const { data, error } = await db
-      .from("reels")
-      .select("*")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(24);
+    const res = await withTimeout(
+      db
+        .from("reels")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(24),
+      5000
+    );
 
-    if (error) throw error;
-    const rows = data || [];
+    if (res?.timedOut || res?.error) {
+      wrap.innerHTML = '<div class="empty-card">لا توجد فيديوهات ريلز معروضة حالياً.</div>';
+      return;
+    }
+    const rows = res?.data || [];
     document.getElementById("statMyReels").textContent = rows.length;
 
     if (!rows.length) {
@@ -511,4 +533,75 @@ async function saveProfile() {
     showMsg("تعذر الحفظ: " + (err.message || "خطأ غير معروف"), true);
   } finally {
     btn.disabled = false;
-    btn.textContent
+    btn.textContent = "حفظ التعديلات";
+  }
+}
+
+async function signOutUser() {
+  if (db) await db.auth.signOut();
+  currentUser = null;
+  renderProfile();
+}
+
+function renderProfile() {
+  const loadingBox = document.getElementById("loadingBox");
+  const guestBox = document.getElementById("guestBox");
+  const content = document.getElementById("profileContent");
+  const logoutBtn = document.getElementById("headerLogoutBtn");
+
+  loadingBox.style.display = "none";
+
+  if (!currentUser) {
+    guestBox.style.display = "block";
+    content.style.display = "none";
+    logoutBtn.style.display = "none";
+    return;
+  }
+
+  guestBox.style.display = "none";
+  content.style.display = "block";
+  logoutBtn.style.display = "inline-block";
+
+  const meta = currentUser.user_metadata || {};
+  const isShowroom = meta.account_type === "showroom";
+  const displayName = getDisplayName(currentUser);
+
+  document.getElementById("profileTitle").textContent = displayName;
+  document.getElementById("profileEmail").textContent = currentUser.email || "";
+  document.getElementById("profileAvatar").src = meta.avatar_url || "https://placehold.co/140x140/ebf3f2/14494c?text=D";
+  document.getElementById("accountBadge").textContent = isShowroom ? (meta.activity_type ? `حساب ${meta.activity_type}` : "معرض / ورشة") : "حساب عميل";
+  if (meta.governorate) document.getElementById("statGov").textContent = meta.governorate;
+  document.getElementById("displayNameInput").value = displayName;
+  document.getElementById("phoneInput").value = meta.phone || "";
+
+  loadRequestStatus(currentUser.id);
+  loadMyPosts(currentUser.id);
+  loadMyReels(currentUser.id);
+}
+
+async function init() {
+  try {
+    if (!window.supabase) {
+      document.getElementById("loadingBox").style.display = "none";
+      document.getElementById("guestBox").style.display = "block";
+      return;
+    }
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const res = await withTimeout(db.auth.getSession(), 5000);
+    currentUser = res?.data?.session?.user || null;
+    renderProfile();
+
+    db.auth.onAuthStateChange((_ev, session) => {
+      currentUser = session?.user || null;
+      renderProfile();
+    });
+  } catch (_) {
+    document.getElementById("loadingBox").style.display = "none";
+    document.getElementById("guestBox").style.display = "block";
+  }
+}
+
+init();
+</script>
+</body>
+</html>

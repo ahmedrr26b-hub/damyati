@@ -1,317 +1,97 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دمياطي | سوق الأثاث</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0c2e30">
+<title>سوق الأثاث | دمياطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f0f2f5;font-family:Arial;color:#222}
-header{background:#1264a3;color:white;padding:20px;text-align:center}
-nav{background:white;padding:14px;text-align:center}
-nav a{color:#1264a3;text-decoration:none;margin:8px;font-weight:bold}
-.container{max-width:650px;margin:20px auto;padding:0 12px}
-.card,.post{background:white;padding:16px;border-radius:12px;margin:14px 0;box-shadow:0 2px 6px #ddd}
-h2,h3{color:#1264a3}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{background:#1264a3;color:white;border:0;padding:13px;border-radius:8px;font-size:16px;cursor:pointer}
-button:disabled{opacity:.5}
-.owner{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.owner img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.product{width:100%;max-height:350px;object-fit:contain;border-radius:10px}
-.small{color:#777;font-size:13px}
-</style>
-</head>
-<body>
+:root{
+  --petrol:#14494c;
+  --petrol-dark:#0c2e30;
+  --petrol-soft:#ebf3f2;
+  --gold:#c59b5f;
+  --gold-soft:#fbf6ee;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --text:#1c2727;
+  --muted:#6d7b7a;
+  --line:#e5e8eb;
+  --danger:#c93b32;
+  --success:#1b7a43;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-sm:0 2px 10px rgba(12,46,48,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:88px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;transition:.18s}
+button:disabled{opacity:.55;cursor:not-allowed}
 
-<header>
-<h1>دمياطي DAMYATI</h1>
-<p>سوق الأثاث المصري يجمعنا</p>
-</header>
-
-<nav>
-<a href="index.html">الرئيسية</a>
-<a href="market.html">السوق</a>
-<a href="profile.html">صفحتي الشخصية</a>
-<a href="register.html">تسجيل معرض</a>
-</nav>
-
-<div class="container">
-
-<div class="card">
-<h2>أهلاً بك في دمياطي</h2>
-<p>بيع وشراء الأثاث في مكان واحد.</p>
-</div>
-
-<div class="card">
-<h3>📝 أضف منشورًا جديدًا</h3>
-<p id="loginMessage"></p>
-
-<form id="postForm">
-<label>نوع المنشور</label>
-<select id="postType" required>
-<option value="عرض أثاث">عرض أثاث</option>
-<option value="طلب شراء">طلب شراء</option>
-</select>
-
-<label>عنوان المنشور</label>
-<input id="title" required placeholder="مثال: غرفة نوم مودرن">
-
-<label>وصف المنشور</label>
-<textarea id="description" rows="4" placeholder="اكتب التفاصيل"></textarea>
-
-<label>السعر بالجنيه (اختياري)</label>
-<input id="price" type="number" min="0" placeholder="السعر">
-
-<label>صورة الأثاث (اختياري)</label>
-<input id="photo" type="file" accept="image/*">
-
-<button type="submit" id="publishButton">نشر المنشور</button>
-<p id="status"></p>
-</form>
-</div>
-
-<div class="card">
-<h3>📢 أحدث المنشورات</h3>
-<div id="postsList">جارٍ تحميل المنشورات...</div>
-</div>
-
-</div>
-
-<script>
-const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser = null;
-
-async function init(){
- const result = await db.auth.getUser();
- currentUser = result.data.user;
-
- if(!currentUser){
-   document.getElementById("loginMessage").innerHTML =
-   'يجب تسجيل الدخول أولاً <a href="login.html">تسجيل الدخول</a>';
-   document.getElementById("postForm").style.display = "none";
- }else{
-   document.getElementById("loginMessage").textContent =
-   "أنت مسجل الدخول ويمكنك النشر.";
- }
-
- await loadPosts();
+header{
+  position:sticky;top:0;z-index:25;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(14px);
+  padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-icon{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+  color:var(--gold);display:grid;place-items:center;
+  font-weight:900;font-size:18px;
+}
+.logo{color:var(--petrol-dark);font-size:20px;font-weight:900}
+.head-tag{
+  background:var(--gold-soft);color:#8a5e20;
+  border:1px solid #e7d0ab;padding:5px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:800;
 }
 
-document.getElementById("postForm").addEventListener("submit",async function(e){
- e.preventDefault();
+.container{max-width:660px;margin:14px auto;padding:0 14px}
 
- if(!currentUser){
-   alert("سجل الدخول أولاً");
-   return;
- }
+.card,.post{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-xl);padding:18px;margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+h1,h2,h3{margin:0 0 8px;color:var(--petrol-dark);font-weight:900}
+h1{font-size:20px}
+h2{font-size:17px}
+h3{font-size:16px}
+.sub{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 
- const status = document.getElementById("status");
- const button = document.getElementById("publishButton");
- button.disabled = true;
- status.textContent = "جارٍ نشر المنشور...";
-
- try{
-   let imageUrl = null;
-   const file = document.getElementById("photo").files[0];
-
-   if(file){
-     const ext = file.name.split(".").pop();
-     const fileName = currentUser.id + "/" + Date.now() + "." + ext;
-
-     const upload = await db.storage.from("post-images").upload(fileName,file);
-     if(upload.error) throw upload.error;
-
-     imageUrl = db.storage.from("post-images").getPublicUrl(fileName).data.publicUrl;
-   }
-
-   const info = currentUser.user_metadata || {};
-
-   const post = {
-     user_id: currentUser.id,
-     user_name: info.full_name || "مستخدم دمياطي",
-     user_avatar: info.avatar_url || null,
-     title: document.getElementById("title").value,
-     description: document.getElementById("description").value,
-     price: document.getElementById("price").value || null,
-     post_type: document.getElementById("postType").value,
-     image_url: imageUrl
-   };
-
-   const saved = await db.from("posts").insert(post);
-   if(saved.error) throw saved.error;
-
-   status.textContent = "تم نشر المنشور بنجاح";
-   this.reset();
-   await loadPosts();
-
- }catch(error){
-   status.textContent = "حدث خطأ: " + error.message;
- }finally{
-   button.disabled = false;
- }
-});
-
-async function loadPosts(){
- const list = document.getElementById("postsList");
-
- const result = await db.from("posts")
-   .select("*")
-   .order("created_at",{ascending:false});
-
- if(result.error){
-   list.textContent = "تعذر تحميل المنشورات: " + result.error.message;
-   return;
- }
-
- if(!result.data.length){
-   list.textContent = "لا توجد منشورات حتى الآن.";
-   return;
- }
-
- list.innerHTML = "";
-
- result.data.forEach(async post=>{
-   const card = document.createElement("div");
-   card.className = "post";
-
-   const owner = document.createElement("div");
-   owner.className = "owner";
-
-   const avatar = document.createElement("img");
-   avatar.src = post.user_avatar || "https://placehold.co/50x50?text=User";
-
-   const name = document.createElement("strong");
-   name.textContent = post.user_name || "مستخدم دمياطي";
-
-   owner.append(avatar,name);
-   card.append(owner);
-
-const messageBtn = document.createElement("button");
-messageBtn.style.cssText = `
-  background:#ffffff;
-  color:#1769aa;
-  border:1px solid #1769aa;
-  padding:10px 22px;
-  border-radius:25px;
-  font-size:15px;
-  cursor:pointer;
-`;
-messageBtn.textContent = "💬 راسل صاحب المنشور";
-messageBtn.onclick = () => {
-  window.location.href = "messages.html?to=" + encodeURIComponent(post.user_id);
-};
-
-   const type = document.createElement("p");
-   type.className = "small";
-   type.textContent = post.post_type || "";
-   card.append(type);
-
-   const title = document.createElement("h3");
-   title.textContent = post.title;
-   card.append(title);
-
-   const description = document.createElement("p");
-   description.textContent = post.description || "";
-   card.append(description);
-
-   if(post.image_url){
-     const image = document.createElement("img");
-     image.className = "product";
-     image.src = post.image_url;
-     card.append(image);
-   }
-
-   if(post.price){
-     const price = document.createElement("strong");
-     price.textContent = "السعر: " + post.price + " جنيه";
-     card.append(price);
-   }
-
-   // قسم الإعجابات
-const likesBox = document.createElement("div");
-likesBox.style.cssText = `
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#eaf3ff;
-  padding:12px;
-  border-radius:12px;
-  margin-top:12px;
-  gap:10px;
-`;
-
-const likeBtn = document.createElement("button");
-likeBtn.textContent = "❤️ إعجاب";
-likeBtn.style.cssText = `
-  background:#1769aa;
-  color:white;
-  border:none;
-  padding:10px 22px;
-  border-radius:25px;
-  font-size:15px;
-  cursor:pointer;
-`;
-
-const likesCount = document.createElement("span");
-likesCount.textContent = " جاري تحميل الإعجابات... ";
-
-likesBox.append(likeBtn, likesCount);
-card.append(likesBox);
-card.append(messageBtn);
-// جلب عدد الإعجابات
-const { count } = await db
-  .from("post_likes")
-  .select("*", { count: "exact", head: true })
-  .eq("post_id", post.id)
-likesCount.textContent = " " + (count || 0) + " إعجاب";
-likesCount.style.cssText = `
-  color:#1769aa;
-  font-weight:bold;
-  font-size:14px;
-`; 
-
-likeBtn.onclick = async () => {
-  const { data: { user } } = await db.auth.getUser();
-
-  if (!user) {
-    alert("سجل الدخول أولاً للإعجاب");
-    return;
-  }
-
-  const { data: existing } = await db
-    .from("post_likes")
-    .select("id")
-    .eq("post_id", post.id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (existing) {
-    await db.from("post_likes").delete().eq("id", existing.id);
-  } else {
-    await db.from("post_likes").insert({
-      post_id: post.id,
-      user_id: user.id
-    });
-  }
-
-  const { count: newCount } = await db
-    .from("post_likes")
-    .select("*", { count: "exact", head: true })
-    .eq("post_id", post.id);
-
-  likesCount.textContent = " " + (newCount || 0) + " إعجاب";
-};
-list.append(card);
- });
+label{display:block;font-size:12.5px;font-weight:800;color:var(--text);margin:11px 0 5px}
+input,textarea,select{
+  width:100%;padding:11px 13px;border:1px solid var(--line);
+  border-radius:var(--radius-md);background:#fafbfc;color:var(--text);
+  font-size:14px;outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft);
 }
 
-init();
-</script>
-</body>
-</html>
+.btn-main{
+  width:100%;margin-top:14px;border:0;border-radius:14px;padding:12px 16px;
+  background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
+  color:#fff;font-size:14px;font-weight:900;
+  box-shadow:0 6px 18px rgba(20,73,76,.2);
+}
+
+.status-box{
+  display:none;margin-top:12px;padding:11px 13px;border-radius:12px;
+  font-size:13px;font-weight:700;line-

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0c2e30">
-<title>الملف الشخصي | دمياطي</title>
+<title>حسابي | دمياطي</title>
 <style>
 :root{
   --petrol:#14494c;
@@ -54,4 +54,362 @@ header{
 .hero-top{display:flex;align-items:center;gap:14px}
 .avatar-box{
   position:relative;width:74px;height:74px;border-radius:50%;
-  background:var(--gold-soft);border:3px solid var
+  background:var(--gold-soft);border:3px solid var(--gold);
+  overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--dark);font-size:28px;font-weight:900;
+}
+.avatar-box img{width:100%;height:100%;object-fit:cover;display:none}
+.avatar-box.has-img img{display:block}
+.avatar-box.has-img .avatar-fallback{display:none}
+
+.hero-identity{flex:1;min-width:0}
+.hero-title{margin:0;font-size:18px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-sub{margin-top:4px;font-size:12.5px;color:#d7e7e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-badge{
+  display:inline-block;margin-top:6px;
+  background:rgba(197,155,95,.2);color:#f3d7ab;
+  border:1px solid rgba(197,155,95,.45);
+  padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800;
+}
+
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.14);
+  text-align:center;
+}
+.stat-box{background:rgba(255,255,255,.07);border-radius:14px;padding:9px 6px}
+.stat-val{font-size:17px;font-weight:900;color:var(--gold)}
+.stat-lbl{font-size:11px;color:#e3efef;font-weight:700;margin-top:2px}
+
+.hero-bio{
+  margin:12px 0 0;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-size:13px;line-height:1.7;color:#f1f7f7;
+  white-space:pre-wrap;overflow-wrap:anywhere;display:none;
+}
+.hero-phone{margin-top:8px;font-size:12.5px;font-weight:800;color:#f3d7ab;display:none}
+
+.actions-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:14px;
+}
+.act-btn,.act-link{
+  border:0;border-radius:12px;padding:10px 8px;
+  font-family:inherit;font-size:12.5px;font-weight:800;
+  text-align:center;text-decoration:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.act-gold{background:var(--gold);color:var(--dark)}
+.act-light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:16px;margin-bottom:14px;
+  box-shadow:0 2px 10px rgba(12,46,48,.04);
+}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+h2{margin:0;font-size:15.5px;font-weight:900;color:var(--dark)}
+.mini-btn{
+  border:0;border-radius:10px;padding:6px 11px;
+  background:var(--soft);color:var(--petrol);font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;
+}
+label{display:block;font-size:12.5px;font-weight:800;margin:10px 0 5px;color:var(--text)}
+input,textarea,select{
+  width:100%;padding:11px 12px;border:1px solid var(--line);
+  border-radius:12px;font-family:inherit;font-size:13.5px;
+  background:#fafbfc;color:var(--text);
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);background:#fff}
+
+.submit-btn{
+  width:100%;margin-top:12px;border:0;border-radius:12px;padding:11px;
+  background:linear-gradient(135deg,var(--petrol),var(--dark));
+  color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;
+}
+.msg{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.6}
+.msg.ok{display:block;background:#e8f6ee;color:var(--ok)}
+
+.my-post{
+  border:1px solid var(--line);border-radius:15px;padding:13px;
+  margin-bottom:10px;background:#fcfdfd;
+}
+.my-post-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.my-post-title{margin:0;font-size:14.5px;font-weight:900;color:var(--dark)}
+.my-post-desc{margin:6px 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.my-post-price{
+  display:inline-block;margin-top:4px;
+  background:var(--gold-soft);color:#7b5318;border:1px solid #e7d0ab;
+  padding:3px 9px;border-radius:8px;font-size:12px;font-weight:900;
+}
+.del-btn{
+  border:0;border-radius:9px;padding:5px 10px;
+  background:#fdecea;color:var(--danger);font-family:inherit;
+  font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.empty{text-align:center;color:var(--muted);padding:18px 10px;font-size:13px;line-height:1.7}
+
+.nav{
+  position:fixed;bottom:10px;left:12px;right:12px;max-width:600px;margin:0 auto;
+  display:flex;justify-content:space-around;
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:8px;box-shadow:0 6px 20px rgba(12,46,48,.1);z-index:20;
+}
+.nav a{text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:10px}
+.nav a.active{color:var(--petrol);background:var(--soft)}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><span class="icon">د</span><span>دمياطي</span></a>
+  <a class="head-link" href="messages.html">الرسائل</a>
+</header>
+
+<main class="wrap">
+  <section class="profile-hero">
+    <div class="hero-top">
+      <div id="avatarBox" class="avatar-box">
+        <span id="avatarFallback" class="avatar-fallback">د</span>
+        <img id="avImg" src="" alt="">
+      </div>
+      <div class="hero-identity">
+        <h1 id="uName" class="hero-title">الملف الشخصي</h1>
+        <div id="uEmail" class="hero-sub">حساب دمياطي للأثاث</div>
+        <span class="hero-badge">دمياطي • هوية بترولية وذهبية</span>
+      </div>
+    </div>
+
+    <div id="uPhone" class="hero-phone"></div>
+    <p id="uBio" class="hero-bio"></p>
+
+    <div class="stats-row">
+      <div class="stat-box"><div id="pCount" class="stat-val">0</div><div class="stat-lbl">منشوراتي</div></div>
+      <div class="stat-box"><div id="fInCount" class="stat-val">0</div><div class="stat-lbl">المتابِعون</div></div>
+      <div class="stat-box"><div id="fOutCount" class="stat-val">0</div><div class="stat-lbl">أتابعهم</div></div>
+    </div>
+
+    <div class="actions-bar">
+      <button class="act-btn act-gold" type="button" onclick="toggleSection('editCard')">تعديل الملف</button>
+      <a class="act-link act-light" href="market.html">السوق</a>
+      <a class="act-link act-light" href="index.html">الرئيسية</a>
+    </div>
+  </section>
+
+  <section id="editCard" class="card" style="display:none">
+    <h2>تعديل البيانات والسيرة الذاتية والصورة</h2>
+
+    <label for="fName">الاسم أو اسم المعرض / الورشة</label>
+    <input id="fName" type="text" placeholder="اكتب الاسم الظاهر">
+
+    <label for="fEmail">البريد الإلكتروني</label>
+    <input id="fEmail" type="email" placeholder="example@mail.com">
+
+    <label for="fPhone">رقم الهاتف</label>
+    <input id="fPhone" type="tel" placeholder="01xxxxxxxxx">
+
+    <label for="fBio">السيرة الذاتية / نبذة عن النشاط</label>
+    <textarea id="fBio" rows="3" placeholder="اكتب نبذة مختصرة عن تخصصك أو معرضك..."></textarea>
+
+    <label for="fAvatarUrl">رابط الصورة الشخصية أو الشعار (اختياري)</label>
+    <input id="fAvatarUrl" type="url" placeholder="https://...">
+
+    <button class="submit-btn" type="button" onclick="saveProfile()">حفظ التعديلات</button>
+    <div id="saveMsg" class="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="newPostCard" class="card" style="display:none">
+    <h2>إضافة منشور جديد من البروفايل</h2>
+    <label for="npType">النوع</label>
+    <select id="npType">
+      <option value="عرض أثاث">عرض أثاث</option>
+      <option value="طلب شراء">طلب شراء</option>
+    </select>
+
+    <label for="npTitle">العنوان</label>
+    <input id="npTitle" type="text" placeholder="مثال: سفرة دمياطي 8 كراسي">
+
+    <label for="npDesc">الوصف</label>
+    <textarea id="npDesc" rows="2" placeholder="اكتب التفاصيل والخامات..."></textarea>
+
+    <label for="npPrice">السعر بالجنيه (اختياري)</label>
+    <input id="npPrice" type="number" min="0" placeholder="مثال: 38000">
+
+    <button class="submit-btn" type="button" onclick="addProfilePost()">نشر في حسابي والسوق</button>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>منشوراتي</h2>
+      <button class="mini-btn" type="button" onclick="toggleSection('newPostCard')">+ إضافة منشور</button>
+    </div>
+    <div id="postsArea" class="empty">لا توجد منشورات بعد — اضغط «+ إضافة منشور» أو اذهب إلى السوق.</div>
+  </section>
+</main>
+
+<nav class="nav">
+  <a href="index.html">الرئيسية</a>
+  <a href="reels.html">الريلز</a>
+  <a href="messages.html">الرسائل</a>
+  <a href="my-profile.html" class="active">حسابي</a>
+</nav>
+
+<script>
+var PROFILE_KEY = "damyati_profile_clean_v1";
+var POSTS_KEY = "damyati_market_posts_v1";
+
+function readJson(key, fallback) {
+  try {
+    var raw = window.localStorage ? window.localStorage.getItem(key) : "";
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function writeJson(key, val) {
+  try {
+    if (window.localStorage) {
+      window.localStorage.setItem(key, JSON.stringify(val));
+    }
+  } catch (e) {}
+}
+
+function esc(v) {
+  return String(v || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function toggleSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var show = el.style.display === "none";
+  el.style.display = show ? "block" : "none";
+  if (show && id === "editCard") {
+    var p = readJson(PROFILE_KEY, {});
+    document.getElementById("fName").value = p.name || "";
+    document.getElementById("fEmail").value = p.email || "";
+    document.getElementById("fPhone").value = p.phone || "";
+    document.getElementById("fBio").value = p.bio || "";
+    document.getElementById("fAvatarUrl").value = p.avatar || "";
+  }
+}
+
+function applyAvatar(src) {
+  var box = document.getElementById("avatarBox");
+  var img = document.getElementById("avImg");
+  if (src) {
+    img.src = src;
+    box.classList.add("has-img");
+  } else {
+    img.src = "";
+    box.classList.remove("has-img");
+  }
+}
+
+function renderProfileView() {
+  var p = readJson(PROFILE_KEY, {});
+  var name = p.name || "الملف الشخصي";
+  document.getElementById("uName").textContent = name;
+  document.getElementById("avatarFallback").textContent = name.trim().charAt(0) || "د";
+  document.getElementById("uEmail").textContent = p.email || "حساب دمياطي للأثاث";
+
+  var phoneEl = document.getElementById("uPhone");
+  if (p.phone) {
+    phoneEl.style.display = "block";
+    phoneEl.textContent = "الهاتف: " + p.phone;
+  } else {
+    phoneEl.style.display = "none";
+  }
+
+  var bioEl = document.getElementById("uBio");
+  if (p.bio) {
+    bioEl.style.display = "block";
+    bioEl.textContent = p.bio;
+  } else {
+    bioEl.style.display = "none";
+  }
+
+  applyAvatar(p.avatar || "");
+}
+
+function saveProfile() {
+  var next = {
+    name: document.getElementById("fName").value.trim(),
+    email: document.getElementById("fEmail").value.trim(),
+    phone: document.getElementById("fPhone").value.trim(),
+    bio: document.getElementById("fBio").value.trim(),
+    avatar: document.getElementById("fAvatarUrl").value.trim()
+  };
+  writeJson(PROFILE_KEY, next);
+  renderProfileView();
+
+  var msg = document.getElementById("saveMsg");
+  msg.textContent = "تم حفظ بياناتك وصورتك وسيرتك الذاتية بنجاح.";
+  msg.className = "msg ok";
+  msg.style.display = "block";
+}
+
+function addProfilePost() {
+  var title = document.getElementById("npTitle").value.trim();
+  var desc = document.getElementById("npDesc").value.trim();
+  var type = document.getElementById("npType").value;
+  var price = document.getElementById("npPrice").value.trim();
+  if (!title && !desc) return;
+
+  var prof = readJson(PROFILE_KEY, {});
+  var posts = readJson(POSTS_KEY, []);
+  posts.unshift({
+    id: Date.now(),
+    owner: prof.name || "عضو دمياطي",
+    type: type,
+    title: title || type,
+    desc: desc,
+    price: price,
+    likes: 0,
+    liked: false,
+    createdAt: new Date().toLocaleDateString("ar-EG")
+  });
+  writeJson(POSTS_KEY, posts);
+
+  document.getElementById("npTitle").value = "";
+  document.getElementById("npDesc").value = "";
+  document.getElementById("npPrice").value = "";
+  document.getElementById("newPostCard").style.display = "none";
+
+  renderMyPosts();
+}
+
+function deleteMyPost(id) {
+  var posts = readJson(POSTS_KEY, []);
+  var filtered = posts.filter(function (p) { return p.id !== id; });
+  writeJson(POSTS_KEY, filtered);
+  renderMyPosts();
+}
+
+function renderMyPosts() {
+  var posts = readJson(POSTS_KEY, []);
+  document.getElementById("pCount").textContent = posts.length;
+  var wrap = document.getElementById("postsArea");
+
+  if (!posts.length) {
+    wrap.innerHTML = '<div class="empty">لا توجد منشورات بعد — اضغط «+ إضافة منشور» أو اذهب إلى السوق.</div>';
+    return;
+  }
+
+  var html = "";
+  for (var i = 0; i < posts.length; i++) {
+    var p = posts[i];
+    var priceHtml = p.price
+      ? '<div class="my-post-price">السعر: ' + esc(Number(p.price).toLocaleString("ar-EG")) + ' جنيه</div>'
+      : "";
+
+    html += '<article class="my-post">' +
+      '<div class="my-post-top">' +
+        '<div><h3 class="my-post-title">' + esc(p.title) + '</h3><span style="font-size:11.5px;color:var(--muted);font-weight:700">' + esc(p.type || "عرض أثاث") + '</span></div>' +
+        '<button type="button

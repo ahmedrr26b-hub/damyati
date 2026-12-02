@@ -16,8 +16,8 @@
 .panel{display:none}.panel.active{display:block}.sectionTitle{font-size:18px;color:var(--dark);margin:20px 0 13px;border-right:4px solid var(--gold);padding-right:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat b{display:block;color:var(--petrol);font-size:24px;margin-bottom:5px}.stat span,.muted{font-size:12px;color:var(--muted)}
 .toolbar,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--petrol);color:#fff;font-weight:bold;font-size:12px}.btn.gold{background:#f5eddf;color:#785b2c}.btn.red{background:#fae9e7;color:var(--red)}.btn.green{background:#e5f3e9;color:var(--green)}.btn:disabled{opacity:.5}
 input,textarea,select{width:100%;border:1px solid var(--border);border-radius:8px;padding:11px;background:#fff;color:var(--text)}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.field{margin:8px 0}.message,.empty{padding:15px;text-align:center;background:#faf7f1;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.8}.error{color:var(--red);background:#fff0ee}
-.item{margin:10px 0;overflow-wrap:anywhere}.item h4{margin:0 0 8px;color:var(--dark)}.item p{font-size:13px;line-height:1.7;margin:5px 0}.preview{display:block;max-width:100%;max-height:260px;margin:10px auto;border-radius:10px}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:15px;overflow:auto}.modalCard{max-width:520px;margin:5vh auto;background:#fff;border-radius:14px;padding:17px}.modalCard h3{margin-top:0;color:var(--dark)}.modalTop{display:flex;justify-content:space-between;align-items:center}.hint{font-size:11px;color:var(--muted);line-height:1.7}.footer{text-align:center;color:#9a927f;font-size:11px;padding:20px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item{margin:10px 0;overflow-wrap:anywhere}.item h4{margin:0 0 8px;color:var(--dark)}.item p{font-size:13px;line-height:1.7;margin:5px 0}.preview{display:block;max-width:100%;max-height:260px;margin:10px auto;border-radius:10px}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:15px;overflow:auto}.modalCard{max-width:520px;margin:5vh auto;background:#fff;border-radius:14px;padding:17px}.modalCard h3{margin-top:0;color:var(--dark)}.modalTop{display:flex;justify-content:space-between;align-items:center}.hint{font-size:11px;color:var(--muted);line-height:1.7}.footer{text-align:center;color:#9a927f;font-size:11px;padding:20px}.postMedia{max-width:100%;max-height:300px;display:block;margin:10px auto;border-radius:10px}.dataLine{font-size:12px;line-height:1.8;overflow-wrap:anywhere;border-top:1px solid #eee;padding-top:6px;margin-top:6px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -28,22 +28,21 @@ input,textarea,select{width:100%;border:1px solid var(--border);border-radius:8p
 <main class="container">
 <div class="adminInfo"><div><b>المدير العام</b><small id="adminId"></small></div><span class="verified">✓ تم التحقق</span></div>
 <nav class="nav" id="nav">
-<button class="active" data-tab="overview">الرئيسية</button><button data-tab="ads">الإعلانات</button><button data-tab="members">الأعضاء</button><button data-tab="showrooms">طلبات المعارض</button><button data-tab="shipping">شركات الشحن</button><button data-tab="reports">البلاغات</button><button data-tab="partners">الرعاة والشركاء</button><button data-tab="featured">العروض المميزة</button><button data-tab="quality">جودة الأثاث</button><button data-tab="finance">التقارير المالية</button><button data-tab="admins">المشرفون</button><button data-tab="logs">سجل العمليات</button><button data-tab="settings">الإعدادات</button><button data-tab="posts">المنشورات</button>
+<button class="active" data-tab="overview">الرئيسية</button><button data-tab="ads">الإعلانات</button><button data-tab="members">الأعضاء</button><button data-tab="shipping">شركات الشحن</button><button data-tab="reports">البلاغات</button><button data-tab="partners">الرعاة والشركاء</button><button data-tab="featured">العروض المميزة</button><button data-tab="quality">جودة الأثاث</button><button data-tab="finance">التقارير المالية</button><button data-tab="admins">المشرفون</button><button data-tab="logs">سجل العمليات</button><button data-tab="settings">الإعدادات</button><button data-tab="posts">المنشورات</button>
 </nav>
-<section class="panel active" id="tab-overview"><h3 class="sectionTitle">ملخص المنصة</h3><div class="grid"><div class="stat"><b id="adsCount">—</b><span>الإعلانات</span></div><div class="stat"><b>—</b><span>الأعضاء</span></div><div class="stat"><b>—</b><span>طلبات المعارض</span></div><div class="stat"><b>—</b><span>البلاغات</span></div></div><div class="box"><p class="muted">تم تجهيز إدارة الإعلانات. بقية الأقسام ستظهر هنا بعد فحص جداولها وأعمدتها الفعلية لتجنب تعطيل بيانات الموقع.</p><button class="btn" onclick="switchTab('ads')">إدارة الإعلانات</button></div></section>
+<section class="panel active" id="tab-overview"><h3 class="sectionTitle">ملخص المنصة</h3><div class="grid"><div class="stat"><b id="adsCount">—</b><span>الإعلانات</span></div><div class="stat"><b id="postsCount">—</b><span>المنشورات</span></div><div class="stat"><b id="adminsCount">—</b><span>المشرفون</span></div></div><div class="box"><p class="muted">تم ربط الإعلانات والمشرفين والمنشورات بالجداول الموجودة. تسجيل المعارض مباشر ولا توجد طلبات انضمام أو موافقات.</p><button class="btn" onclick="switchTab('posts')">عرض المنشورات</button></div></section>
 <section class="panel" id="tab-ads"><h3 class="sectionTitle">إدارة الإعلانات بالصور والفيديو</h3><div class="toolbar"><button class="btn" onclick="openAdModal()">＋ إضافة إعلان جديد</button><button class="btn gold" onclick="loadAds()">تحديث</button></div><div class="box"><div id="adsMessage" class="message">جاري تحميل الإعلانات...</div><div id="adsList"></div></div></section>
-<section class="panel" id="tab-members"><h3 class="sectionTitle">الأعضاء</h3><div class="box"><div class="message">سيتم ربط هذا القسم بعد التأكد من أعمدة جدول ملفات الأعضاء. لن نعرض بيانات بافتراضات غير مؤكدة.</div></div></section>
-<section class="panel" id="tab-showrooms"><h3 class="sectionTitle">طلبات المعارض</h3><div class="box"><div class="message">سيتم ربط هذا القسم بعد فحص أعمدة الطلبات الحالية.</div></div></section>
-<section class="panel" id="tab-shipping"><h3 class="sectionTitle">شركات الشحن</h3><div class="box"><div class="message">القسم جاهز للتوصيل بعد التحقق من جدول شركات الشحن.</div></div></section>
-<section class="panel" id="tab-reports"><h3 class="sectionTitle">البلاغات</h3><div class="box"><div class="message">القسم جاهز للتوصيل بعد التحقق من جدول البلاغات.</div></div></section>
-<section class="panel" id="tab-partners"><h3 class="sectionTitle">الرعاة والشركاء</h3><div class="box"><div class="message">القسم جاهز للتوصيل بعد التحقق من جدوله.</div></div></section>
-<section class="panel" id="tab-featured"><h3 class="sectionTitle">العروض المميزة</h3><div class="box"><div class="message">القسم جاهز للتوصيل بعد التحقق من جدوله.</div></div></section>
-<section class="panel" id="tab-quality"><h3 class="sectionTitle">جودة الأثاث</h3><div class="box"><div class="message">القسم جاهز للتوصيل بعد التحقق من جدوله.</div></div></section>
-<section class="panel" id="tab-finance"><h3 class="sectionTitle">التقارير المالية</h3><div class="box"><div class="message">القسم جاهز للتوصيل بعد التحقق من جدوله.</div></div></section>
+<section class="panel" id="tab-members"><h3 class="sectionTitle">الأعضاء</h3><div class="box"><div class="message">عرض الأعضاء يحتاج ربطًا آمنًا بمصدر ملفات الحسابات. لن نعرض بيانات غير مؤكدة.</div></div></section>
+<section class="panel" id="tab-shipping"><h3 class="sectionTitle">شركات الشحن</h3><div class="box"><div class="message">لم يتم ربط جدول شركات الشحن بعد.</div></div></section>
+<section class="panel" id="tab-reports"><h3 class="sectionTitle">البلاغات</h3><div class="box"><div class="message">لم يتم ربط جدول البلاغات بعد.</div></div></section>
+<section class="panel" id="tab-partners"><h3 class="sectionTitle">الرعاة والشركاء</h3><div class="box"><div class="message">لم يتم ربط جدول الرعاة والشركاء بعد.</div></div></section>
+<section class="panel" id="tab-featured"><h3 class="sectionTitle">العروض المميزة</h3><div class="box"><div class="message">لم يتم ربط جدول العروض المميزة بعد.</div></div></section>
+<section class="panel" id="tab-quality"><h3 class="sectionTitle">جودة الأثاث</h3><div class="box"><div class="message">لم يتم ربط جدول جودة الأثاث بعد.</div></div></section>
+<section class="panel" id="tab-finance"><h3 class="sectionTitle">التقارير المالية</h3><div class="box"><div class="message">لم يتم ربط بيانات مالية؛ لا توجد مدفوعات مفعلة حاليًا.</div></div></section>
 <section class="panel" id="tab-admins"><h3 class="sectionTitle">المشرفون</h3><div class="box"><div id="adminsList" class="message">جاري التحميل...</div></div></section>
-<section class="panel" id="tab-logs"><h3 class="sectionTitle">سجل العمليات</h3><div class="box"><div class="message">سيتم ربطه بعد التحقق من أعمدته.</div></div></section>
-<section class="panel" id="tab-settings"><h3 class="sectionTitle">الإعدادات</h3><div class="box"><div class="message">سيتم ربطه بعد التحقق من جدول الإعدادات.</div></div></section>
-<section class="panel" id="tab-posts"><h3 class="sectionTitle">المنشورات</h3><div class="box"><div class="message">لن نعدل المنشورات حتى نتحقق من أعمدتها الحالية.</div></div></section>
+<section class="panel" id="tab-logs"><h3 class="sectionTitle">سجل العمليات</h3><div class="box"><div class="message">لم يتم ربط جدول سجل العمليات بعد.</div></div></section>
+<section class="panel" id="tab-settings"><h3 class="sectionTitle">الإعدادات</h3><div class="box"><div class="message">لم يتم ربط جدول إعدادات المنصة بعد.</div></div></section>
+<section class="panel" id="tab-posts"><h3 class="sectionTitle">المنشورات</h3><div class="toolbar"><button class="btn gold" onclick="loadPosts()">تحديث المنشورات</button></div><div class="box"><div id="postsMessage" class="message">جاري تحميل المنشورات...</div><div id="postsList"></div></div></section>
 </main><footer class="footer">DAMYATI © 2026 — جميع الحقوق محفوظة</footer>
 </div>
 <div class="modal" id="adModal"><div class="modalCard"><div class="modalTop"><h3 id="modalHeading">إضافة إعلان</h3><button class="btn red" onclick="closeAdModal()">إغلاق</button></div>
@@ -83,19 +82,20 @@ async function init(){
   const check=await db.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();
   if(check.error)throw check.error;if(!check.data){showDenied('حسابك غير موجود في قائمة صلاحيات الإدارة.');return;}
   $('adminId').textContent=currentUser.id;$('loading').style.display='none';$('dashboard').style.display='block';
-  await Promise.all([loadAds(),loadAdmins()]);
+  await Promise.all([loadAds(),loadAdmins(),loadPosts()]);
  }catch(err){showDenied('حدث خطأ أثناء تشغيل لوحة الإدارة: '+(err.message||err));}
 }
 async function loadAdmins(){
  const el=$('adminsList');el.className='message';el.textContent='جاري التحميل...';
- const {data,error}=await db.from('admin_users').select('user_id,created_at').order('created_at',{ascending:false});
+ const {data,error}=await db.from('admin_users').select('*');
  if(error){el.className='message error';el.textContent='تعذر تحميل المشرفين: '+error.message;return;}
- el.className='';el.innerHTML=(data||[]).map(a=>'<div class="item"><b>معرّف المشرف:</b><p dir="ltr">'+esc(a.user_id)+'</p><span class="muted">'+esc(a.created_at||'')+'</span></div>').join('')||'<div class="empty">لا يوجد مشرفون.</div>';
+ const rows=data||[];$('adminsCount').textContent=rows.length;
+ el.className='';el.innerHTML=rows.map(a=>'<div class="item"><b>معرّف المشرف:</b><p dir="ltr">'+esc(a.user_id||a.id||'غير متاح')+'</p><span class="muted">'+esc(a.created_at||'')+'</span></div>').join('')||'<div class="empty">لا يوجد مشرفون.</div>';
 }
 function setAdsMessage(msg,isError){$('adsMessage').style.display='block';$('adsMessage').className='message'+(isError?' error':'');$('adsMessage').textContent=msg;}
 async function loadAds(){
  setAdsMessage('جاري تحميل الإعلانات...',false);$('adsList').innerHTML='';
- const {data,error}=await db.from('platform_ads').select('id,title,description,image_url,target_url,starts_at,ends_at,active,created_at,media_type').order('created_at',{ascending:false});
+ const {data,error}=await db.from('platform_ads').select('*').order('created_at',{ascending:false});
  if(error){setAdsMessage('تعذر تحميل الإعلانات: '+error.message,true);return;}
  adsCache=data||[];$('adsCount').textContent=adsCache.length;
  if(!adsCache.length){setAdsMessage('لا توجد إعلانات حتى الآن. اضغط «إضافة إعلان جديد» للبدء.',false);return;}
@@ -103,17 +103,40 @@ async function loadAds(){
  adsCache.forEach(ad=>{
   const d=document.createElement('div');d.className='item';
   const media=ad.image_url?(ad.media_type==='video'?'<video class="preview" controls playsinline src="'+esc(ad.image_url)+'"></video>':'<img class="preview" src="'+esc(ad.image_url)+'" alt="صورة الإعلان">'):'';
-  d.innerHTML='<h4>'+esc(ad.title||'إعلان بدون عنوان')+'</h4>'+media+
-   '<p>'+esc(ad.description||'')+'</p><p><b>النوع:</b> '+(ad.media_type==='video'?'فيديو':'صورة')+'</p>'+
-   '<p><b>الحالة:</b> '+(ad.active?'نشط':'متوقف')+'</p>'+
-   '<p class="muted">البداية: '+esc(ad.starts_at||'غير محدد')+' — النهاية: '+esc(ad.ends_at||'غير محدد')+'</p>'+
-   '<div class="actions"><button class="btn gold" data-edit>تعديل</button><button class="btn '+(ad.active?'red':'green')+'" data-toggle>'+(ad.active?'إيقاف':'تشغيل')+'</button><button class="btn red" data-delete>حذف</button></div>';
-  d.querySelector('[data-edit]').addEventListener('click',()=>editAd(ad));
-  d.querySelector('[data-toggle]').addEventListener('click',()=>toggleAd(ad));
-  d.querySelector('[data-delete]').addEventListener('click',()=>deleteAd(ad));
-  $('adsList').appendChild(d);
+  d.innerHTML='<h4>'+esc(ad.title||'إعلان بدون عنوان')+'</h4>'+media+'<p>'+esc(ad.description||'')+'</p><p><b>النوع:</b> '+(ad.media_type==='video'?'فيديو':'صورة')+'</p><p><b>الحالة:</b> '+(ad.active?'نشط':'متوقف')+'</p><p class="muted">البداية: '+esc(ad.starts_at||'غير محدد')+' — النهاية: '+esc(ad.ends_at||'غير محدد')+'</p><div class="actions"><button class="btn gold" data-edit>تعديل</button><button class="btn '+(ad.active?'red':'green')+'" data-toggle>'+(ad.active?'إيقاف':'تشغيل')+'</button><button class="btn red" data-delete>حذف</button></div>';
+  d.querySelector('[data-edit]').addEventListener('click',()=>editAd(ad));d.querySelector('[data-toggle]').addEventListener('click',()=>toggleAd(ad));d.querySelector('[data-delete]').addEventListener('click',()=>deleteAd(ad));$('adsList').appendChild(d);
  });
 }
+function postMedia(row){
+ const keys=['image_url','image','photo_url','media_url','video_url','file_url','images','media'];
+ for(const key of keys){const v=row[key];if(typeof v==='string'&&/^https?:\/\//i.test(v))return v;if(Array.isArray(v)){const first=v.find(x=>typeof x==='string'&&/^https?:\/\//i.test(x));if(first)return first;}}
+ return '';
+}
+function postText(row){
+ const keys=['content','text','body','description','caption','post_text'];
+ for(const key of keys)if(row[key]!==undefined&&row[key]!==null&&String(row[key]).trim())return String(row[key]);
+ return '';
+}
+function postDate(row){return row.created_at||row.updated_at||row.date||'';}
+async function loadPosts(){
+ const msg=$('postsMessage'),list=$('postsList');msg.style.display='block';msg.className='message';msg.textContent='جاري تحميل المنشورات...';list.innerHTML='';
+ let result=await db.from('posts').select('*').order('created_at',{ascending:false}).limit(100);
+ if(result.error&&/created_at|column/i.test(result.error.message))result=await db.from('posts').select('*').limit(100);
+ if(result.error){msg.className='message error';msg.textContent='تعذر تحميل المنشورات من جدول posts: '+result.error.message;return;}
+ const rows=result.data||[];$('postsCount').textContent=rows.length;
+ if(!rows.length){msg.textContent='جدول المنشورات متصل، لكنه لا يحتوي على منشورات حاليًا.';return;}
+ msg.style.display='none';
+ rows.forEach((row,index)=>{
+  const card=document.createElement('article');card.className='item';
+  const who=row.user_name||row.full_name||row.name||row.username||row.user_id||row.owner_id||'عضو';
+  const content=postText(row),media=postMedia(row),date=postDate(row);
+  let mediaHtml='';
+  if(media){const isVideo=/\.(mp4|webm|mov)(\?|$)/i.test(media)||String(row.media_type||'').toLowerCase()==='video';mediaHtml=isVideo?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':'<img class="postMedia" src="'+esc(media)+'" alt="مرفق المنشور">';}
+  card.innerHTML='<h4>منشور '+(index+1)+' — '+esc(who)+'</h4>'+(content?'<p>'+esc(content)+'</p>':'<p class="muted">لا يوجد نص ظاهر لهذا المنشور.</p>')+mediaHtml+'<p class="muted">'+esc(date)+'</p><details><summary class="muted">عرض بيانات المنشور</summary><div class="dataLine">'+Object.entries(row).filter(([k,v])=>v!==null&&v!==''&&typeof v!=='object').map(([k,v])=>'<b>'+esc(k)+':</b> '+esc(v)).join('<br>')+'</div></details>';
+  list.appendChild(card);
+ });
+}
+window.loadPosts=loadPosts;
 function updateFileAccept(){const type=$('adType').value;$('adFile').accept=type==='video'?'video/mp4,video/webm':'image/jpeg,image/png,image/webp';}
 window.updateFileAccept=updateFileAccept;
 $('adFile').addEventListener('change',()=>{
@@ -122,9 +145,7 @@ $('adFile').addEventListener('change',()=>{
  if(!f){$('filePreview').textContent='لم يتم اختيار ملف.';return;}
  const isVideo=f.type.startsWith('video/'),isImage=f.type.startsWith('image/');
  if((!isVideo&&!isImage)||f.size>104857600){$('filePreview').textContent='نوع الملف غير مسموح أو حجمه أكبر من 100 ميجابايت.';$('adFile').value='';return;}
- previewUrl=URL.createObjectURL(f);
- $('filePreview').innerHTML=isVideo?'<video class="preview" controls playsinline></video>':'<img class="preview" alt="معاينة">';
- const media=$('filePreview').querySelector('video,img');media.src=previewUrl;
+ previewUrl=URL.createObjectURL(f);$('filePreview').innerHTML=isVideo?'<video class="preview" controls playsinline></video>':'<img class="preview" alt="معاينة">';$('filePreview').querySelector('video,img').src=previewUrl;
 });
 function openAdModal(){
  $('modalHeading').textContent='إضافة إعلان';$('editingAdId').value='';$('adTitle').value='';$('adDescription').value='';$('adType').value='image';$('adFile').value='';$('adTarget').value='';$('adStart').value='';$('adEnd').value='';$('adActive').checked=true;$('filePreview').textContent='اختر صورة أو فيديو لمعاينته هنا.';updateFileAccept();$('adModal').style.display='block';
@@ -138,27 +159,16 @@ function closeAdModal(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUr
 window.closeAdModal=closeAdModal;
 async function saveAd(){
  const btn=$('saveAdBtn'),title=$('adTitle').value.trim(),type=$('adType').value,file=$('adFile').files[0],editing=$('editingAdId').value;
- if(!title){alert('اكتب عنوان الإعلان أولاً.');return;}
- if(!editing&&!file){alert('اختر صورة أو فيديو للإعلان.');return;}
+ if(!title){alert('اكتب عنوان الإعلان أولاً.');return;}if(!editing&&!file){alert('اختر صورة أو فيديو للإعلان.');return;}
  if(file){const valid=type==='video'?['video/mp4','video/webm']:['image/jpeg','image/png','image/webp'];if(!valid.includes(file.type)||file.size>104857600){alert('الملف غير مسموح أو أكبر من 100 ميجابايت.');return;}}
  btn.disabled=true;btn.textContent='جاري الحفظ...';
  try{
   let mediaUrl=editing?(adsCache.find(a=>String(a.id)===String(editing))||{}).image_url:null;
-  if(file){
-   const ext=(file.name.split('.').pop()|| (type==='video'?'mp4':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'');
-   const path=Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
-   const up=await db.storage.from('platform-ads').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
-   if(up.error)throw new Error('فشل رفع الملف: '+up.error.message);
-   const pub=db.storage.from('platform-ads').getPublicUrl(path);mediaUrl=pub.data.publicUrl;
-  }
+  if(file){const ext=(file.name.split('.').pop()||(type==='video'?'mp4':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'');const path=Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;const up=await db.storage.from('platform-ads').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(up.error)throw new Error('فشل رفع الملف: '+up.error.message);mediaUrl=db.storage.from('platform-ads').getPublicUrl(path).data.publicUrl;}
   const payload={title,description:$('adDescription').value.trim()||null,image_url:mediaUrl,target_url:$('adTarget').value.trim()||null,starts_at:$('adStart').value?new Date($('adStart').value).toISOString():null,ends_at:$('adEnd').value?new Date($('adEnd').value).toISOString():null,active:$('adActive').checked,media_type:type};
-  let result;
-  if(editing)result=await db.from('platform_ads').update(payload).eq('id',editing);
-  else result=await db.from('platform_ads').insert(payload);
-  if(result.error)throw result.error;
-  closeAdModal();await loadAds();alert('تم حفظ الإعلان بنجاح.');
- }catch(err){alert('تعذر حفظ الإعلان: '+(err.message||err));}
- finally{btn.disabled=false;btn.textContent='حفظ الإعلان';}
+  const result=editing?await db.from('platform_ads').update(payload).eq('id',editing):await db.from('platform_ads').insert(payload);
+  if(result.error)throw result.error;closeAdModal();await loadAds();alert('تم حفظ الإعلان بنجاح.');
+ }catch(err){alert('تعذر حفظ الإعلان: '+(err.message||err));}finally{btn.disabled=false;btn.textContent='حفظ الإعلان';}
 }
 window.saveAd=saveAd;
 async function toggleAd(ad){const {error}=await db.from('platform_ads').update({active:!ad.active}).eq('id',ad.id);if(error){alert('تعذر تغيير الحالة: '+error.message);return;}await loadAds();}

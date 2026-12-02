@@ -86,4 +86,429 @@ header{
   flex:1;display:grid;grid-template-columns:repeat(3,1fr);
   text-align:center;gap:4px;
 }
-.ig-stat-val{font-size:18px;font-weight:900;color:var
+.ig-stat-val{font-size:18px;font-weight:900;color:var(--petrol-dark);line-height:1.2}
+.ig-stat-lbl{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+
+.ig-bio{margin-top:12px}
+.ig-name{font-size:17px;font-weight:900;color:var(--petrol-dark);margin:0}
+.ig-sub{font-size:12.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.ig-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{
+  font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;
+  background:var(--petrol-soft);color:var(--petrol);
+}
+.pill.gold{background:var(--gold-soft);color:#8f6426;border:1px solid #ebd5b3}
+.pill.pending{background:#fff3e0;color:var(--warning)}
+.pill.approved{background:#e8f6ee;color:var(--success)}
+.pill.rejected{background:#fdecea;color:var(--danger)}
+
+.ig-buttons{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;
+}
+.btn-outline,.btn-solid{
+  border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;
+  text-align:center;text-decoration:none;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;
+}
+.btn-outline{background:#f4f6f8;color:var(--text);border:1px solid var(--line)}
+.btn-outline:hover{background:var(--petrol-soft);color:var(--petrol)}
+.btn-solid{background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));color:#fff;border:0}
+
+.ig-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:4px;margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+.ig-tab{
+  border:0;background:transparent;color:var(--muted);
+  padding:9px 6px;border-radius:12px;font-size:12.5px;font-weight:800;
+}
+.ig-tab.active{background:var(--petrol-dark);color:#fff}
+
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid-tile{
+  position:relative;aspect-ratio:1/1;background:#e8ecef;
+  border-radius:12px;overflow:hidden;border:1px solid var(--line);
+}
+.grid-tile img,.grid-tile video{width:100%;height:100%;object-fit:cover;display:block}
+.grid-caption-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.72));
+  color:#fff;padding:14px 7px 6px;font-size:11px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.grid-del{
+  position:absolute;top:6px;left:6px;width:26px;height:26px;
+  border:0;border-radius:50%;background:rgba(201,59,50,.9);
+  color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;
+}
+
+.post-list-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:14px;margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+}
+.post-list-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.post-list-date{font-size:11.5px;color:var(--muted)}
+.post-list-body{font-size:13.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.edit-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-xl);padding:18px;box-shadow:var(--shadow-sm);
+}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+input{
+  width:100%;padding:11px 13px;border:1px solid var(--line);
+  border-radius:var(--radius-md);background:#fafbfc;color:var(--text);
+  font-size:14px;outline:none;
+}
+input:focus{background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft)}
+#statusMsg{
+  display:none;margin-top:12px;padding:11px 13px;border-radius:12px;
+  font-size:13px;font-weight:700;line-height:1.7;
+}
+#statusMsg.ok{display:block;background:#e8f6ee;color:var(--success)}
+#statusMsg.err{display:block;background:#fdecea;color:var(--danger)}
+
+.empty-card{
+  background:#fff;border:1px dashed #cfd6da;border-radius:var(--radius-xl);
+  padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;
+}
+
+.bottom-nav{
+  position:fixed;bottom:10px;left:12px;right:12px;z-index:25;
+  max-width:620px;margin:0 auto;
+  display:flex;justify-content:space-around;align-items:center;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 8px 28px rgba(12,46,48,.12);padding:7px 6px;
+}
+.bottom-nav a{
+  flex:1;color:var(--muted);text-decoration:none;text-align:center;
+  font-size:11px;font-weight:700;padding:4px 2px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.bottom-nav a span{font-size:18px;line-height:1.1}
+.bottom-nav a.active,.bottom-nav a:hover{color:var(--petrol);background:var(--petrol-soft)}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <div class="brand-icon">د</div>
+    <span class="logo">دمياطي</span>
+  </a>
+  <div class="head-actions">
+    <a class="icon-action" href="messages.html">💬 الرسائل</a>
+    <button type="button" class="icon-action danger-soft" id="headerLogoutBtn" style="display:none" onclick="signOutUser()">خروج</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="loadingBox" class="empty-card">جارٍ تحميل الملف الشخصي...</div>
+
+  <div id="guestBox" class="empty-card" style="display:none">
+    <div style="font-weight:900;font-size:16px;color:var(--petrol-dark);margin-bottom:6px">أنت غير مسجل الدخول</div>
+    <div>سجّل دخولك من الرئيسية لعرض ملفك الشخصي أو بيانات معرضك/ورشتك وإدارة منشوراتك.</div>
+    <a href="index.html" class="btn-solid" style="margin-top:14px;padding:10px 20px">الذهاب إلى الرئيسية</a>
+  </div>
+
+  <div id="profileContent" style="display:none">
+    <section class="ig-header">
+      <div class="ig-top">
+        <div class="ig-avatar-wrap">
+          <img id="profileAvatar" class="ig-avatar" src="https://placehold.co/140x140/ebf3f2/14494c?text=D" alt="الصورة الشخصية">
+        </div>
+        <div class="ig-stats">
+          <div>
+            <div class="ig-stat-val" id="statMyPosts">0</div>
+            <div class="ig-stat-lbl">منشوراتي</div>
+          </div>
+          <div>
+            <div class="ig-stat-val" id="statMyReels">0</div>
+            <div class="ig-stat-lbl">ريلزي</div>
+          </div>
+          <div>
+            <div class="ig-stat-val" id="statGov">دمياط</div>
+            <div class="ig-stat-lbl">الموقع</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ig-bio">
+        <h1 id="profileTitle" class="ig-name">عضو في دمياطي</h1>
+        <div id="profileEmail" class="ig-sub"></div>
+        <div class="ig-badges">
+          <span id="accountBadge" class="pill gold">حساب عضو</span>
+          <span id="requestBadge" class="pill" style="display:none"></span>
+        </div>
+      </div>
+
+      <div class="ig-buttons">
+        <button type="button" class="btn-outline" onclick="switchTab('editTab')">✏️ تعديل الملف</button>
+        <a href="index.html" class="btn-solid">+ منشور جديد</a>
+      </div>
+    </section>
+
+    <div class="ig-tabs">
+      <button type="button" class="ig-tab active" data-tab="postsTab">⊞ المنشورات</button>
+      <button type="button" class="ig-tab" data-tab="reelsTab">🎬 الريلز</button>
+      <button type="button" class="ig-tab" data-tab="editTab">⚙️ الإعدادات</button>
+    </div>
+
+    <section id="postsTab" class="tab-panel active">
+      <div id="myPostsGrid"></div>
+    </section>
+
+    <section id="reelsTab" class="tab-panel">
+      <div id="myReelsGrid"></div>
+    </section>
+
+    <section id="editTab" class="tab-panel">
+      <div class="edit-card">
+        <h2 style="margin:0 0 8px;font-size:16px;font-weight:900;color:var(--petrol-dark)">تعديل بيانات الحساب</h2>
+        <label for="displayNameInput">الاسم أو اسم المعرض / المصنع / الورشة</label>
+        <input id="displayNameInput" type="text" placeholder="اكتب الاسم الظاهر">
+
+        <label for="phoneInput">رقم الهاتف</label>
+        <input id="phoneInput" type="tel" placeholder="01xxxxxxxxx">
+
+        <label for="avatarFile">تغيير الصورة الشخصية أو شعار النشاط</label>
+        <input id="avatarFile" type="file" accept="image/*">
+
+        <button type="button" id="saveProfileBtn" class="btn-solid" style="width:100%;margin-top:14px;padding:12px" onclick="saveProfile()">حفظ التعديلات</button>
+        <div id="statusMsg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span>🏠</span>الرئيسية</a>
+  <a href="reels.html"><span>🎬</span>الريلز</a>
+  <a href="messages.html"><span>💬</span>الرسائل</a>
+  <a href="profile.html" class="active"><span>👤</span>حسابي</a>
+</nav>
+
+<script>
+const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+
+let db = null;
+let currentUser = null;
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+function showMsg(text, isErr = false) {
+  const box = document.getElementById("statusMsg");
+  box.textContent = text;
+  box.className = isErr ? "err" : "ok";
+  box.style.display = "block";
+}
+
+function getDisplayName(user) {
+  const m = user?.user_metadata || {};
+  return m.showroom_name || m.full_name || user?.email || "عضو في دمياطي";
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll(".ig-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+}
+
+document.querySelectorAll(".ig-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+async function loadRequestStatus(userId) {
+  if (!db) return;
+  const badge = document.getElementById("requestBadge");
+  badge.style.display = "none";
+  try {
+    const { data } = await db
+      .from("showroom_requests")
+      .select("status,governorate")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (data?.governorate) {
+      document.getElementById("statGov").textContent = data.governorate;
+    }
+    if (!data?.status) return;
+
+    badge.style.display = "inline-block";
+    if (data.status === "approved") {
+      badge.className = "pill approved";
+      badge.textContent = "معتمد";
+    } else if (data.status === "rejected") {
+      badge.className = "pill rejected";
+      badge.textContent = "مرفوض";
+    } else {
+      badge.className = "pill pending";
+      badge.textContent = "قيد المراجعة";
+    }
+  } catch (_) {}
+}
+
+async function loadMyPosts(userId) {
+  const wrap = document.getElementById("myPostsGrid");
+  if (!db) return;
+  wrap.innerHTML = '<div class="empty-card">جارٍ تحميل منشوراتك...</div>';
+
+  try {
+    const { data, error } = await db
+      .from("posts")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(36);
+
+    if (error) throw error;
+    const rows = data || [];
+    document.getElementById("statMyPosts").textContent = rows.length;
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty-card">لا توجد منشورات بعد. ابدأ بالنشر من الصفحة الرئيسية.</div>';
+      return;
+    }
+
+    const withPics = rows.filter(p => p.image_url);
+    const textOnly = rows.filter(p => !p.image_url);
+
+    let html = "";
+    if (withPics.length) {
+      html += `<div class="media-grid" style="margin-bottom:12px">${withPics.map(p => `
+        <div class="grid-tile">
+          <img src="${esc(p.image_url)}" alt="" loading="lazy">
+          <button type="button" class="grid-del" onclick="deleteMyPost(${Number(p.id)})" title="حذف">×</button>
+          <div class="grid-caption-bar">${esc(p.title || p.description || "")}</div>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    if (textOnly.length) {
+      html += textOnly.map(p => {
+        const dt = p.created_at ? new Date(p.created_at).toLocaleDateString("ar-EG", { day: "numeric", month: "short" }) : "";
+        return `
+          <article class="post-list-card">
+            <div class="post-list-top">
+              <span style="font-weight:800;color:var(--petrol-dark)">${esc(p.title || p.post_type || "منشور")}</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="post-list-date">${esc(dt)}</span>
+                <button type="button" class="icon-action danger-soft" style="padding:4px 9px" onclick="deleteMyPost(${Number(p.id)})">حذف</button>
+              </div>
+            </div>
+            <div class="post-list-body">${esc(p.description || "")}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    wrap.innerHTML = html;
+  } catch (_) {
+    wrap.innerHTML = '<div class="empty-card">تعذر تحميل منشوراتك حالياً.</div>';
+  }
+}
+
+async function loadMyReels(userId) {
+  const wrap = document.getElementById("myReelsGrid");
+  if (!db) return;
+  wrap.innerHTML = '<div class="empty-card">جارٍ تحميل الريلز...</div>';
+
+  try {
+    const { data, error } = await db
+      .from("reels")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(24);
+
+    if (error) throw error;
+    const rows = data || [];
+    document.getElementById("statMyReels").textContent = rows.length;
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty-card">لم ترفع أي فيديو ريلز بعد.</div>';
+      return;
+    }
+
+    wrap.innerHTML = `<div class="media-grid">${rows.map(r => `
+      <div class="grid-tile">
+        <video src="${esc(r.video_url)}" muted playsinline preload="metadata"></video>
+        <button type="button" class="grid-del" onclick="deleteMyReel(${Number(r.id)})" title="حذف">×</button>
+        <div class="grid-caption-bar">${esc(r.caption || "فيديو ريلز")}</div>
+      </div>
+    `).join("")}</div>`;
+  } catch (_) {
+    wrap.innerHTML = '<div class="empty-card">تعذر تحميل الريلز حالياً.</div>';
+  }
+}
+
+async function deleteMyPost(postId) {
+  if (!currentUser || !db || !confirm("هل تريد حذف هذا المنشور؟")) return;
+  const { error } = await db.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
+  if (error) return alert("تعذر الحذف: " + error.message);
+  await loadMyPosts(currentUser.id);
+}
+
+async function deleteMyReel(reelId) {
+  if (!currentUser || !db || !confirm("هل تريد حذف هذا الفيديو؟")) return;
+  const { error } = await db.from("reels").delete().eq("id", reelId).eq("user_id", currentUser.id);
+  if (error) return alert("تعذر الحذف: " + error.message);
+  await loadMyReels(currentUser.id);
+}
+
+async function saveProfile() {
+  if (!currentUser || !db) return;
+  const btn = document.getElementById("saveProfileBtn");
+  const nameVal = document.getElementById("displayNameInput").value.trim();
+  const phoneVal = document.getElementById("phoneInput").value.trim();
+  const avatarFile = document.getElementById("avatarFile").files?.[0] || null;
+
+  if (!nameVal) {
+    showMsg("من فضلك اكتب الاسم الظاهر.", true);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "جارٍ الحفظ...";
+
+  try {
+    let avatarUrl = currentUser.user_metadata?.avatar_url || null;
+    if (avatarFile) {
+      if (!avatarFile.type.startsWith("image/")) throw new Error("اختر ملف صورة صحيح.");
+      const ext = (avatarFile.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+      const path = `${currentUser.id}/avatar_${Date.now()}.${ext}`;
+      const { error: upErr } = await db.storage.from("post-images").upload(path, avatarFile);
+      if (upErr) throw upErr;
+      const { data: pub } = db.storage.from("post-images").getPublicUrl(path);
+      avatarUrl = pub.publicUrl;
+    }
+
+    const meta = { ...(currentUser.user_metadata || {}) };
+    if (meta.account_type === "showroom") meta.showroom_name = nameVal;
+    else meta.full_name = nameVal;
+    meta.phone = phoneVal;
+    if (avatarUrl) meta.avatar_url = avatarUrl;
+
+    const { data, error } = await db.auth.updateUser({ data: meta });
+    if (error) throw error;
+    currentUser = data.user;
+    document.getElementById("avatarFile").value = "";
+    renderProfile();
+    showMsg("تم حفظ التعديلات بنجاح.");
+  } catch (err) {
+    showMsg("تعذر الحفظ: " + (err.message || "خطأ غير معروف"), true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent

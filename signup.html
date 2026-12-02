@@ -2,156 +2,331 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التسجيل في دمياطي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0c2e30">
+<title>إنشاء حساب | دمياطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#edf3f9;font-family:Arial;color:#222}
-header{background:#105b96;color:white;text-align:center;padding:22px}
-.container{max-width:520px;margin:25px auto;padding:15px}
-.card{background:white;padding:23px;border-radius:14px;box-shadow:0 3px 12px #ddd}
-h2{color:#105b96;text-align:center}
-label{display:block;margin-top:15px;font-weight:bold}
-input,select{width:100%;padding:12px;margin-top:7px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:9px;background:#1269a8;color:white;font-size:17px;font-weight:bold}
-button:disabled{opacity:.6}
-#message{margin-top:15px;padding:12px;border-radius:8px;display:none}
+:root{
+  --petrol:#14494c;
+  --petrol-dark:#0c2e30;
+  --petrol-soft:#ebf3f2;
+  --gold:#c59b5f;
+  --gold-soft:#fbf6ee;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --text:#1c2727;
+  --muted:#6d7b7a;
+  --line:#e5e8eb;
+  --danger:#c93b32;
+  --success:#1b7a43;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-sm:0 2px 10px rgba(12,46,48,.05);
+  --shadow-md:0 10px 28px rgba(12,46,48,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select,textarea{font:inherit}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-icon{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+  color:var(--gold);display:grid;place-items:center;
+  font-weight:900;font-size:18px;
+}
+.logo{color:var(--petrol-dark);font-size:20px;font-weight:900}
+.back{
+  background:var(--petrol-soft);color:var(--petrol);
+  text-decoration:none;padding:8px 14px;border-radius:11px;
+  font-size:13px;font-weight:700;
+}
+
+.container{max-width:540px;margin:18px auto 34px;padding:0 14px}
+.hero{
+  background:linear-gradient(135deg,#0b292b 0%,#154d50 58%,#1d6064 100%);
+  color:#fff;border-radius:var(--radius-xl);
+  padding:22px 18px;margin-bottom:16px;
+  box-shadow:var(--shadow-md);text-align:center;
+}
+.hero-tag{
+  display:inline-block;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);color:#f5dfc0;
+  padding:3px 12px;border-radius:999px;font-size:11.5px;font-weight:700;
+  margin-bottom:8px;
+}
+.hero h1{margin:0 0 6px;font-size:21px;font-weight:900}
+.hero p{margin:0;color:rgba(255,255,255,.85);font-size:13.5px;line-height:1.7}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-xl);padding:20px;
+  box-shadow:var(--shadow-sm);
+}
+.card h2{margin:0 0 12px;color:var(--petrol-dark);font-size:17px;font-weight:900;text-align:center}
+
+label{display:block;font-weight:700;font-size:13px;color:var(--text);margin:12px 0 6px}
+input,select,textarea{
+  width:100%;padding:11px 13px;
+  border:1px solid var(--line);border-radius:var(--radius-md);
+  background:#fafbfc;color:var(--text);font-size:14px;outline:none;
+  transition:.2s;
+}
+input:focus,select:focus,textarea:focus{
+  background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft);
+}
+textarea{min-height:78px;resize:vertical;line-height:1.65}
+
+.showroom-box{
+  background:var(--gold-soft);border:1px solid #ebd5b3;
+  border-radius:16px;padding:14px;margin-top:14px;
+}
+.showroom-box-title{
+  margin:0 0 6px;font-size:14px;font-weight:800;color:#835a1d;
+}
+
+.submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
+  color:#fff;border:0;border-radius:14px;
+  padding:13px;font-size:16px;font-weight:800;
+  margin-top:20px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(20,73,76,.22);
+}
+.submit:disabled{opacity:.55;cursor:not-allowed}
+
+#message{
+  display:none;margin-top:14px;padding:12px 14px;
+  border-radius:12px;font-size:13.5px;line-height:1.8;
+  font-weight:600;white-space:pre-line;overflow-wrap:anywhere;
+}
+#message.success{display:block;background:#e8f6ee;color:var(--success);border:1px solid #b8e2c8}
+#message.error{display:block;background:#fdecea;color:var(--danger);border:1px solid #f5c2be}
+
+.footer-link{
+  text-align:center;margin-top:16px;font-size:13px;color:var(--muted);
+}
+.footer-link a{color:var(--petrol);font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
+
 <header>
-<h1>دمياطي DAMYATI</h1>
-<p>انضم إلى سوق الأثاث</p>
+  <a href="index.html" class="brand">
+    <div class="brand-icon">د</div>
+    <span class="logo">دمياطي</span>
+  </a>
+  <a class="back" href="index.html">الرئيسية ←</a>
 </header>
 
-<div class="container">
-<div class="card">
-<h2>إنشاء حساب جديد</h2>
+<main class="container">
+  <section class="hero">
+    <span class="hero-tag">✦ أهلاً بك في منصة دمياطي</span>
+    <h1>إنشاء حساب جديد</h1>
+    <p>سجّل كعميل لتصفح الأثاث ومراسلة الورش، أو كمعرض ومصنع وورشة لعرض منتجاتك.</p>
+  </section>
 
-<form id="signupForm">
-<label>نوع الحساب</label>
-<select id="accountType">
-<option value="customer">حساب شخصي - عميل</option>
-<option value="showroom">حساب تجاري - معرض أثاث</option>
-</select>
+  <section class="card">
+    <h2>بيانات الحساب</h2>
 
-<label>الاسم</label>
-<input id="name" required placeholder="اكتب اسمك">
+    <form id="signupForm">
+      <label for="accountType">نوع الحساب</label>
+      <select id="accountType">
+        <option value="customer">👤 حساب شخصي - عميل</option>
+        <option value="showroom">🏬 حساب تجاري - معرض / مصنع / ورشة</option>
+      </select>
 
-<label>البريد الإلكتروني</label>
-<input id="email" type="email" required placeholder="example@email.com">
+      <label for="name">الاسم بالكامل *</label>
+      <input id="name" required placeholder="اكتب اسمك بالكامل">
 
-<label>رقم الهاتف</label>
-<input id="phone" type="tel" required placeholder="01xxxxxxxxx">
+      <label for="email">البريد الإلكتروني *</label>
+      <input id="email" type="email" required placeholder="example@email.com">
 
-<div id="showroomFields" style="display:none">
-<label>اسم المعرض</label>
-<input id="showroomName" placeholder="اسم المعرض">
+      <label for="phone">رقم الهاتف *</label>
+      <input id="phone" type="tel" required placeholder="01xxxxxxxxx">
 
-<label>المحافظة</label>
-<select id="governorate">
-<option value="">اختر المحافظة</option>
-<option>دمياط</option>
-<option>الدقهلية</option>
-<option>القاهرة</option>
-<option>الشرقية</option>
-<option>أخرى</option>
-</select>
+      <div id="showroomFields" class="showroom-box" style="display:none">
+        <p class="showroom-box-title">بيانات المعرض أو المصنع أو الورشة</p>
 
-<label>عنوان المعرض</label>
-<input id="address" placeholder="اكتب عنوان المعرض">
+        <label for="showroomName">اسم المعرض أو المصنع أو الورشة *</label>
+        <input id="showroomName" placeholder="الاسم التجاري">
 
-<label>نوع الأثاث</label>
-<input id="furnitureType" placeholder="مثال: غرف نوم - سفرة - أنتريه">
-</div>
+        <label for="activityType">نوع النشاط *</label>
+        <select id="activityType">
+          <option value="معرض">معرض أثاث</option>
+          <option value="مصنع">مصنع أثاث</option>
+          <option value="ورشة">ورشة أثاث</option>
+        </select>
 
-<label>كلمة المرور</label>
-<input id="password" type="password" minlength="8" required placeholder="8 أحرف على الأقل">
+        <label for="governorate">المحافظة *</label>
+        <select id="governorate">
+          <option value="">اختر المحافظة</option>
+          <option value="دمياط">دمياط</option>
+          <option value="الدقهلية">الدقهلية</option>
+          <option value="القاهرة">القاهرة</option>
+          <option value="الجيزة">الجيزة</option>
+          <option value="الإسكندرية">الإسكندرية</option>
+          <option value="الشرقية">الشرقية</option>
+          <option value="أخرى">أخرى</option>
+        </select>
 
-<button id="submitBtn" type="submit">إنشاء الحساب</button>
-</form>
+        <label for="address">العنوان بالتفصيل *</label>
+        <input id="address" placeholder="المدينة / المنطقة / الشارع">
 
-<div id="message"></div>
-</div>
-</div>
+        <label for="furnitureType">أنواع الأثاث *</label>
+        <textarea id="furnitureType" placeholder="مثال: غرف نوم، سفرة، أنتريهات، مطابخ..."></textarea>
+      </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <label for="password">كلمة المرور *</label>
+      <input id="password" type="password" minlength="6" required placeholder="6 أحرف على الأقل">
+
+      <button id="submitBtn" class="submit" type="submit">إنشاء الحساب</button>
+    </form>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <div class="footer-link">
+      لديك حساب بالفعل؟ <a href="index.html">العودة لتسجيل الدخول من الرئيسية</a>
+    </div>
+  </section>
+</main>
+
 <script>
-const SUPABASE_URL ="https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY ="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+(function(){
+  "use strict";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+  const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
 
-const type = document.getElementById("accountType");
-const fields = document.getElementById("showroomFields");
-
-type.addEventListener("change", function(){
-  fields.style.display =
-    type.value === "showroom" ? "block" : "none";
-});
-
-document.getElementById("signupForm").addEventListener("submit", async function(e){
-  e.preventDefault();
-
+  const form = document.getElementById("signupForm");
+  const typeSelect = document.getElementById("accountType");
+  const showroomFields = document.getElementById("showroomFields");
   const btn = document.getElementById("submitBtn");
   const msg = document.getElementById("message");
 
-  const accountType = type.value;
-  const showroomName = document.getElementById("showroomName").value.trim();
-  const governorate = document.getElementById("governorate").value;
-  const address = document.getElementById("address").value.trim();
-  const furnitureType = document.getElementById("furnitureType").value.trim();
-
-  if(accountType === "showroom" &&
-     (!showroomName || !governorate || !address || !furnitureType)){
+  function showMsg(text, kind) {
+    msg.className = kind;
+    msg.textContent = text;
     msg.style.display = "block";
-    msg.textContent = "من فضلك أكمل جميع بيانات المعرض";
+  }
+
+  if (!window.supabase) {
+    showMsg("تعذر تحميل خدمة التسجيل. تحقق من الإنترنت وأعد تحميل الصفحة.", "error");
     return;
   }
 
-  btn.disabled = true;
-  btn.textContent = "جارٍ إنشاء الحساب...";
-  msg.style.display = "block";
-  msg.textContent = "جارٍ التسجيل...";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  try {
-    const { data, error } = await db.auth.signUp({
-      email: document.getElementById("email").value.trim(),
-      password: document.getElementById("password").value,
-      options: {
-  emailRedirectTo: "https://damyati.vercel.app/index.html",
-  data: {
-    full_name: document.getElementById("name").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    account_type: accountType,
-    showroom_name: showroomName,
-    governorate: governorate,
-    address: address,
-    furniture_type: furnitureType
-  }
-}
-    if(error){
-      msg.textContent = "تعذر التسجيل: " + error.message;
-    } else {
-      msg.textContent = accountType === "showroom"
-        ? "تم إنشاء الحساب وإرسال طلب المعرض للمراجعة. يرجى تأكيد بريدك الإلكتروني وانتظار موافقة الإدارة."
-        : (data.session
-          ? "تم إنشاء الحساب بنجاح!"
-          : "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتحها لتأكيد الحساب.");
+  typeSelect.addEventListener("change", function() {
+    showroomFields.style.display = typeSelect.value === "showroom" ? "block" : "none";
+  });
 
-      document.getElementById("signupForm").reset();
-      fields.style.display = "none";
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const accountType = typeSelect.value;
+    const fullName = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+
+    const showroomName = document.getElementById("showroomName").value.trim();
+    const activityType = document.getElementById("activityType").value;
+    const governorate = document.getElementById("governorate").value;
+    const address = document.getElementById("address").value.trim();
+    const furnitureType = document.getElementById("furnitureType").value.trim();
+
+    if (accountType === "showroom" && (!showroomName || !governorate || !address || !furnitureType)) {
+      showMsg("من فضلك أكمل جميع بيانات المعرض أو المصنع أو الورشة.", "error");
+      return;
     }
-  } catch(error) {
-    msg.textContent = "حدث خطأ أثناء الاتصال. حاول مرة أخرى.";
-  }
 
-  btn.disabled = false;
-  btn.textContent = "إنشاء الحساب";
-});
+    btn.disabled = true;
+    btn.textContent = "جارٍ إنشاء الحساب...";
+    msg.style.display = "none";
+
+    try {
+      const { data, error } = await db.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          emailRedirectTo: location.origin + "/index.html",
+          data: {
+            full_name: fullName,
+            phone: phone,
+            account_type: accountType,
+            showroom_name: accountType === "showroom" ? showroomName : null,
+            activity_type: accountType === "showroom" ? activityType : null,
+            governorate: accountType === "showroom" ? governorate : null,
+            address: accountType === "showroom" ? address : null,
+            furniture_type: accountType === "showroom" ? furnitureType : null
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (accountType === "showroom" && data?.user?.id) {
+        const { error: reqError } = await db.from("showroom_requests").insert({
+          user_id: data.user.id,
+          owner_name: showroomName + " - المسؤول: " + fullName,
+          phone: phone,
+          governorate: governorate,
+          address: address,
+          furniture_type: activityType + " | المنتجات: " + furnitureType,
+          status: "pending"
+        });
+        if (reqError) {
+          showMsg(
+            "تم إنشاء الحساب، لكن تعذر حفظ طلب المعرض تلقائياً: " + reqError.message,
+            "error"
+          );
+          btn.disabled = false;
+          btn.textContent = "إنشاء الحساب";
+          return;
+        }
+      }
+
+      if (accountType === "showroom") {
+        showMsg(
+          "تم إنشاء الحساب وإرسال طلب النشاط للمراجعة.\nيرجى تأكيد بريدك الإلكتروني إن وصلتك رسالة تأكيد، ثم تسجيل الدخول.",
+          "success"
+        );
+      } else if (data?.session) {
+        showMsg("تم إنشاء حسابك وتسجيل دخولك بنجاح.", "success");
+      } else {
+        showMsg("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد ثم سجّل الدخول.", "success");
+      }
+
+      form.reset();
+      showroomFields.style.display = "none";
+    } catch (err) {
+      showMsg("تعذر التسجيل: " + (err.message || "حدث خطأ غير متوقع."), "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "إنشاء الحساب";
+    }
+  });
+})();
 </script>
 </body>
-</html> 
+</html>

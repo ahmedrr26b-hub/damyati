@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#092325">
-<title>حسابي | دمياطي</title>
+<meta name="theme-color" content="#0c2e30">
+<title>الملف الشخصي | دمياطي</title>
 <style>
 :root{
-  --deep:#092325;
-  --petrol:#134245;
-  --petrol-soft:#e8f1f0;
-  --brass:#d4a96a;
-  --brass-soft:#fbf6ee;
-  --canvas:#f6f7f8;
-  --surface:#ffffff;
-  --ink:#142021;
-  --sub:#5c6d6e;
-  --border:#e4e9ea;
+  --dark:#0c2e30;
+  --petrol:#14494c;
+  --soft:#ebf3f2;
+  --gold:#c59b5f;
+  --gold-soft:#fbf6ee;
+  --bg:#f4f6f7;
+  --card:#ffffff;
+  --text:#162223;
+  --muted:#647474;
+  --line:#e3e8ea;
   --danger:#c6372d;
   --ok:#167942;
 }
@@ -24,356 +24,281 @@
 body{
   margin:0;
   font-family:Tahoma,Arial,sans-serif;
-  background:var(--canvas);
-  color:var(--ink);
-  padding-bottom:90px;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:88px;
 }
-
-.topbar{
-  position:sticky;top:0;z-index:30;
-  background:rgba(255,255,255,.96);
-  border-bottom:1px solid var(--border);
+.head{
+  position:sticky;top:0;z-index:20;
+  background:#fff;border-bottom:1px solid var(--line);
   padding:12px 16px;
   display:flex;align-items:center;justify-content:space-between;
 }
-.logo{
-  display:flex;align-items:center;gap:10px;
-  text-decoration:none;color:var(--deep);
+.brand{
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;color:var(--dark);
   font-weight:900;font-size:20px;
 }
-.logo-mark{
-  width:36px;height:36px;border-radius:12px;
-  background:linear-gradient(135deg,var(--deep),var(--petrol));
-  color:var(--brass);
-  display:flex;align-items:center;justify-content:center;
+.mark{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--dark),var(--petrol));
+  color:var(--gold);display:flex;align-items:center;justify-content:center;
   font-size:18px;font-weight:900;
 }
-.topbar-actions{display:flex;gap:8px}
-.top-pill{
+.head-links{display:flex;gap:8px}
+.hbtn{
   text-decoration:none;font-size:12.5px;font-weight:800;
-  padding:7px 12px;border-radius:999px;
-  background:var(--petrol-soft);color:var(--petrol);
+  padding:6px 12px;border-radius:10px;
+  background:var(--soft);color:var(--petrol);
 }
-.top-pill.gold{background:var(--brass-soft);color:#755019;border:1px solid #ead3b0}
+.hbtn.gold{background:var(--gold-soft);color:#755019;border:1px solid #ead3b0}
 
-.container{max-width:680px;margin:0 auto;padding:16px 14px}
+.wrap{max-width:660px;margin:0 auto;padding:14px}
 
-.banner{
-  background:linear-gradient(155deg,var(--deep) 0%,var(--petrol) 100%);
-  border-radius:26px;
-  padding:22px 18px 18px;
-  color:#fff;
-  box-shadow:0 14px 32px rgba(9,35,37,.14);
+.profile-box{
+  background:linear-gradient(150deg,var(--dark),var(--petrol));
+  color:#fff;border-radius:24px;padding:18px;
+  box-shadow:0 10px 26px rgba(12,46,48,.12);
 }
-.banner-row{display:flex;align-items:center;gap:15px}
-.pfp{
-  position:relative;
-  width:82px;height:82px;border-radius:50%;
-  background:var(--brass-soft);
-  border:3px solid var(--brass);
+.profile-top{display:flex;align-items:center;gap:14px}
+.avatar{
+  position:relative;width:78px;height:78px;border-radius:50%;
+  background:var(--gold-soft);border:3px solid var(--gold);
   overflow:hidden;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  color:var(--deep);font-size:30px;font-weight:900;
+  color:var(--dark);font-size:28px;font-weight:900;
 }
-.pfp img{
-  width:100%;height:100%;object-fit:cover;display:none;
-}
-.pfp.has-photo img{display:block}
-.pfp.has-photo .pfp-letter{display:none}
+.avatar img{width:100%;height:100%;object-fit:cover;display:none}
+.avatar.has-img img{display:block}
+.avatar.has-img .avatar-ch{display:none}
 
-.pfp-meta{flex:1;min-width:0}
-.pfp-name{
-  margin:0;font-size:19px;font-weight:900;color:#fff;
+.profile-info{flex:1;min-width:0}
+.profile-name{
+  margin:0;font-size:18.5px;font-weight:900;color:#fff;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.pfp-email{
-  margin-top:4px;font-size:12.5px;color:#cde0e1;
+.profile-handle{
+  margin-top:4px;font-size:12.5px;color:#d6e7e7;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.pfp-phone{
+.profile-phone{
   margin-top:6px;font-size:12.5px;font-weight:800;
-  color:var(--brass);display:none;
+  color:var(--gold);display:none;
 }
-.pfp-bio{
+.profile-bio{
   margin:12px 0 0;padding-top:12px;
   border-top:1px solid rgba(255,255,255,.14);
-  font-size:13px;line-height:1.75;color:#eef5f5;
+  font-size:13px;line-height:1.7;color:#f1f7f7;
   white-space:pre-wrap;overflow-wrap:anywhere;display:none;
 }
 
-.metrics{
-  margin-top:16px;
+.counts{
+  margin-top:15px;
   display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  text-align:center;
 }
-.metric{
+.cnt{
   background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:16px;padding:10px 6px;text-align:center;
+  border-radius:14px;padding:9px 6px;
 }
-.metric-num{font-size:18px;font-weight:900;color:var(--brass)}
-.metric-txt{font-size:11.5px;color:#e3efef;font-weight:700;margin-top:2px}
+.cnt-n{font-size:17px;font-weight:900;color:var(--gold)}
+.cnt-l{font-size:11px;color:#e3efef;font-weight:700;margin-top:2px}
 
-.tabs{
-  margin-top:16px;
+.profile-actions{
+  margin-top:14px;
   display:grid;grid-template-columns:1fr 1fr;gap:8px;
-  background:var(--surface);padding:6px;
-  border-radius:16px;border:1px solid var(--border);
 }
-.tab-btn{
+.p-btn{
   border:0;border-radius:12px;padding:10px;
   font-family:inherit;font-size:13px;font-weight:900;
-  background:transparent;color:var(--sub);cursor:pointer;
+  cursor:pointer;text-align:center;text-decoration:none;
 }
-.tab-btn.active{
-  background:linear-gradient(135deg,var(--deep),var(--petrol));
-  color:#fff;
-}
+.p-btn.edit{background:var(--gold);color:var(--dark)}
+.p-btn.add{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
 
-.panel{
+.sheet{
   margin-top:14px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:22px;padding:18px;
-  box-shadow:0 4px 16px rgba(9,35,37,.04);
+  background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:16px;
+  box-shadow:0 3px 12px rgba(12,46,48,.04);
 }
-.panel-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:14px;
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:12px;
 }
-.panel-title{margin:0;font-size:16px;font-weight:900;color:var(--deep)}
-.add-toggle{
-  border:0;border-radius:11px;padding:8px 13px;
-  background:var(--brass);color:var(--deep);
-  font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;
+.sheet-title{margin:0;font-size:15.5px;font-weight:900;color:var(--dark)}
+.close-btn{
+  border:0;background:var(--soft);color:var(--petrol);
+  border-radius:9px;padding:5px 10px;font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;
 }
 
-.avatar-picker-row{
-  display:flex;align-items:center;gap:12px;
-  background:#fafbfb;border:1px solid var(--border);
-  border-radius:16px;padding:12px;margin-bottom:12px;
-}
-.preview-thumb{
-  width:56px;height:56px;border-radius:50%;
-  background:var(--brass-soft);border:2px solid var(--brass);
-  overflow:hidden;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:900;color:var(--deep);font-size:20px;
-}
-.preview-thumb img{width:100%;height:100%;object-fit:cover;display:none}
-.preview-thumb.has-photo img{display:block}
-.preview-thumb.has-photo .prev-letter{display:none}
-
-.composer{
-  background:#fafbfb;border:1px solid var(--border);
-  border-radius:18px;padding:14px;margin-bottom:16px;
-}
-.field{margin-bottom:12px}
-.field label{
-  display:block;font-size:12.5px;font-weight:800;
-  color:var(--ink);margin-bottom:5px;
-}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12.5px;font-weight:800;margin-bottom:5px}
 .field input,.field textarea,.field select{
-  width:100%;padding:11px 13px;
-  border:1px solid var(--border);border-radius:13px;
+  width:100%;padding:10px 12px;
+  border:1px solid var(--line);border-radius:12px;
   font-family:inherit;font-size:13.5px;
-  background:#fff;color:var(--ink);
+  background:#fafbfc;color:var(--text);
 }
 .field input:focus,.field textarea:focus,.field select:focus{
-  outline:none;border-color:var(--petrol);
+  outline:none;border-color:var(--petrol);background:#fff;
 }
 
-.primary-btn{
-  width:100%;border:0;border-radius:14px;padding:12px;
-  background:linear-gradient(135deg,var(--deep),var(--petrol));
+.save-btn{
+  width:100%;border:0;border-radius:12px;padding:11px;
+  background:linear-gradient(135deg,var(--petrol),var(--dark));
   color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;
   cursor:pointer;
 }
-.notice{
-  display:none;margin-top:10px;padding:10px 12px;
-  border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.6;
+.alert{
+  display:none;margin-top:10px;padding:9px 12px;
+  border-radius:11px;font-size:12.5px;font-weight:800;
 }
-.notice.ok{display:block;background:#e8f6ee;color:var(--ok)}
-.notice.err{display:block;background:#fdecea;color:var(--danger)}
+.alert.ok{display:block;background:#e8f6ee;color:var(--ok)}
+.alert.err{display:block;background:#fdecea;color:var(--danger)}
 
-.item-card{
-  border:1px solid var(--border);border-radius:18px;
-  padding:14px;margin-bottom:12px;background:#fcfdfd;
+.post-row{
+  border:1px solid var(--line);border-radius:16px;
+  padding:13px;margin-bottom:10px;background:#fcfdfd;
 }
-.item-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+.post-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.post-t{margin:0;font-size:14.5px;font-weight:900;color:var(--dark)}
+.post-k{
+  display:inline-block;margin-top:4px;font-size:11px;font-weight:800;
+  background:var(--soft);color:var(--petrol);padding:2px 8px;border-radius:999px;
 }
-.item-title{margin:0;font-size:15px;font-weight:900;color:var(--deep)}
-.item-tag{
+.post-d{margin:7px 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-p{
   display:inline-block;margin-top:4px;
-  font-size:11.5px;font-weight:800;color:var(--petrol);
-  background:var(--petrol-soft);padding:2px 9px;border-radius:999px;
+  background:var(--gold-soft);color:#755019;border:1px solid #ead3b0;
+  padding:3px 9px;border-radius:9px;font-size:12px;font-weight:900;
 }
-.item-desc{
-  margin:8px 0;font-size:13px;line-height:1.7;
-  color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;
+.del{
+  border:0;border-radius:9px;padding:5px 10px;
+  background:#fdecea;color:var(--danger);font-family:inherit;
+  font-size:11.5px;font-weight:800;cursor:pointer;
 }
-.item-price{
-  display:inline-block;margin-top:4px;
-  background:var(--brass-soft);color:#755019;
-  border:1px solid #ead3b0;padding:4px 10px;border-radius:10px;
-  font-size:12px;font-weight:900;
-}
-.remove-btn{
-  border:0;border-radius:10px;padding:6px 11px;
-  background:#fdecea;color:var(--danger);
-  font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
-}
-.empty-state{
-  text-align:center;color:var(--sub);
-  padding:24px 12px;font-size:13.5px;line-height:1.8;
-}
+.empty{text-align:center;color:var(--muted);padding:20px 10px;font-size:13px}
 
-.bottombar{
-  position:fixed;bottom:10px;left:12px;right:12px;
-  max-width:600px;margin:0 auto;
-  background:#fff;border:1px solid var(--border);
-  border-radius:20px;padding:8px 6px;
-  display:flex;justify-content:space-around;
-  box-shadow:0 8px 24px rgba(9,35,37,.12);z-index:30;
+.nav{
+  position:fixed;bottom:10px;left:12px;right:12px;max-width:600px;margin:0 auto;
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:8px;display:flex;justify-content:space-around;
+  box-shadow:0 6px 20px rgba(12,46,48,.1);z-index:20;
 }
-.bottombar a{
-  text-decoration:none;color:var(--sub);
-  font-size:12px;font-weight:800;
-  padding:6px 10px;border-radius:12px;
-}
-.bottombar a.active{background:var(--petrol-soft);color:var(--deep)}
+.nav a{text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:10px}
+.nav a.active{color:var(--petrol);background:var(--soft)}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <a class="logo" href="index.html">
-    <span class="logo-mark">د</span>
-    <span>دمياطي</span>
-  </a>
-  <div class="topbar-actions">
-    <a class="top-pill gold" href="market.html">السوق</a>
-    <a class="top-pill" href="messages.html">الرسائل</a>
+<header class="head">
+  <a class="brand" href="index.html"><span class="mark">د</span><span>دمياطي</span></a>
+  <div class="head-links">
+    <a class="hbtn gold" href="market.html">السوق</a>
+    <a class="hbtn" href="messages.html">الرسائل</a>
   </div>
 </header>
 
-<main class="container">
-  <section class="banner">
-    <div class="banner-row">
-      <div id="pfpBox" class="pfp">
-        <span id="pfpLetter" class="pfp-letter">د</span>
-        <img id="pfpImg" src="" alt="" onerror="handleImgError('pfpBox','pfpImg')">
+<main class="wrap">
+  <section class="profile-box">
+    <div class="profile-top">
+      <div id="avBox" class="avatar">
+        <span id="avCh" class="avatar-ch">د</span>
+        <img id="avImg" src="" alt="" onerror="clearAv()">
       </div>
-      <div class="pfp-meta">
-        <h1 id="viewName" class="pfp-name">الملف الشخصي</h1>
-        <div id="viewEmail" class="pfp-email">حساب دمياطي للأثاث</div>
-        <div id="viewPhone" class="pfp-phone"></div>
+      <div class="profile-info">
+        <h1 id="pName" class="profile-name">الملف الشخصي</h1>
+        <div id="pSub" class="profile-handle">حساب دمياطي للأثاث</div>
+        <div id="pPhone" class="profile-phone"></div>
       </div>
     </div>
 
-    <p id="viewBio" class="pfp-bio"></p>
+    <p id="pBio" class="profile-bio"></p>
 
-    <div class="metrics">
-      <div class="metric">
-        <div id="statPosts" class="metric-num">0</div>
-        <div class="metric-txt">منشوراتي</div>
-      </div>
-      <div class="metric">
-        <div id="statFollowers" class="metric-num">0</div>
-        <div class="metric-txt">المتابعون</div>
-      </div>
-      <div class="metric">
-        <div id="statFollowing" class="metric-num">0</div>
-        <div class="metric-txt">أتابعهم</div>
-      </div>
+    <div class="counts">
+      <div class="cnt"><div id="cPosts" class="cnt-n">0</div><div class="cnt-l">منشوراتي</div></div>
+      <div class="cnt"><div id="cFollowers" class="cnt-n">0</div><div class="cnt-l">المتابعون</div></div>
+      <div class="cnt"><div id="cFollowing" class="cnt-n">0</div><div class="cnt-l">أتابعهم</div></div>
+    </div>
+
+    <div class="profile-actions">
+      <button class="p-btn edit" type="button" onclick="openSheet('editSheet')">تعديل الملف</button>
+      <button class="p-btn add" type="button" onclick="openSheet('postSheet')">+ منشور جديد</button>
     </div>
   </section>
 
-  <div class="tabs">
-    <button id="tabPosts" class="tab-btn active" type="button" onclick="switchTab('posts')">منشوراتي</button>
-    <button id="tabEdit" class="tab-btn" type="button" onclick="switchTab('edit')">تعديل الملف والسيرة</button>
-  </div>
-
-  <section id="panelPosts" class="panel">
-    <div class="panel-top">
-      <h2 class="panel-title">منشوراتي</h2>
-      <button class="add-toggle" type="button" onclick="toggleComposer()">+ إضافة منشور</button>
+  <section id="editSheet" class="sheet" style="display:none">
+    <div class="sheet-head">
+      <h2 class="sheet-title">تعديل البيانات والسيرة والصورة</h2>
+      <button class="close-btn" type="button" onclick="hideSheet('editSheet')">إغلاق</button>
     </div>
 
-    <div id="composerBox" class="composer" style="display:none">
-      <div class="field">
-        <label for="postType">نوع المنشور</label>
-        <select id="postType">
-          <option value="عرض أثاث">عرض أثاث</option>
-          <option value="طلب شراء">طلب شراء</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="postTitle">العنوان</label>
-        <input id="postTitle" type="text" placeholder="مثال: غرفة نوم مودرن زان">
-      </div>
-      <div class="field">
-        <label for="postDesc">التفاصيل</label>
-        <textarea id="postDesc" rows="2" placeholder="اكتب الخامات والمقاسات والتفاصيل..."></textarea>
-      </div>
-      <div class="field">
-        <label for="postPrice">السعر بالجنيه (اختياري)</label>
-        <input id="postPrice" type="number" min="0" placeholder="مثال: 42000">
-      </div>
-      <button class="primary-btn" type="button" onclick="createPost()">نشر الآن</button>
-      <div id="postNotice" class="notice" role="status" aria-live="polite"></div>
+    <div class="field">
+      <label for="inName">الاسم أو اسم المعرض / الورشة</label>
+      <input id="inName" type="text" placeholder="اكتب الاسم الظاهر">
+    </div>
+    <div class="field">
+      <label for="inPhone">رقم الهاتف</label>
+      <input id="inPhone" type="tel" placeholder="01xxxxxxxxx">
+    </div>
+    <div class="field">
+      <label for="inBio">السيرة الذاتية / نبذة مختصرة</label>
+      <textarea id="inBio" rows="3" placeholder="اكتب نبذة عن نشاطك أو تخصصك..."></textarea>
+    </div>
+    <div class="field">
+      <label for="inPhoto">رابط صورة مباشرة (اختياري)</label>
+      <input id="inPhoto" type="url" placeholder="https://...">
+    </div>
+    <div class="field">
+      <label for="inEmail">البريد الإلكتروني (خاص بك في إعدادات الحساب)</label>
+      <input id="inEmail" type="email" placeholder="example@mail.com">
     </div>
 
-    <div id="postsList"></div>
+    <button class="save-btn" type="button" onclick="saveProfile()">حفظ التعديلات</button>
+    <div id="editAlert" class="alert" role="status" aria-live="polite"></div>
   </section>
 
-  <section id="panelEdit" class="panel" style="display:none">
-    <div class="panel-top">
-      <h2 class="panel-title">تعديل البيانات والسيرة الذاتية والصورة</h2>
-    </div>
-
-    <div class="avatar-picker-row">
-      <div id="prevBox" class="preview-thumb">
-        <span id="prevLetter" class="prev-letter">د</span>
-        <img id="prevImg" src="" alt="" onerror="handleImgError('prevBox','prevImg')">
-      </div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:900;color:var(--deep);margin-bottom:6px">صورة الملف الشخصي</div>
-        <input id="inpAvatarFile" type="file" accept="image/*" onchange="compressAvatarFile(this)" style="font-size:12px;padding:6px">
-      </div>
+  <section id="postSheet" class="sheet" style="display:none">
+    <div class="sheet-head">
+      <h2 class="sheet-title">إضافة منشور جديد</h2>
+      <button class="close-btn" type="button" onclick="hideSheet('postSheet')">إغلاق</button>
     </div>
 
     <div class="field">
-      <label for="inpAvatarUrl">أو رابط صورة مباشرة (اختياري)</label>
-      <input id="inpAvatarUrl" type="url" placeholder="https://..." oninput="onUrlTyping(this.value)">
+      <label for="inType">النوع</label>
+      <select id="inType">
+        <option value="عرض أثاث">عرض أثاث</option>
+        <option value="طلب شراء">طلب شراء</option>
+      </select>
     </div>
-
     <div class="field">
-      <label for="inpName">الاسم أو اسم المعرض / الورشة</label>
-      <input id="inpName" type="text" placeholder="اكتب الاسم الظاهر">
+      <label for="inTitle">العنوان</label>
+      <input id="inTitle" type="text" placeholder="مثال: غرفة نوم مودرن">
     </div>
-
     <div class="field">
-      <label for="inpEmail">البريد الإلكتروني</label>
-      <input id="inpEmail" type="email" placeholder="example@mail.com">
+      <label for="inDesc">التفاصيل</label>
+      <textarea id="inDesc" rows="2" placeholder="اكتب الخامات والمقاسات..."></textarea>
     </div>
-
     <div class="field">
-      <label for="inpPhone">رقم الهاتف</label>
-      <input id="inpPhone" type="tel" placeholder="01xxxxxxxxx">
+      <label for="inPrice">السعر بالجنيه (اختياري)</label>
+      <input id="inPrice" type="number" min="0" placeholder="مثال: 45000">
     </div>
 
-    <div class="field">
-      <label for="inpBio">السيرة الذاتية / نبذة عن النشاط</label>
-      <textarea id="inpBio" rows="3" placeholder="اكتب نبذة مختصرة عن تخصصك أو معرضك..."></textarea>
-    </div>
+    <button class="save-btn" type="button" onclick="addPost()">نشر</button>
+    <div id="postAlert" class="alert" role="status" aria-live="polite"></div>
+  </section>
 
-    <button class="primary-btn" type="button" onclick="saveProfileData()">حفظ التعديلات</button>
-    <div id="saveNotice" class="notice" role="status" aria-live="polite"></div>
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title">منشوراتي</h2>
+    </div>
+    <div id="postsList" class="empty">لا توجد منشورات بعد.</div>
   </section>
 </main>
 
-<nav class="bottombar">
+<nav class="nav">
   <a href="index.html">الرئيسية</a>
   <a href="reels.html">الريلز</a>
   <a href="messages.html">الرسائل</a>
@@ -381,183 +306,129 @@ body{
 </nav>
 
 <script>
-var PROFILE_STORE = "damyati_profile_v2";
-var POSTS_STORE = "damyati_market_posts_v1";
-var pendingAvatar = "";
+var P_KEY = "damyati_profile_v2";
+var M_KEY = "damyati_market_posts_v1";
 
-function loadStore(key, fallback) {
+function readObj(k, fb) {
   try {
-    var raw = window.localStorage ? window.localStorage.getItem(key) : "";
-    return raw ? JSON.parse(raw) : fallback;
+    var r = window.localStorage ? window.localStorage.getItem(k) : "";
+    return r ? JSON.parse(r) : fb;
   } catch (e) {
-    return fallback;
+    return fb;
   }
 }
 
-function saveStore(key, val) {
+function writeObj(k, v) {
   try {
-    if (window.localStorage) {
-      window.localStorage.setItem(key, JSON.stringify(val));
-    }
+    if (window.localStorage) window.localStorage.setItem(k, JSON.stringify(v));
   } catch (e) {}
 }
 
-function esc(v) {
-  return String(v || "")
+function esc(s) {
+  return String(s || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
 
-function switchTab(tab) {
-  var isPosts = tab === "posts";
-  document.getElementById("tabPosts").className = isPosts ? "tab-btn active" : "tab-btn";
-  document.getElementById("tabEdit").className = !isPosts ? "tab-btn active" : "tab-btn";
-  document.getElementById("panelPosts").style.display = isPosts ? "block" : "none";
-  document.getElementById("panelEdit").style.display = !isPosts ? "block" : "none";
+function openSheet(id) {
+  var el = document.getElementById(id);
+  if (el) el.style.display = "block";
 }
 
-function toggleComposer() {
-  var box = document.getElementById("composerBox");
-  box.style.display = box.style.display === "none" ? "block" : "none";
+function hideSheet(id) {
+  var el = document.getElementById(id);
+  if (el) el.style.display = "none";
 }
 
-function handleImgError(boxId, imgId) {
-  var box = document.getElementById(boxId);
-  var img = document.getElementById(imgId);
+function clearAv() {
+  var img = document.getElementById("avImg");
+  var box = document.getElementById("avBox");
   if (img) img.src = "";
-  if (box) box.classList.remove("has-photo");
+  if (box) box.classList.remove("has-img");
 }
 
-function setBoxPhoto(boxId, imgId, url) {
-  var box = document.getElementById(boxId);
-  var img = document.getElementById(imgId);
-  if (!box || !img) return;
+function setAv(url) {
+  var img = document.getElementById("avImg");
+  var box = document.getElementById("avBox");
+  if (!img || !box) return;
   if (url && url.trim()) {
     img.src = url.trim();
-    box.classList.add("has-photo");
+    box.classList.add("has-img");
   } else {
-    img.src = "";
-    box.classList.remove("has-photo");
+    clearAv();
   }
 }
 
-function compressAvatarFile(input) {
-  var file = input && input.files && input.files[0];
-  if (!file || !window.FileReader) return;
-  var reader = new FileReader();
-  reader.onload = function () {
-    var dataUrl = String(reader.result || "");
-    var tempImg = new Image();
-    tempImg.onload = function () {
-      var canvas = document.createElement("canvas");
-      var maxSide = 280;
-      var w = tempImg.width || maxSide;
-      var h = tempImg.height || maxSide;
-      if (w > h && w > maxSide) {
-        h = Math.round((h * maxSide) / w);
-        w = maxSide;
-      } else if (h >= w && h > maxSide) {
-        w = Math.round((w * maxSide) / h);
-        h = maxSide;
-      }
-      canvas.width = w;
-      canvas.height = h;
-      var ctx = canvas.getContext("2d");
-      ctx.drawImage(tempImg, 0, 0, w, h);
-      pendingAvatar = canvas.toDataURL("image/jpeg", 0.82);
-      document.getElementById("inpAvatarUrl").value = "";
-      setBoxPhoto("prevBox", "prevImg", pendingAvatar);
-      setBoxPhoto("pfpBox", "pfpImg", pendingAvatar);
-    };
-    tempImg.src = dataUrl;
-  };
-  reader.readAsDataURL(file);
-}
-
-function onUrlTyping(val) {
-  pendingAvatar = "";
-  setBoxPhoto("prevBox", "prevImg", val);
-}
-
-function paintProfile() {
-  var p = loadStore(PROFILE_STORE, {});
+function renderProfile() {
+  var p = readObj(P_KEY, {});
   var name = p.name || "الملف الشخصي";
-  var letter = name.trim().charAt(0) || "د";
+  document.getElementById("pName").textContent = name;
+  document.getElementById("avCh").textContent = name.trim().charAt(0) || "د";
+  document.getElementById("pSub").textContent = p.bio ? "حساب دمياطي" : "حساب دمياطي للأثاث";
 
-  document.getElementById("viewName").textContent = name;
-  document.getElementById("pfpLetter").textContent = letter;
-  document.getElementById("prevLetter").textContent = letter;
-  document.getElementById("viewEmail").textContent = p.email || "حساب دمياطي للأثاث";
-
-  var phoneEl = document.getElementById("viewPhone");
+  var ph = document.getElementById("pPhone");
   if (p.phone) {
-    phoneEl.style.display = "block";
-    phoneEl.textContent = "الهاتف: " + p.phone;
+    ph.style.display = "block";
+    ph.textContent = "الهاتف: " + p.phone;
   } else {
-    phoneEl.style.display = "none";
+    ph.style.display = "none";
   }
 
-  var bioEl = document.getElementById("viewBio");
+  var bio = document.getElementById("pBio");
   if (p.bio) {
-    bioEl.style.display = "block";
-    bioEl.textContent = p.bio;
+    bio.style.display = "block";
+    bio.textContent = p.bio;
   } else {
-    bioEl.style.display = "none";
+    bio.style.display = "none";
   }
 
-  var avatarVal = p.avatar || "";
-  setBoxPhoto("pfpBox", "pfpImg", avatarVal);
-  setBoxPhoto("prevBox", "prevImg", avatarVal);
+  setAv(p.avatar || "");
 
-  document.getElementById("inpName").value = p.name || "";
-  document.getElementById("inpEmail").value = p.email || "";
-  document.getElementById("inpPhone").value = p.phone || "";
-  document.getElementById("inpBio").value = p.bio || "";
-  document.getElementById("inpAvatarUrl").value = avatarVal.indexOf("data:") === 0 ? "" : avatarVal;
+  document.getElementById("inName").value = p.name || "";
+  document.getElementById("inPhone").value = p.phone || "";
+  document.getElementById("inBio").value = p.bio || "";
+  document.getElementById("inPhoto").value = (p.avatar && p.avatar.indexOf("data:") !== 0) ? p.avatar : "";
+  document.getElementById("inEmail").value = p.email || "";
 }
 
-function saveProfileData() {
-  var prev = loadStore(PROFILE_STORE, {});
-  var typedUrl = document.getElementById("inpAvatarUrl").value.trim();
-  var finalAvatar = pendingAvatar || typedUrl || prev.avatar || "";
-
+function saveProfile() {
+  var prev = readObj(P_KEY, {});
+  var photo = document.getElementById("inPhoto").value.trim() || prev.avatar || "";
   var data = {
-    name: document.getElementById("inpName").value.trim(),
-    email: document.getElementById("inpEmail").value.trim(),
-    phone: document.getElementById("inpPhone").value.trim(),
-    bio: document.getElementById("inpBio").value.trim(),
-    avatar: finalAvatar
+    name: document.getElementById("inName").value.trim(),
+    phone: document.getElementById("inPhone").value.trim(),
+    bio: document.getElementById("inBio").value.trim(),
+    avatar: photo,
+    email: document.getElementById("inEmail").value.trim()
   };
+  writeObj(P_KEY, data);
+  renderProfile();
 
-  saveStore(PROFILE_STORE, data);
-  pendingAvatar = "";
-  paintProfile();
-
-  var n = document.getElementById("saveNotice");
-  n.textContent = "تم حفظ بياناتك وصورتك وسيرتك الذاتية.";
-  n.className = "notice ok";
-  n.style.display = "block";
+  var a = document.getElementById("editAlert");
+  a.textContent = "تم حفظ بياناتك.";
+  a.className = "alert ok";
+  a.style.display = "block";
 }
 
-function createPost() {
-  var type = document.getElementById("postType").value;
-  var title = document.getElementById("postTitle").value.trim();
-  var desc = document.getElementById("postDesc").value.trim();
-  var price = document.getElementById("postPrice").value.trim();
-  var n = document.getElementById("postNotice");
+function addPost() {
+  var type = document.getElementById("inType").value;
+  var title = document.getElementById("inTitle").value.trim();
+  var desc = document.getElementById("inDesc").value.trim();
+  var price = document.getElementById("inPrice").value.trim();
+  var a = document.getElementById("postAlert");
 
   if (!title && !desc) {
-    n.textContent = "من فضلك اكتب عنواناً أو تفاصيل للمنشور.";
-    n.className = "notice err";
-    n.style.display = "block";
+    a.textContent = "اكتب عنواناً أو تفاصيل للمنشور.";
+    a.className = "alert err";
+    a.style.display = "block";
     return;
   }
 
-  var p = loadStore(PROFILE_STORE, {});
-  var posts = loadStore(POSTS_STORE, []);
-  posts.unshift({
+  var p = readObj(P_KEY, {});
+  var list = readObj(M_KEY, []);
+  list.unshift({
     id: Date.now(),
     owner: p.name || "عضو دمياطي",
     type: type,
@@ -568,60 +439,44 @@ function createPost() {
     liked: false,
     createdAt: new Date().toLocaleDateString("ar-EG")
   });
-  saveStore(POSTS_STORE, posts);
+  writeObj(M_KEY, list);
 
-  document.getElementById("postTitle").value = "";
-  document.getElementById("postDesc").value = "";
-  document.getElementById("postPrice").value = "";
+  document.getElementById("inTitle").value = "";
+  document.getElementById("inDesc").value = "";
+  document.getElementById("inPrice").value = "";
 
-  n.textContent = "تم نشر المنشور بنجاح.";
-  n.className = "notice ok";
-  n.style.display = "block";
+  a.textContent = "تمت إضافة المنشور.";
+  a.className = "alert ok";
+  a.style.display = "block";
 
-  paintPosts();
+  renderPosts();
 }
 
-function removePost(id) {
-  var posts = loadStore(POSTS_STORE, []);
-  var next = posts.filter(function (item) { return item.id !== id; });
-  saveStore(POSTS_STORE, next);
-  paintPosts();
+function delPost(id) {
+  var list = readObj(M_KEY, []);
+  writeObj(M_KEY, list.filter(function (item) { return item.id !== id; }));
+  renderPosts();
 }
 
-function paintPosts() {
-  var posts = loadStore(POSTS_STORE, []);
-  document.getElementById("statPosts").textContent = posts.length;
-  var list = document.getElementById("postsList");
+function renderPosts() {
+  var list = readObj(M_KEY, []);
+  document.getElementById("cPosts").textContent = list.length;
+  var box = document.getElementById("postsList");
 
-  if (!posts.length) {
-    list.innerHTML = '<div class="empty-state">لا توجد منشورات بعد — اضغط «+ إضافة منشور» لإنشاء أول منشور لك.</div>';
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">لا توجد منشورات بعد.</div>';
     return;
   }
 
-  var html = "";
-  for (var i = 0; i < posts.length; i++) {
-    var item = posts[i];
-    var priceTag = item.price
-      ? '<div class="item-price">السعر: ' + esc(Number(item.price).toLocaleString("ar-EG")) + ' جنيه</div>'
+  var out = "";
+  for (var i = 0; i < list.length; i++) {
+    var item = list[i];
+    var pr = item.price
+      ? '<div class="post-p">السعر: ' + esc(Number(item.price).toLocaleString("ar-EG")) + ' جنيه</div>'
       : "";
-
-    html += '<article class="item-card">' +
-      '<div class="item-head">' +
-        '<div>' +
-          '<h3 class="item-title">' + esc(item.title) + '</h3>' +
-          '<span class="item-tag">' + esc(item.type || "عرض أثاث") + '</span>' +
-        '</div>' +
-        '<button type="button" class="remove-btn" onclick="removePost(' + item.id + ')">حذف</button>' +
+    out += '<article class="post-row">' +
+      '<div class="post-top">' +
+        '<div><h3 class="post-t">' + esc(item.title) + '</h3><span class="post-k">' + esc(item.type || "عرض أثاث") + '</span></div>' +
+        '<button type="button" class="del" onclick="delPost(' + item.id + ')">حذف</button>' +
       '</div>' +
-      (item.desc ? '<p class="item-desc">' + esc(item.desc) + '</p>' : '') +
-      priceTag +
-    '</article>';
-  }
-  list.innerHTML = html;
-}
-
-paintProfile();
-paintPosts();
-</script>
-</body>
-</html>
+      (item.desc ? '<p class="post-d">' + esc(item.desc) + '</p>' : '') +

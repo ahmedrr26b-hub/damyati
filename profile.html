@@ -67,14 +67,17 @@ body{
 }
 .banner-row{display:flex;align-items:center;gap:15px}
 .pfp{
-  width:80px;height:80px;border-radius:50%;
+  position:relative;
+  width:82px;height:82px;border-radius:50%;
   background:var(--brass-soft);
   border:3px solid var(--brass);
   overflow:hidden;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
   color:var(--deep);font-size:30px;font-weight:900;
 }
-.pfp img{width:100%;height:100%;object-fit:cover;display:none}
+.pfp img{
+  width:100%;height:100%;object-fit:cover;display:none;
+}
 .pfp.has-photo img{display:block}
 .pfp.has-photo .pfp-letter{display:none}
 
@@ -143,6 +146,22 @@ body{
   background:var(--brass);color:var(--deep);
   font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;
 }
+
+.avatar-picker-row{
+  display:flex;align-items:center;gap:12px;
+  background:#fafbfb;border:1px solid var(--border);
+  border-radius:16px;padding:12px;margin-bottom:12px;
+}
+.preview-thumb{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--brass-soft);border:2px solid var(--brass);
+  overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;color:var(--deep);font-size:20px;
+}
+.preview-thumb img{width:100%;height:100%;object-fit:cover;display:none}
+.preview-thumb.has-photo img{display:block}
+.preview-thumb.has-photo .prev-letter{display:none}
 
 .composer{
   background:#fafbfb;border:1px solid var(--border);
@@ -243,7 +262,7 @@ body{
     <div class="banner-row">
       <div id="pfpBox" class="pfp">
         <span id="pfpLetter" class="pfp-letter">د</span>
-        <img id="pfpImg" src="" alt="">
+        <img id="pfpImg" src="" alt="" onerror="handleImgError('pfpBox','pfpImg')">
       </div>
       <div class="pfp-meta">
         <h1 id="viewName" class="pfp-name">الملف الشخصي</h1>
@@ -313,6 +332,22 @@ body{
       <h2 class="panel-title">تعديل البيانات والسيرة الذاتية والصورة</h2>
     </div>
 
+    <div class="avatar-picker-row">
+      <div id="prevBox" class="preview-thumb">
+        <span id="prevLetter" class="prev-letter">د</span>
+        <img id="prevImg" src="" alt="" onerror="handleImgError('prevBox','prevImg')">
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:900;color:var(--deep);margin-bottom:6px">صورة الملف الشخصي</div>
+        <input id="inpAvatarFile" type="file" accept="image/*" onchange="compressAvatarFile(this)" style="font-size:12px;padding:6px">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="inpAvatarUrl">أو رابط صورة مباشرة (اختياري)</label>
+      <input id="inpAvatarUrl" type="url" placeholder="https://..." oninput="onUrlTyping(this.value)">
+    </div>
+
     <div class="field">
       <label for="inpName">الاسم أو اسم المعرض / الورشة</label>
       <input id="inpName" type="text" placeholder="اكتب الاسم الظاهر">
@@ -333,11 +368,6 @@ body{
       <textarea id="inpBio" rows="3" placeholder="اكتب نبذة مختصرة عن تخصصك أو معرضك..."></textarea>
     </div>
 
-    <div class="field">
-      <label for="inpAvatar">رابط الصورة الشخصية أو الشعار (اختياري)</label>
-      <input id="inpAvatar" type="url" placeholder="https://...">
-    </div>
-
     <button class="primary-btn" type="button" onclick="saveProfileData()">حفظ التعديلات</button>
     <div id="saveNotice" class="notice" role="status" aria-live="polite"></div>
   </section>
@@ -353,6 +383,7 @@ body{
 <script>
 var PROFILE_STORE = "damyati_profile_v2";
 var POSTS_STORE = "damyati_market_posts_v1";
+var pendingAvatar = "";
 
 function loadStore(key, fallback) {
   try {
@@ -392,11 +423,19 @@ function toggleComposer() {
   box.style.display = box.style.display === "none" ? "block" : "none";
 }
 
-function paintAvatar(url) {
-  var box = document.getElementById("pfpBox");
-  var img = document.getElementById("pfpImg");
-  if (url) {
-    img.src = url;
+function handleImgError(boxId, imgId) {
+  var box = document.getElementById(boxId);
+  var img = document.getElementById(imgId);
+  if (img) img.src = "";
+  if (box) box.classList.remove("has-photo");
+}
+
+function setBoxPhoto(boxId, imgId, url) {
+  var box = document.getElementById(boxId);
+  var img = document.getElementById(imgId);
+  if (!box || !img) return;
+  if (url && url.trim()) {
+    img.src = url.trim();
     box.classList.add("has-photo");
   } else {
     img.src = "";
@@ -404,11 +443,52 @@ function paintAvatar(url) {
   }
 }
 
+function compressAvatarFile(input) {
+  var file = input && input.files && input.files[0];
+  if (!file || !window.FileReader) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var dataUrl = String(reader.result || "");
+    var tempImg = new Image();
+    tempImg.onload = function () {
+      var canvas = document.createElement("canvas");
+      var maxSide = 280;
+      var w = tempImg.width || maxSide;
+      var h = tempImg.height || maxSide;
+      if (w > h && w > maxSide) {
+        h = Math.round((h * maxSide) / w);
+        w = maxSide;
+      } else if (h >= w && h > maxSide) {
+        w = Math.round((w * maxSide) / h);
+        h = maxSide;
+      }
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(tempImg, 0, 0, w, h);
+      pendingAvatar = canvas.toDataURL("image/jpeg", 0.82);
+      document.getElementById("inpAvatarUrl").value = "";
+      setBoxPhoto("prevBox", "prevImg", pendingAvatar);
+      setBoxPhoto("pfpBox", "pfpImg", pendingAvatar);
+    };
+    tempImg.src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+function onUrlTyping(val) {
+  pendingAvatar = "";
+  setBoxPhoto("prevBox", "prevImg", val);
+}
+
 function paintProfile() {
   var p = loadStore(PROFILE_STORE, {});
   var name = p.name || "الملف الشخصي";
+  var letter = name.trim().charAt(0) || "د";
+
   document.getElementById("viewName").textContent = name;
-  document.getElementById("pfpLetter").textContent = name.trim().charAt(0) || "د";
+  document.getElementById("pfpLetter").textContent = letter;
+  document.getElementById("prevLetter").textContent = letter;
   document.getElementById("viewEmail").textContent = p.email || "حساب دمياطي للأثاث";
 
   var phoneEl = document.getElementById("viewPhone");
@@ -427,24 +507,32 @@ function paintProfile() {
     bioEl.style.display = "none";
   }
 
-  paintAvatar(p.avatar || "");
+  var avatarVal = p.avatar || "";
+  setBoxPhoto("pfpBox", "pfpImg", avatarVal);
+  setBoxPhoto("prevBox", "prevImg", avatarVal);
 
   document.getElementById("inpName").value = p.name || "";
   document.getElementById("inpEmail").value = p.email || "";
   document.getElementById("inpPhone").value = p.phone || "";
   document.getElementById("inpBio").value = p.bio || "";
-  document.getElementById("inpAvatar").value = p.avatar || "";
+  document.getElementById("inpAvatarUrl").value = avatarVal.indexOf("data:") === 0 ? "" : avatarVal;
 }
 
 function saveProfileData() {
+  var prev = loadStore(PROFILE_STORE, {});
+  var typedUrl = document.getElementById("inpAvatarUrl").value.trim();
+  var finalAvatar = pendingAvatar || typedUrl || prev.avatar || "";
+
   var data = {
     name: document.getElementById("inpName").value.trim(),
     email: document.getElementById("inpEmail").value.trim(),
     phone: document.getElementById("inpPhone").value.trim(),
     bio: document.getElementById("inpBio").value.trim(),
-    avatar: document.getElementById("inpAvatar").value.trim()
+    avatar: finalAvatar
   };
+
   saveStore(PROFILE_STORE, data);
+  pendingAvatar = "";
   paintProfile();
 
   var n = document.getElementById("saveNotice");

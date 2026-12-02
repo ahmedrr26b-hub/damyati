@@ -1,501 +1,433 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAMYATI CHAT - دمياطي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0c2e30">
+<title>الرسائل | دمياطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-*{box-sizing:border-box}
+:root{
+  --petrol:#14494c;
+  --petrol-dark:#0c2e30;
+  --petrol-soft:#ebf3f2;
+  --gold:#c59b5f;
+  --gold-soft:#fbf6ee;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --text:#1c2727;
+  --muted:#6d7b7a;
+  --line:#e5e8eb;
+  --danger:#c93b32;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-sm:0 2px 10px rgba(12,46,48,.05);
+  --shadow-md:0 10px 28px rgba(12,46,48,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#edf4fc;
- color:#172f49;
+  margin:0;
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:84px;
 }
+button,input,textarea{font:inherit}
+button{cursor:pointer;transition:.18s}
+button:disabled{opacity:.55;cursor:not-allowed}
+
 header{
- height:68px;
- background:linear-gradient(110deg,#073b70,#1264a3);
- color:white;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 20px;
- box-shadow:0 4px 15px #123b6020;
+  position:sticky;top:0;z-index:25;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(14px);
+  padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);
 }
-.brand{font-size:21px;font-weight:bold;letter-spacing:.5px}
-.brand span{font-size:12px;display:block;letter-spacing:3px;margin-top:3px}
-header a{color:white;text-decoration:none;font-size:14px}
-.app{
- max-width:1050px;
- height:calc(100dvh - 88px);
- min-height:480px;
- margin:10px auto;
- background:white;
- border-radius:20px;
- overflow:hidden;
- display:grid;
- grid-template-columns:320px 1fr;
- box-shadow:0 8px 35px #173e6515;
- border:1px solid #dce8f5;
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-icon{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+  color:var(--gold);display:grid;place-items:center;
+  font-weight:900;font-size:18px;
 }
-.sidebar{
- display:flex;
- flex-direction:column;
- border-left:1px solid #e7edf5;
- min-height:0;
- background:#fff;
+.logo{color:var(--petrol-dark);font-size:20px;font-weight:900}
+.back{
+  background:var(--petrol-soft);color:var(--petrol);
+  text-decoration:none;padding:8px 14px;border-radius:11px;
+  font-size:13px;font-weight:700;
 }
-.side-head{padding:22px 18px 15px}
-.side-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:17px;
+
+.container{max-width:760px;margin:16px auto;padding:0 14px}
+
+.chat-layout{
+  display:grid;grid-template-columns:250px 1fr;gap:12px;
+  align-items:start;
 }
-.side-title h2{font-size:21px;margin:0;color:#103d6a}
-.new-chat{
- width:40px;height:40px;border:0;border-radius:13px;
- background:#e7f2ff;color:#1264a3;font-size:22px;
- cursor:pointer;
+@media(max-width:680px){
+  .chat-layout{grid-template-columns:1fr}
 }
-.search{
- width:100%;padding:13px 15px;border:1px solid #e2ebf5;
- border-radius:13px;background:#f4f8fd;
- outline:none;font-size:14px;
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-xl);padding:15px;
+  box-shadow:var(--shadow-sm);
 }
-.inbox{overflow-y:auto;flex:1}
-.item{
- padding:15px 13px;
- display:flex;
- gap:12px;
- align-items:center;
- cursor:pointer;
- border-bottom:1px solid #f0f3f8;
- transition:.2s;
+.section-title{
+  margin:0 0 10px;color:var(--petrol-dark);
+  font-size:15px;font-weight:900;
 }
-.item:hover,.item.active{background:#eaf4ff}
-.avatar{
- width:49px;height:49px;flex-shrink:0;
- border-radius:17px;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#dceeff,#edf6ff);
- color:#1264a3;font-size:22px;
+
+.conv-list{display:flex;flex-direction:column;gap:7px;max-height:280px;overflow:auto}
+.conv-item{
+  width:100%;text-align:right;border:1px solid var(--line);
+  background:#fafbfc;color:var(--text);border-radius:12px;
+  padding:10px 12px;font-size:13px;font-weight:700;
 }
-.item-info{flex:1;min-width:0}
-.item-top{display:flex;justify-content:space-between;gap:5px}
-.item-name{font-size:14px;font-weight:bold}
-.item-time{font-size:10px;color:#8294a7;white-space:nowrap}
-.item-preview{
- margin-top:7px;font-size:12px;color:#8190a0;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+.conv-item.active,.conv-item:hover{
+  background:var(--petrol-soft);border-color:var(--petrol);color:var(--petrol-dark);
 }
-.chat-area{
- display:flex;flex-direction:column;
- min-width:0;min-height:0;
- background:#f4f8fd;
+.conv-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+
+.recipient-bar{margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,textarea{
+  width:100%;padding:10px 13px;border:1px solid var(--line);
+  border-radius:var(--radius-md);background:#fafbfc;color:var(--text);
+  font-size:13.5px;outline:none;
 }
-.chat-head{
- height:76px;background:white;
- border-bottom:1px solid #e6edf5;
- display:flex;align-items:center;
- padding:12px 20px;gap:13px;
+input:focus,textarea:focus{
+  background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft);
 }
-.chat-head .avatar{width:48px;height:48px}
-.chat-info{flex:1}
-.chat-name{font-weight:bold;font-size:16px;color:#153b60}
-.chat-sub{font-size:11px;color:#8798aa;margin-top:5px}
-.online-dot{
- display:inline-block;width:8px;height:8px;
- border-radius:50%;background:#22bd83;margin-left:5px;
+
+.messages-box{
+  min-height:240px;max-height:420px;overflow:auto;
+  display:flex;flex-direction:column;gap:9px;
+  padding:10px;background:#f8f9fa;border:1px solid var(--line);
+  border-radius:16px;margin-bottom:12px;
 }
-.head-action{
- border:0;background:#f0f6fd;color:#1264a3;
- width:38px;height:38px;border-radius:12px;
- font-size:17px;cursor:pointer;
+.msg-bubble{
+  max-width:82%;padding:10px 13px;border-radius:15px;
+  font-size:13.5px;line-height:1.65;overflow-wrap:anywhere;
 }
-.mobile-back{display:none}
-.chat-body{
- flex:1;overflow-y:auto;padding:23px;
- display:flex;flex-direction:column;gap:13px;
- background:
- radial-gradient(circle at 10% 20%,#e2edfa 0,transparent 25%),
- radial-gradient(circle at 90% 80%,#e5effb 0,transparent 25%),
- #f5f8fd;
+.msg-bubble.mine{
+  align-self:flex-start;
+  background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
+  color:#fff;border-bottom-right-radius:4px;
 }
-.date-label{
- align-self:center;background:#e4edf8;
- color:#627c99;padding:8px 15px;
- border-radius:20px;font-size:11px;margin-bottom:5px;
-}
-.bubble{
- max-width:78%;padding:13px 16px;
- border-radius:17px;
- font-size:14px;line-height:1.8;
- overflow-wrap:anywhere;
- box-shadow:0 3px 10px #193c5d0c;
-}
-.mine{
- align-self:flex-start;
- color:white;
- background:linear-gradient(135deg,#1264a3,#084579);
- border-bottom-right-radius:5px;
-}
-.theirs{
- align-self:flex-end;
- background:white;color:#203950;
- border:1px solid #e7edf5;
- border-bottom-left-radius:5px;
+.msg-bubble.theirs{
+  align-self:flex-end;
+  background:#fff;color:var(--text);border:1px solid var(--line);
+  border-bottom-left-radius:4px;
 }
 .msg-time{
- text-align:left;font-size:10px;
- margin-top:5px;opacity:.7;
+  font-size:10.5px;opacity:.75;margin-top:4px;
 }
-.empty{
- margin:auto;text-align:center;
- color:#8396a9;line-height:2;font-size:14px;
+
+.send-row{display:flex;gap:8px;align-items:flex-end}
+.send-row textarea{min-height:46px;max-height:120px;resize:vertical;margin:0;flex:1}
+.send-btn{
+  border:0;border-radius:12px;
+  background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
+  color:#fff;padding:11px 16px;font-size:13.5px;font-weight:800;
+  white-space:nowrap;
 }
-.empty-icon{
- font-size:38px;display:block;margin-bottom:12px;
- color:#1264a3;
+
+.status-note{
+  display:none;margin-top:10px;padding:10px 12px;border-radius:11px;
+  font-size:12.5px;font-weight:700;line-height:1.65;
 }
-.composer{
- background:white;
- padding:13px 16px;
- display:flex;align-items:center;gap:10px;
- border-top:1px solid #e8eef5;
+.status-note.err{display:block;background:#fdecea;color:var(--danger)}
+.status-note.ok{display:block;background:var(--petrol-soft);color:var(--petrol-dark)}
+
+.empty-state{
+  background:#fff;border:1px dashed #cfd6da;border-radius:var(--radius-xl);
+  padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;
 }
-.composer textarea{
- flex:1;resize:none;max-height:100px;
- border:1px solid #e1eaf4;
- background:#f5f8fc;border-radius:17px;
- padding:13px 15px;
- outline:none;font-family:Arial;font-size:14px;
+.primary-link{
+  display:inline-block;margin-top:10px;text-decoration:none;
+  background:var(--petrol);color:#fff;padding:10px 18px;
+  border-radius:12px;font-size:13.5px;font-weight:800;
 }
-.composer textarea:focus{border-color:#78a9d8}
-.tool-btn{
- width:42px;height:42px;flex-shrink:0;
- border:0;border-radius:13px;
- background:#edf5fd;color:#1264a3;
- font-size:20px;cursor:pointer;
+
+.bottom-nav{
+  position:fixed;bottom:10px;left:12px;right:12px;z-index:25;
+  max-width:620px;margin:0 auto;
+  display:flex;justify-content:space-around;align-items:center;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 8px 28px rgba(12,46,48,.12);padding:7px 6px;
 }
-.send{
- width:47px;height:47px;flex-shrink:0;
- border:0;border-radius:15px;
- background:linear-gradient(135deg,#1264a3,#073e70);
- color:white;font-size:20px;cursor:pointer;
- box-shadow:0 4px 12px #1264a340;
+.bottom-nav a{
+  flex:1;color:var(--muted);text-decoration:none;text-align:center;
+  font-size:11px;font-weight:700;padding:4px 2px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
 }
-.send:disabled{opacity:.4}
-#status{
- font-size:11px;color:#1264a3;
- padding:0 17px 7px;margin:0;
-}
-@media(max-width:650px){
- header{height:60px;padding:0 14px}
- .brand{font-size:18px}
- .app{
-  height:calc(100dvh - 60px);
-  min-height:0;margin:0;border-radius:0;
-  display:block;position:relative;border:0;
- }
- .sidebar,.chat-area{height:100%;width:100%}
- .chat-area{display:none}
- .app.chat-open .sidebar{display:none}
- .app.chat-open .chat-area{display:flex}
- .mobile-back{
-  display:block;width:35px;height:35px;
-  border:0;border-radius:10px;
-  background:#edf5fd;color:#1264a3;font-size:21px;
- }
- .chat-head{height:67px;padding:8px 12px}
- .chat-body{padding:15px 12px}
- .bubble{max-width:88%;font-size:14px}
- .composer{padding:10px 9px;gap:6px}
- .tool-btn{width:36px;height:40px;font-size:17px}
- .send{width:42px;height:42px}
- .composer textarea{min-width:0;padding:12px}
-}
+.bottom-nav a span{font-size:18px;line-height:1.1}
+.bottom-nav a.active,.bottom-nav a:hover{color:var(--petrol);background:var(--petrol-soft)}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="brand">دمياطي <span>DAMYATI CHAT</span></div>
- <a href="index.html">الرئيسية ←</a>
+  <a href="index.html" class="brand">
+    <div class="brand-icon">د</div>
+    <span class="logo">دمياطي</span>
+  </a>
+  <a class="back" href="index.html">الرئيسية ←</a>
 </header>
 
-<div class="app" id="app">
-
- <section class="sidebar">
-  <div class="side-head">
-   <div class="side-title">
-    <h2>محادثاتي</h2>
-    <button class="new-chat" title="محادثاتك">✎</button>
-   </div>
-   <input class="search" id="search"
-    placeholder="ابحث في محادثاتك...">
-  </div>
-  <div class="inbox" id="inbox">
-   <div class="empty">جارٍ تحميل المحادثات...</div>
-  </div>
- </section>
-
- <section class="chat-area">
-
-  <div class="chat-head">
-   <button class="mobile-back" onclick="backToInbox()">›</button>
-   <div class="avatar">🏬</div>
-   <div class="chat-info">
-    <div class="chat-name" id="chatTitle">مراسلات دمياطي</div>
-    <div class="chat-sub" id="chatSub">
-     <span class="online-dot"></span>محادثات خاصة
-    </div>
-   </div>
-   <button class="head-action" title="معلومات المحادثة">⋮</button>
+<main class="container">
+  <div id="guestBox" class="empty-state" style="display:none">
+    <div style="font-weight:800;color:var(--petrol-dark)">سجّل دخولك لفتح صندوق الرسائل</div>
+    <div>يمكنك مراسلة الورش والمعارض والأعضاء بعد تسجيل الدخول.</div>
+    <a href="index.html" class="primary-link">الذهاب إلى الرئيسية</a>
   </div>
 
-  <div class="chat-body" id="chat">
-   <div class="empty">
-    <span class="empty-icon">✉</span>
-    أهلاً بك في مراسلات دمياطي<br>
-    اختر محادثة للبدء
-   </div>
-  </div>
+  <div id="chatApp" class="chat-layout" style="display:none">
+    <aside class="card">
+      <h2 class="section-title">المحادثات</h2>
+      <div id="conversationsList" class="conv-list">
+        <div class="conv-sub">جارٍ التحميل...</div>
+      </div>
+    </aside>
 
-  <div class="composer">
-   <button class="tool-btn" title="إرفاق ملف" disabled>＋</button>
-   <textarea id="messageText" rows="1"
-    placeholder="اكتب رسالتك هنا..."></textarea>
-   <button class="send" id="sendBtn"
-    onclick="sendMessage()" disabled>➤</button>
-  </div>
-  <p id="status"></p>
+    <section class="card">
+      <h2 class="section-title">نافذة الرسائل</h2>
+      <div class="recipient-bar">
+        <label for="receiverIdInput">معرف المستلم (يُملأ تلقائياً عند الضغط على مراسلة)</label>
+        <input id="receiverIdInput" type="text" placeholder="أدخل معرف المستخدم أو اختر محادثة من القائمة" oninput="handleReceiverChange()">
+      </div>
 
- </section>
-</div>
+      <div id="messagesBox" class="messages-box">
+        <div class="conv-sub" style="text-align:center;margin:auto">اختر محادثة أو أدخل معرف المستلم للبدء.</div>
+      </div>
+
+      <div class="send-row">
+        <textarea id="messageText" placeholder="اكتب رسالتك هنا..."></textarea>
+        <button type="button" id="sendBtn" class="send-btn" onclick="sendMessageNow()">إرسال</button>
+      </div>
+      <div id="msgStatus" class="status-note"></div>
+    </section>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span>🏠</span>الرئيسية</a>
+  <a href="reels.html"><span>🎬</span>الريلز</a>
+  <a href="messages.html" class="active"><span>💬</span>الرسائل</a>
+  <a href="profile.html"><span>👤</span>حسابي</a>
+</nav>
 
 <script>
-const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let currentUser=null;
-let otherUser=null;
-let inboxData=[];
+let currentUser = null;
+let allMessages = [];
+let activePartnerId = "";
 
-const app=document.getElementById("app");
-const chat=document.getElementById("chat");
-const inbox=document.getElementById("inbox");
-const sendBtn=document.getElementById("sendBtn");
-const statusText=document.getElementById("status");
-
-function validId(id){
- return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||"");
+function setStatus(text, isErr = false) {
+  const el = document.getElementById("msgStatus");
+  el.textContent = text;
+  el.className = isErr ? "status-note err" : "status-note ok";
+  el.style.display = "block";
 }
 
-function dateText(date){
- return new Date(date).toLocaleTimeString("ar-EG",{
-  hour:"2-digit",minute:"2-digit"
- });
+function clearStatus() {
+  const el = document.getElementById("msgStatus");
+  el.textContent = "";
+  el.style.display = "none";
 }
 
-async function start(){
- const {data,error}=await db.auth.getUser();
-
- if(error||!data.user){
-  inbox.textContent="سجل دخولك أولاً لاستخدام الرسائل.";
-  chat.textContent="يجب تسجيل الدخول أولاً.";
-  return;
- }
-
- currentUser=data.user;
- await loadInbox();
-
- const to=new URLSearchParams(location.search).get("to");
- if(to && validId(to)){
-  await selectChat(to);
- }
+function fmtTime(iso) {
+  if (!iso) return "";
+  try {
+    return new Date(iso).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+  } catch (_) {
+    return "";
+  }
 }
 
-async function selectChat(id){
- if(!currentUser||!validId(id)||id===currentUser.id)return;
-
- otherUser=id;
- sendBtn.disabled=false;
- statusText.textContent="";
-
- document.getElementById("chatTitle").textContent="محادثة دمياطي";
- document.getElementById("chatSub").textContent="مراسلات خاصة";
-
- app.classList.add("chat-open");
- renderInbox();
- await loadChat();
+function handleReceiverChange() {
+  activePartnerId = document.getElementById("receiverIdInput").value.trim();
+  renderConversations();
+  renderThread();
 }
 
-function backToInbox(){
- app.classList.remove("chat-open");
+function renderConversations() {
+  const list = document.getElementById("conversationsList");
+  if (!currentUser) return;
+
+  const partnersMap = new Map();
+  allMessages.forEach(m => {
+    const partner = m.sender_id === currentUser.id ? m.receiver_id : m.sender_id;
+    if (!partner || partner === currentUser.id) return;
+    if (!partnersMap.has(partner)) {
+      partnersMap.set(partner, m.content || "");
+    }
+  });
+
+  if (activePartnerId && activePartnerId !== currentUser.id && !partnersMap.has(activePartnerId)) {
+    partnersMap.set(activePartnerId, "محادثة جديدة");
+  }
+
+  if (!partnersMap.size) {
+    list.innerHTML = '<div class="conv-sub">لا توجد محادثات سابقة بعد.</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+  partnersMap.forEach((lastMsg, partnerId) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "conv-item" + (partnerId === activePartnerId ? " active" : "");
+
+    const title = document.createElement("div");
+    title.textContent = "عضو: " + partnerId.slice(0, 8) + "...";
+
+    const sub = document.createElement("div");
+    sub.className = "conv-sub";
+    sub.textContent = lastMsg;
+
+    btn.append(title, sub);
+    btn.addEventListener("click", () => {
+      activePartnerId = partnerId;
+      document.getElementById("receiverIdInput").value = partnerId;
+      clearStatus();
+      renderConversations();
+      renderThread();
+    });
+    list.appendChild(btn);
+  });
 }
 
-async function loadChat(){
- if(!otherUser)return;
+function renderThread() {
+  const box = document.getElementById("messagesBox");
+  if (!currentUser || !activePartnerId) {
+    box.innerHTML = '<div class="conv-sub" style="text-align:center;margin:auto">اختر محادثة أو أدخل معرف المستلم للبدء.</div>';
+    return;
+  }
 
- const {data,error}=await db.from("direct_messages")
- .select("*")
- .or(
-  "and(sender_id.eq."+currentUser.id+",receiver_id.eq."+otherUser+"),and(sender_id.eq."+otherUser+",receiver_id.eq."+currentUser.id+")"
- )
- .order("created_at",{ascending:true});
+  const thread = allMessages.filter(m =>
+    (m.sender_id === currentUser.id && m.receiver_id === activePartnerId) ||
+    (m.sender_id === activePartnerId && m.receiver_id === currentUser.id)
+  );
 
- chat.replaceChildren();
+  if (!thread.length) {
+    box.innerHTML = '<div class="conv-sub" style="text-align:center;margin:auto">لا توجد رسائل بعد في هذه المحادثة. ابدأ بإرسال أول رسالة.</div>';
+    return;
+  }
 
- if(error){
-  chat.textContent="تعذر تحميل الرسائل. تحقق من صلاحيات قاعدة البيانات.";
-  return;
- }
+  box.innerHTML = "";
+  thread.forEach(m => {
+    const mine = m.sender_id === currentUser.id;
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble " + (mine ? "mine" : "theirs");
 
- if(!data||!data.length){
-  chat.innerHTML='<div class="empty"><span class="empty-icon">✉</span>ابدأ محادثتك الآن<br>أرسل أول رسالة</div>';
-  return;
- }
+    const textEl = document.createElement("div");
+    textEl.textContent = m.content || "";
 
- data.forEach(m=>{
-  const bubble=document.createElement("div");
-  bubble.className="bubble "+(m.sender_id===currentUser.id?"mine":"theirs");
-  bubble.textContent=m.message;
+    const timeEl = document.createElement("div");
+    timeEl.className = "msg-time";
+    timeEl.textContent = fmtTime(m.created_at);
 
-  const time=document.createElement("div");
-  time.className="msg-time";
-  time.textContent=dateText(m.created_at);
-
-  bubble.appendChild(time);
-  chat.appendChild(bubble);
- });
-
- chat.scrollTop=chat.scrollHeight;
+    bubble.append(textEl, timeEl);
+    box.appendChild(bubble);
+  });
+  box.scrollTop = box.scrollHeight;
 }
 
-async function sendMessage(){
- const field=document.getElementById("messageText");
- const message=field.value.trim();
+async function loadMessages() {
+  if (!currentUser) return;
+  const { data, error } = await db
+    .from("messages")
+    .select("*")
+    .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`)
+    .order("created_at", { ascending: true })
+    .limit(120);
 
- if(!currentUser||!otherUser||!message)return;
-
- sendBtn.disabled=true;
- statusText.textContent="جارٍ الإرسال...";
-
- const {error}=await db.from("direct_messages").insert({
-  sender_id:currentUser.id,
-  receiver_id:otherUser,
-  message:message
- });
-
- if(error){
-  statusText.textContent="تعذر الإرسال: "+error.message;
-  sendBtn.disabled=false;
-  return;
- }
-
- field.value="";
- statusText.textContent="";
- await loadChat();
- await loadInbox();
-
- sendBtn.disabled=false;
- field.focus();
+  if (error) {
+    setStatus("تعذر تحميل الرسائل: تأكد من إنشاء جدول messages في Supabase (" + error.message + ")", true);
+    return;
+  }
+  allMessages = data || [];
+  renderConversations();
+  renderThread();
 }
 
-async function loadInbox(){
- if(!currentUser)return;
+async function sendMessageNow() {
+  if (!currentUser) {
+    setStatus("يجب تسجيل الدخول أولاً.", true);
+    return;
+  }
+  const receiverId = document.getElementById("receiverIdInput").value.trim();
+  const content = document.getElementById("messageText").value.trim();
 
- const {data,error}=await db.from("direct_messages")
- .select("*")
- .or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id)
- .order("created_at",{ascending:false})
- .limit(200);
+  if (!receiverId) {
+    setStatus("حدد المستلم أولاً.", true);
+    return;
+  }
+  if (receiverId === currentUser.id) {
+    setStatus("لا يمكنك إرسال رسالة لنفسك.", true);
+    return;
+  }
+  if (!content) {
+    setStatus("اكتب نص الرسالة أولاً.", true);
+    return;
+  }
 
- if(error){
-  inbox.textContent="تعذر تحميل المحادثات.";
-  return;
- }
+  const btn = document.getElementById("sendBtn");
+  btn.disabled = true;
+  clearStatus();
 
- inboxData=data||[];
- renderInbox();
+  try {
+    const { error } = await db.from("messages").insert({
+      sender_id: currentUser.id,
+      receiver_id: receiverId,
+      content: content
+    });
+    if (error) throw error;
+
+    activePartnerId = receiverId;
+    document.getElementById("messageText").value = "";
+    await loadMessages();
+  } catch (err) {
+    setStatus("تعذر إرسال الرسالة: " + (err.message || "خطأ غير معروف"), true);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
-function renderInbox(){
- inbox.replaceChildren();
+async function init() {
+  const params = new URLSearchParams(location.search);
+  const toParam = (params.get("to") || "").trim();
+  if (toParam) {
+    activePartnerId = toParam;
+    document.getElementById("receiverIdInput").value = toParam;
+  }
 
- const search=document.getElementById("search").value.trim();
- const seen=new Set();
+  const { data } = await db.auth.getSession();
+  currentUser = data?.session?.user || null;
 
- inboxData.forEach(m=>{
-  const id=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
+  if (!currentUser) {
+    document.getElementById("guestBox").style.display = "block";
+    document.getElementById("chatApp").style.display = "none";
+    return;
+  }
 
-  if(seen.has(id))return;
-  seen.add(id);
-
-  if(search&&!m.message.includes(search))return;
-
-  const item=document.createElement("div");
-  item.className="item"+(id===otherUser?" active":"");
-
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-  avatar.textContent="👤";
-
-  const info=document.createElement("div");
-  info.className="item-info";
-
-  const top=document.createElement("div");
-  top.className="item-top";
-
-  const name=document.createElement("span");
-  name.className="item-name";
-  name.textContent="محادثة";
-
-  const time=document.createElement("span");
-  time.className="item-time";
-  time.textContent=dateText(m.created_at);
-
-  const preview=document.createElement("div");
-  preview.className="item-preview";
-  preview.textContent=m.message;
-
-  top.append(name,time);
-  info.append(top,preview);
-  item.append(avatar,info);
-
-  item.onclick=()=>selectChat(id);
-  inbox.appendChild(item);
- });
-
- if(!inbox.children.length){
-  inbox.innerHTML='<div class="empty"><span class="empty-icon">✉</span>لا توجد محادثات حتى الآن</div>';
- }
+  document.getElementById("guestBox").style.display = "none";
+  document.getElementById("chatApp").style.display = "grid";
+  await loadMessages();
 }
 
-document.getElementById("search").addEventListener("input",renderInbox);
-
-document.getElementById("messageText").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendMessage();
- }
-});
-
-async function refresh(){
- if(!currentUser)return;
- await loadInbox();
- if(otherUser)await loadChat();
-}
-
-start();
-setInterval(refresh,6000);
+init();
 </script>
-
 </body>
 </html>

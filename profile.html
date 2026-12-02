@@ -4,273 +4,596 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حسابي | دمياطي</title>
+<meta name="theme-color" content="#0c2e30">
+<title>دمياطي | الملف الشخصي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+--petrol:#14494c;
+--petrol-dark:#0c2e30;
+--petrol-soft:#ebf3f2;
+--gold:#c59b5f;
+--gold-soft:#fbf6ee;
+--bg:#f5f6f8;
+--surface:#ffffff;
+--text:#1c2727;
+--muted:#6d7b7a;
+--line:#e5e8eb;
+--danger:#c93b32;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6f7;color:#142021;padding-bottom:80px}
-header{background:#fff;border-bottom:1px solid #e2e7e8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.brand{text-decoration:none;color:#092325;font-weight:bold;font-size:19px;display:flex;align-items:center;gap:8px}
-.mark{width:32px;height:32px;border-radius:9px;background:#092325;color:#d4a96a;display:flex;align-items:center;justify-content:center}
-.top-a{text-decoration:none;background:#e8f1f0;color:#134245;padding:6px 12px;border-radius:10px;font-size:13px;font-weight:bold}
-.wrap{max-width:640px;margin:14px auto;padding:0 14px}
-.card{background:#fff;border:1px solid #e2e7e8;border-radius:18px;padding:16px;margin-bottom:14px}
-.hero{background:linear-gradient(145deg,#092325,#134245);color:#fff;border:none}
-.row{display:flex;align-items:center;gap:14px}
-.av{width:72px;height:72px;border-radius:50%;background:#fbf6ee;color:#092325;border:3px solid #d4a96a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;overflow:hidden;flex-shrink:0}
-.av img{width:100%;height:100%;object-fit:cover;display:none}
-.av.has img{display:block}
-.av.has span{display:none}
-h1{margin:0;font-size:18px}
-.sub{font-size:12px;color:#d2e4e5;margin-top:4px}
-.bio{margin-top:10px;font-size:13px;line-height:1.6;display:none;white-space:pre-wrap}
-.phone{margin-top:6px;font-size:12px;color:#d4a96a;font-weight:bold;display:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
-.st{background:rgba(255,255,255,.08);border-radius:12px;padding:8px}
-.st b{display:block;color:#d4a96a;font-size:16px}
-.st span{font-size:11px;color:#e3efef}
-.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-button,.link-btn{border:none;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none}
-.btn-gold{background:#d4a96a;color:#092325}
-.btn-petrol{background:#134245;color:#fff}
-.btn-soft{background:#e8f1f0;color:#134245}
-.btn-del{background:#fdecea;color:#c6372d;padding:5px 10px;font-size:12px}
-label{display:block;font-size:12px;font-weight:bold;margin:10px 0 4px}
-input,textarea,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d8dfe0;border-radius:10px;font-family:inherit;font-size:13px}
-.msg{margin-top:8px;font-size:12px;font-weight:bold;color:#167942}
-.post{border:1px solid #e6ecec;border-radius:14px;padding:12px;margin-top:10px;background:#fcfdfd}
-.post-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.post h3{margin:0;font-size:14px}
-.post p{margin:6px 0;font-size:13px;line-height:1.6;white-space:pre-wrap}
-.price{display:inline-block;background:#fbf6ee;color:#755019;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:bold}
-nav{position:fixed;bottom:10px;left:12px;right:12px;max-width:580px;margin:0 auto;background:#fff;border:1px solid #e2e7e8;border-radius:16px;padding:8px;display:flex;justify-content:space-around}
-nav a{text-decoration:none;color:#5c6d6e;font-size:12px;font-weight:bold;padding:4px 8px;border-radius:9px}
-nav a.active{background:#e8f1f0;color:#134245}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:'Cairo',sans-serif;
+}
+button,input,textarea{font-family:inherit}
+.topbar{
+height:65px;background:var(--petrol-dark);color:#fff;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 max(16px,calc((100% - 1050px)/2));
+position:sticky;top:0;z-index:10;
+box-shadow:0 3px 15px #00000015;
+}
+.brand{font-size:23px;font-weight:800;letter-spacing:4px}
+.top-actions{display:flex;gap:8px}
+.small-btn{
+border:1px solid #ffffff40;background:#ffffff12;color:white;
+padding:8px 13px;border-radius:11px;font-weight:700;cursor:pointer;
+}
+.page{max-width:1050px;margin:24px auto;padding:0 14px}
+.profile-card,.panel{
+background:var(--surface);border-radius:23px;
+overflow:hidden;margin-bottom:18px;
+box-shadow:0 5px 24px #172f3d0b;border:1px solid var(--line);
+}
+.cover{
+min-height:225px;
+background:linear-gradient(125deg,#0c2e30,#14494c 65%,#276064);
+color:white;padding:27px 32px;position:relative;overflow:hidden;
+}
+.cover:after{
+content:"";position:absolute;width:280px;height:280px;
+border:1px solid #ffffff20;border-radius:50%;
+left:-65px;top:-110px;
+box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff06;
+}
+.cover-brand{font-size:22px;letter-spacing:6px;font-weight:800;color:#e4c99e}
+.cover h1{font-size:32px;margin:20px 0 5px;font-weight:700}
+.cover p{margin:0;color:#e2ece9;font-size:15px}
+.profile-main{padding:24px 25px 18px}
+.identity{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.person{display:flex;align-items:center;gap:18px;min-width:0}
+.avatar-wrap{
+width:122px;height:122px;flex:0 0 122px;
+border:4px solid white;border-radius:23px;
+background:var(--gold-soft);position:relative;
+box-shadow:0 3px 14px #00000018;
+}
+#avatar{width:100%;height:100%;object-fit:cover;border-radius:19px}
+.camera{
+position:absolute;bottom:-8px;left:-8px;
+width:37px;height:37px;border-radius:50%;
+background:var(--gold);color:#fff;border:3px solid white;
+display:grid;place-items:center;cursor:pointer;font-size:17px;
+}
+#avatarFile{display:none}
+.name{font-size:25px;margin:0 0 5px;color:var(--petrol-dark)}
+.sub{font-size:14px;color:var(--muted)}
+.status{
+display:inline-block;margin-top:8px;padding:5px 13px;
+border-radius:20px;background:var(--petrol-soft);
+color:var(--petrol);font-size:12px;font-weight:700;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px 0 18px}
+.stat{
+background:var(--gold-soft);border:1px solid #f0e5d3;
+border-radius:17px;padding:16px 10px;text-align:center;
+}
+.stat b{display:block;font-size:29px;color:var(--petrol);font-weight:800}
+.stat span{font-size:13px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.primary,.secondary{
+border:0;border-radius:14px;padding:14px 12px;
+font-size:15px;font-weight:800;cursor:pointer;
+}
+.primary{background:var(--petrol);color:white}
+.secondary{background:var(--gold-soft);color:var(--petrol);border:1px solid #eadcc6}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 0}
+.tab{
+border:0;background:#f4f6f5;color:var(--muted);
+padding:11px 18px;border-radius:12px;font-weight:700;
+white-space:nowrap;cursor:pointer;
+}
+.tab.active{background:var(--petrol);color:white}
+.content-grid{display:grid;grid-template-columns:1fr;gap:15px}
+.panel{padding:22px}
+.panel h3{font-size:20px;margin:0 0 7px;color:var(--petrol-dark)}
+.panel-sub{font-size:13px;color:var(--muted);margin-bottom:17px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.info-row{
+background:#f7f8f6;border:1px solid var(--line);
+padding:13px;border-radius:13px;overflow-wrap:anywhere;
+}
+.info-label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.info-value{font-size:14px;font-weight:700}
+.bio-box{
+background:var(--gold-soft);padding:15px;border-radius:14px;
+line-height:1.9;font-size:14px;margin-top:13px;
+}
+.posts-head{display:flex;align-items:center;justify-content:space-between}
+.post{
+border:1px solid var(--line);border-radius:17px;
+padding:16px;margin-bottom:14px;background:#fff;
+}
+.post:last-child{margin-bottom:0}
+.post-title{font-size:18px;margin:0 0 8px;color:var(--petrol)}
+.post-desc{line-height:1.9;margin:0 0 12px;white-space:pre-wrap}
+.post-date{font-size:12px;color:var(--muted);margin-bottom:11px}
+.post-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.post-images img{
+width:100%;height:190px;object-fit:cover;border-radius:13px;
+background:var(--bg);cursor:pointer;
+}
+.price{
+font-weight:800;color:var(--petrol);
+background:var(--petrol-soft);display:inline-block;
+padding:7px 12px;border-radius:9px;margin-top:12px;
+}
+.empty,.loading{color:var(--muted);text-align:center;padding:28px 10px;line-height:1.9}
+.message{
+padding:12px 15px;background:var(--gold-soft);
+color:var(--petrol);border-radius:11px;margin-bottom:14px;
+}
+.hidden{display:none!important}
+.modal{
+position:fixed;inset:0;background:#0008;z-index:30;
+display:none;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+width:100%;max-width:480px;background:white;border-radius:20px;
+padding:22px;max-height:90vh;overflow:auto;
+}
+.modal-box h3{margin:0 0 18px;color:var(--petrol)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea{
+width:100%;padding:12px;border:1px solid var(--line);
+border-radius:10px;outline:none;font-size:14px;
+}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--petrol)}
+.modal-actions{display:flex;gap:9px;margin-top:17px}
+.modal-actions button{flex:1}
+.upload-row{display:flex;gap:9px;margin-top:12px}
+.upload-row button{flex:1}
+button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:650px){
+.page{margin:12px auto;padding:0 9px}
+.cover{min-height:180px;padding:22px 19px}
+.cover h1{font-size:26px;margin-top:17px}
+.cover-brand{font-size:19px}
+.profile-main{padding:18px 13px}
+.avatar-wrap{width:94px;height:94px;flex-basis:94px;border-radius:19px}
+#avatar{border-radius:15px}
+.person{gap:13px}
+.name{font-size:19px}
+.sub{font-size:12px}
+.stats{gap:8px;margin:21px 0 15px}
+.stat{padding:13px 5px}
+.stat b{font-size:24px}
+.stat span{font-size:12px}
+.primary,.secondary{font-size:13px;padding:13px 6px}
+.tabs{gap:6px}
+.tab{padding:10px 13px;font-size:12px}
+.panel{padding:15px}
+.info-grid{grid-template-columns:1fr 1fr;gap:8px}
+.post-images img{height:135px}
+.topbar{padding:0 12px}
+.brand{font-size:19px}
+.small-btn{font-size:11px;padding:8px}
+}
 </style>
 </head>
 
 <body>
-
-<header>
-<a class="brand" href="index.html">
-<span class="mark">د</span><span>دمياطي</span>
-</a>
-<a class="top-a" href="messages.html">الرسائل</a>
+<header class="topbar">
+  <div class="brand">DAMYATI</div>
+  <div class="top-actions">
+    <button class="small-btn" onclick="location.href='index.html'">الرئيسية</button>
+    <button class="small-btn" onclick="location.href='messages.html'">الرسائل</button>
+  </div>
 </header>
 
-<div class="wrap">
+<main class="page">
+  <div id="message" class="message">جارٍ تحميل بيانات الحساب...</div>
 
-<div class="card hero">
-<div class="row">
-<div id="av" class="av">
-<span id="avCh">د</span>
-<img id="avImg" src="" alt="" onerror="noImg()">
+  <section class="profile-card">
+    <div class="cover">
+      <div class="cover-brand">DAMYATI</div>
+      <h1>مساحتك في دمياطي</h1>
+      <p>اعرض أعمالك ومنتجاتك وكن جزءًا من مجتمع الأثاث</p>
+    </div>
+
+    <div class="profile-main">
+      <div class="identity">
+        <div class="person">
+          <div class="avatar-wrap">
+            <img id="avatar" src="https://placehold.co/300x300/ebf3f2/14494c?text=D" alt="الصورة الشخصية">
+            <label class="camera" for="avatarFile" title="تغيير الصورة">📷</label>
+            <input type="file" id="avatarFile" accept="image/*">
+          </div>
+          <div>
+            <h2 class="name" id="name">جارٍ التحميل...</h2>
+            <div class="sub" id="accountLine">عضو في مجتمع دمياطي</div>
+            <span class="status">● حساب نشط</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-row hidden" id="uploadRow">
+        <button class="primary" id="uploadButton" onclick="uploadAvatar()">حفظ الصورة</button>
+        <button class="secondary" onclick="cancelAvatar()">إلغاء</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="postCount">0</b><span>منشور</span></div>
+        <div class="stat"><b id="photoCount">0</b><span>صورة عمل</span></div>
+        <div class="stat"><b id="likeCount">0</b><span>إعجاب</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" onclick="location.href='index.html'">＋ إضافة منشور</button>
+        <button class="secondary" onclick="openEdit()">تعديل بياناتي</button>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" onclick="showTab('posts',this)">معرض أعمالي</button>
+        <button class="tab" onclick="showTab('photos',this)">الصور فقط</button>
+        <button class="tab" onclick="showTab('about',this)">معلومات الحساب</button>
+      </nav>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <section id="aboutPanel" class="panel hidden">
+      <h3>معلومات الحساب</h3>
+      <div class="panel-sub">بياناتك في مجتمع دمياطي</div>
+      <div class="info-grid">
+        <div class="info-row"><span class="info-label">الاسم</span><span class="info-value" id="aboutName">—</span></div>
+        <div class="info-row"><span class="info-label">نوع الحساب</span><span class="info-value" id="type">—</span></div>
+        <div class="info-row hidden" id="showroomRow"><span class="info-label">اسم المعرض أو الورشة</span><span class="info-value" id="showroom">—</span></div>
+        <div class="info-row"><span class="info-label">المحافظة</span><span class="info-value" id="governorate">غير مسجلة</span></div>
+        <div class="info-row"><span class="info-label">رقم الهاتف</span><span class="info-value" id="phone">غير مسجل</span></div>
+        <div class="info-row"><span class="info-label">البريد الإلكتروني</span><span class="info-value" id="email">—</span></div>
+      </div>
+      <div class="bio-box hidden" id="bioBox"></div>
+      <button class="secondary" style="width:100%;margin-top:16px" onclick="logout()">تسجيل الخروج</button>
+    </section>
+
+    <section class="panel" id="postsPanel">
+      <div class="posts-head"><h3 id="postsHeading">معرض أعمالي</h3></div>
+      <div class="panel-sub">أحدث الصور والمنتجات التي تعرضها</div>
+      <div id="myPosts" class="loading">جارٍ تحميل منشوراتك...</div>
+    </section>
+  </div>
+</main>
+
+<!-- نافذة تعديل بيانات البروفايل -->
+<div class="modal" id="editModal">
+  <div class="modal-box">
+    <h3>تعديل بيانات البروفايل</h3>
+    <div class="field">
+      <label>الاسم الشخصي</label>
+      <input id="editName" type="text" placeholder="اسمك">
+    </div>
+    <div class="field hidden" id="editShowroomField">
+      <label>اسم المعرض أو الورشة</label>
+      <input id="editShowroom" type="text" placeholder="اسم المعرض">
+    </div>
+    <div class="field">
+      <label>رقم الهاتف</label>
+      <input id="editPhone" type="tel" placeholder="رقم الهاتف">
+    </div>
+    <div class="field hidden" id="editGovernorateField">
+      <label>المحافظة</label>
+      <input id="editGovernorate" type="text" placeholder="المحافظة">
+    </div>
+    <div class="field">
+      <label>نبذة عنك أو عن نشاطك</label>
+      <textarea id="editBio" placeholder="اكتب نبذة مختصرة"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="primary" id="saveProfileButton" onclick="saveProfile()">حفظ التعديلات</button>
+      <button class="secondary" onclick="closeEdit()">إلغاء</button>
+    </div>
+  </div>
 </div>
-<div>
-<h1 id="vName">الملف الشخصي</h1>
-<div id="vPhone" class="phone"></div>
-<div class="sub">حساب دمياطي للأثاث</div>
-</div>
-</div>
-
-<p id="vBio" class="bio"></p>
-
-<div class="stats">
-<div class="st"><b id="cPosts">0</b><span>منشوراتي</span></div>
-<div class="st"><b>0</b><span>المتابعون</span></div>
-<div class="st"><b>0</b><span>أتابعهم</span></div>
-</div>
-
-<div class="btns">
-<a class="link-btn btn-gold" href="edit-profile.html">تعديل البيانات</a>
-<button class="btn-soft" type="button" onclick="toggleBox('addBox')">+ منشور جديد</button>
-<a class="link-btn btn-soft" href="index.html">الرئيسية</a>
-</div>
-</div>
-
-<div id="addBox" class="card" style="display:none">
-<h3>إضافة منشور</h3>
-
-<label>النوع</label>
-<select id="pType">
-<option value="عرض أثاث">عرض أثاث</option>
-<option value="طلب شراء">طلب شراء</option>
-</select>
-
-<label>العنوان</label>
-<input id="pTitle" type="text" placeholder="مثال: غرفة نوم مودرن">
-
-<label>التفاصيل</label>
-<textarea id="pDesc" rows="2" placeholder="التفاصيل والخامات..."></textarea>
-
-<label>السعر (اختياري)</label>
-<input id="pPrice" type="number" placeholder="مثال: 40000">
-
-<div class="btns">
-<button class="btn-petrol" type="button" onclick="addPost()">نشر</button>
-</div>
-<div id="pMsg" class="msg"></div>
-</div>
-
-<div class="card">
-<h3>منشوراتي</h3>
-<div id="postsList">جاري تحميل المنشورات...</div>
-</div>
-
-</div>
-
-<nav>
-<a href="index.html">الرئيسية</a>
-<a href="reels.html">الريلز</a>
-<a href="messages.html">الرسائل</a>
-<a href="profile.html" class="active">حسابي</a>
-</nav>
 
 <script>
-var PK="damyati_p_simple";
-var MK="damyati_market_posts_v1";
+const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-function getJ(k,d){
-try{
-var v=localStorage.getItem(k);
-return v?JSON.parse(v):d;
-}catch(e){return d;}
+let currentUser = null;
+let cachedPosts = [];
+let selectedAvatar = null;
+
+function el(id){return document.getElementById(id)}
+
+function setMessage(text,show=true){
+  el("message").textContent=text;
+  el("message").classList.toggle("hidden",!show);
+  el("message").style.display=show?"block":"none";
 }
 
-function setJ(k,v){
-try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+function showTab(tab,button){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  el("aboutPanel").classList.toggle("hidden",tab!=="about");
+  el("postsPanel").classList.toggle("hidden",tab==="about");
+  if(tab!=="about") renderPosts(tab);
 }
 
-function esc(s){
-return String(s||"").replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;");
+async function loadProfile(){
+  const {data,error}=await db.auth.getUser();
+  if(error||!data.user){
+    setMessage("يرجى تسجيل الدخول أولاً.");
+    el("myPosts").textContent="سجل الدخول لعرض منشوراتك.";
+    return;
+  }
+
+  currentUser=data.user;
+  const info=currentUser.user_metadata||{};
+  const name=info.full_name||info.showroom_name||"عضو دمياطي";
+  const isBusiness=["business","showroom","factory","workshop"].includes(info.account_type);
+
+  el("name").textContent=name;
+  el("aboutName").textContent=name;
+  el("email").textContent=currentUser.email||"—";
+  el("phone").textContent=info.phone||"غير مسجل";
+  el("type").textContent=isBusiness?"معرض / ورشة / نشاط تجاري":"عميل";
+  el("accountLine").textContent=isBusiness?"حساب معرض أو نشاط تجاري":"عضو في مجتمع دمياطي";
+  el("governorate").textContent=info.governorate||"غير مسجلة";
+
+  if(info.avatar_url) el("avatar").src=info.avatar_url;
+
+  if(info.showroom_name){
+    el("showroom").textContent=info.showroom_name;
+    el("showroomRow").classList.remove("hidden");
+  }
+  if(info.bio){
+    el("bioBox").textContent=info.bio;
+    el("bioBox").classList.remove("hidden");
+  }
+  if(isBusiness){
+    el("editShowroomField").classList.remove("hidden");
+    el("editGovernorateField").classList.remove("hidden");
+  }
+  setMessage("",false);
 }
 
-function toggleBox(id){
-var e=document.getElementById(id);
-e.style.display=e.style.display==="none"?"block":"none";
+function openEdit(){
+  if(!currentUser){alert("سجل الدخول أولاً");return}
+  const info=currentUser.user_metadata||{};
+  el("editName").value=info.full_name||"";
+  el("editShowroom").value=info.showroom_name||"";
+  el("editPhone").value=info.phone||"";
+  el("editGovernorate").value=info.governorate||"";
+  el("editBio").value=info.bio||"";
+  el("editModal").classList.add("show");
+}
+function closeEdit(){el("editModal").classList.remove("show")}
+
+async function saveProfile(){
+  const button=el("saveProfileButton");
+  button.disabled=true;
+  button.textContent="جارٍ الحفظ...";
+  try{
+    const old=currentUser.user_metadata||{};
+    const updated={
+      ...old,
+      full_name:el("editName").value.trim(),
+      phone:el("editPhone").value.trim(),
+      bio:el("editBio").value.trim()
+    };
+    if(["business","showroom","factory","workshop"].includes(old.account_type)){
+      updated.showroom_name=el("editShowroom").value.trim();
+      updated.governorate=el("editGovernorate").value.trim();
+    }
+
+    const {data,error}=await db.auth.updateUser({data:updated});
+    if(error) throw error;
+    currentUser=data.user;
+    closeEdit();
+    await loadProfile();
+    alert("تم تحديث بيانات البروفايل بنجاح");
+  }catch(e){
+    alert("تعذر حفظ البيانات: "+e.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="حفظ التعديلات";
+  }
 }
 
-function noImg(){
-document.getElementById("avImg").src="";
-document.getElementById("av").classList.remove("has");
-}
-
-function renderP(){
-var p=getJ(PK,{});
-var name=p.name||"الملف الشخصي";
-
-document.getElementById("vName").textContent=name;
-document.getElementById("avCh").textContent=name.trim().charAt(0)||"د";
-
-var ph=document.getElementById("vPhone");
-ph.style.display=p.phone?"block":"none";
-ph.textContent=p.phone||"";
-
-var bio=document.getElementById("vBio");
-bio.style.display=p.bio?"block":"none";
-bio.textContent=p.bio||"";
-
-var img=document.getElementById("avImg");
-var av=document.getElementById("av");
-
-if(p.photo){
-img.src=p.photo;
-av.classList.add("has");
-}else{
-noImg();
-}
-}
-
-function addPost(){
-var t=document.getElementById("pTitle").value.trim();
-var d=document.getElementById("pDesc").value.trim();
-
-if(!t&&!d)return;
-
-var p=getJ(PK,{});
-var list=getJ(MK,[]);
-
-list.unshift({
-id:Date.now(),
-owner:p.name||"عضو دمياطي",
-type:document.getElementById("pType").value,
-title:t||document.getElementById("pType").value,
-desc:d,
-price:document.getElementById("pPrice").value.trim(),
-likes:0,
-liked:false,
-createdAt:new Date().toLocaleDateString("ar-EG")
+el("avatarFile").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){
+    alert("اختار صورة صحيحة");
+    this.value="";
+    return;
+  }
+  if(file.size>5*1024*1024){
+    alert("حجم الصورة يجب ألا يتجاوز 5 ميجابايت");
+    this.value="";
+    return;
+  }
+  selectedAvatar=file;
+  el("avatar").src=URL.createObjectURL(file);
+  el("uploadRow").classList.remove("hidden");
 });
 
-setJ(MK,list);
-
-document.getElementById("pTitle").value="";
-document.getElementById("pDesc").value="";
-document.getElementById("pPrice").value="";
-document.getElementById("pMsg").textContent="تم النشر.";
-
-renderPosts();
+function cancelAvatar(){
+  selectedAvatar=null;
+  el("avatarFile").value="";
+  el("uploadRow").classList.add("hidden");
+  const info=currentUser?.user_metadata||{};
+  el("avatar").src=info.avatar_url||"https://placehold.co/300x300/ebf3f2/14494c?text=D";
 }
 
-function delP(id){
-if(!confirm("هل تريد حذف هذا المنشور؟"))return;
+async function uploadAvatar(){
+  if(!selectedAvatar||!currentUser)return;
+  const button=el("uploadButton");
+  button.disabled=true;
+  button.textContent="جارٍ رفع الصورة...";
+  try{
+    const ext=(selectedAvatar.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    const path=currentUser.id+"/"+Date.now()+"."+ext;
+    const {error:uploadError}=await db.storage.from("profile-images").upload(path,selectedAvatar,{
+      upsert:false,contentType:selectedAvatar.type
+    });
+    if(uploadError)throw uploadError;
 
-setJ(MK,getJ(MK,[]).filter(function(x){
-return x.id!==id;
-}));
+    const {data:publicData}=db.storage.from("profile-images").getPublicUrl(path);
+    const imageUrl=publicData.publicUrl;
+    const {data,error}=await db.auth.updateUser({data:{avatar_url:imageUrl}});
+    if(error)throw error;
 
-renderPosts();
+    currentUser=data.user;
+    el("avatar").src=imageUrl;
+    selectedAvatar=null;
+    el("avatarFile").value="";
+    el("uploadRow").classList.add("hidden");
+    alert("تم تحديث الصورة الشخصية بنجاح");
+  }catch(e){
+    alert("تعذر رفع الصورة: "+e.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="حفظ الصورة";
+  }
 }
 
-function renderPosts(){
-var all=getJ(MK,[]);
-var p=getJ(PK,{});
-var name=p.name||"عضو دمياطي";
-
-var list=all.filter(function(x){
-return x.owner===name;
-});
-
-document.getElementById("cPosts").textContent=list.length;
-
-var box=document.getElementById("postsList");
-
-if(!list.length){
-box.innerHTML="لا توجد منشورات بعد.";
-return;
+function makeImage(url){
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt="صورة من المنشور";
+  img.loading="lazy";
+  img.onclick=()=>window.open(url,"_blank");
+  return img;
 }
 
-var h="";
+function renderPosts(mode="posts"){
+  const box=el("myPosts");
+  box.innerHTML="";
+  let posts=cachedPosts;
+  if(mode==="photos"){
+    posts=posts.filter(p=>p.image_url||(p.extraImages&&p.extraImages.length));
+  }
+  el("postsHeading").textContent=mode==="photos"?"صوري":"معرض أعمالي";
 
-for(var i=0;i<list.length;i++){
-var x=list[i];
+  if(!posts.length){
+    box.className="empty";
+    box.textContent=mode==="photos"?"لا توجد صور منشورة حتى الآن":"لم تنشر أي منشورات حتى الآن";
+    return;
+  }
 
-h+='<div class="post">';
-h+='<div class="post-top"><div>';
-h+='<h3>'+esc(x.title)+'</h3>';
-h+='<small style="color:#5c6d6e">'+esc(x.type||"")+'</small>';
-h+='</div>';
-h+='<button class="btn-del" type="button" onclick="delP('+Number(x.id)+')">حذف</button>';
-h+='</div>';
+  box.className="";
+  posts.forEach(post=>{
+    const item=document.createElement("article");
+    item.className="post";
 
-if(x.desc)h+='<p>'+esc(x.desc)+'</p>';
+    if(post.title){
+      const title=document.createElement("h4");
+      title.className="post-title";
+      title.textContent=post.title;
+      item.append(title);
+    }
+    if(post.description){
+      const desc=document.createElement("p");
+      desc.className="post-desc";
+      desc.textContent=post.description;
+      item.append(desc);
+    }
+    const date=document.createElement("div");
+    date.className="post-date";
+    date.textContent=post.created_at?new Date(post.created_at).toLocaleString("ar-EG"):"";
+    item.append(date);
 
-if(x.price){
-h+='<span class="price">'+esc(Number(x.price).toLocaleString("ar-EG"))+' جنيه</span>';
+    const urls=[];
+    if(post.image_url)urls.push(post.image_url);
+    (post.extraImages||[]).forEach(x=>{
+      if(x.image_url&&!urls.includes(x.image_url))urls.push(x.image_url);
+    });
+    if(urls.length){
+      const images=document.createElement("div");
+      images.className="post-images";
+      urls.forEach(url=>images.append(makeImage(url)));
+      item.append(images);
+    }
+    if(post.price){
+      const price=document.createElement("div");
+      price.className="price";
+      price.textContent="السعر: "+post.price+" جنيه";
+      item.append(price);
+    }
+    box.append(item);
+  });
 }
 
-h+='</div>';
+async function loadMyPosts(){
+  const box=el("myPosts");
+  const {data:userData,error:userError}=await db.auth.getUser();
+  const user=userData&&userData.user;
+  if(userError||!user){
+    box.textContent="سجل الدخول لعرض منشوراتك.";
+    return;
+  }
+
+  const {data,error}=await db.from("posts").select("*")
+    .eq("user_id",user.id).order("created_at",{ascending:false});
+  if(error){
+    box.textContent="تعذر تحميل المنشورات: "+error.message;
+    return;
+  }
+
+  cachedPosts=data||[];
+  const ids=cachedPosts.map(p=>p.id);
+
+  if(ids.length){
+    const {data:images,error:imagesError}=await db.from("post_images")
+      .select("post_id,image_url").in("post_id",ids);
+    if(!imagesError&&images){
+      cachedPosts.forEach(post=>{
+        post.extraImages=images.filter(img=>String(img.post_id)===String(post.id));
+      });
+    }
+  }
+
+  el("postCount").textContent=cachedPosts.length;
+  const photoTotal=cachedPosts.reduce((sum,p)=>
+    sum+(p.image_url?1:0)+(p.extraImages||[]).length,0);
+  el("photoCount").textContent=photoTotal;
+
+  if(ids.length){
+    const {count,error:likeError}=await db.from("post_likes")
+      .select("*",{count:"exact",head:true}).in("post_id",ids);
+    if(!likeError)el("likeCount").textContent=count||0;
+  }
+  renderPosts("posts");
 }
 
-box.innerHTML=h;
+async function logout(){
+  const {error}=await db.auth.signOut();
+  if(error){alert("تعذر تسجيل الخروج: "+error.message);return}
+  location.href="login.html";
 }
 
-renderP();
-renderPosts();
+loadProfile();
+loadMyPosts();
 </script>
-
 </body>
 </html>

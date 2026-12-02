@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--petrol:#14494c;--dark:#0c2e30;--soft:#ebf3f2;--gold:#c59b5f;--gold-soft:#fbf6ee;--bg:#f5f6f8;--card:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb}
+:root{--petrol:#14494c;--dark:#0c2e30;--soft:#ebf3f2;--gold:#c59b5f;--gold-soft:#fbf6ee;--bg:#f5f6f8;--card:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;--danger:#c93b32}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
-header{position:sticky;top:0;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px}
+header{position:sticky;top:0;z-index:20;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--dark);font-weight:900;font-size:20px}
 .icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--dark),var(--petrol));color:var(--gold);display:grid;place-items:center;font-weight:900}
 .wrap{max-width:680px;margin:16px auto;padding:0 14px}
@@ -22,9 +22,19 @@ header{position:sticky;top:0;background:#fff;padding:12px 16px;display:flex;just
 .val{font-size:18px;font-weight:900;color:var(--dark)}
 .lbl{font-size:11.5px;color:var(--muted);font-weight:700}
 h1{margin:12px 0 4px;font-size:18px;font-weight:900;color:var(--dark)}
+h2{margin:0 0 12px;font-size:16px;font-weight:900;color:var(--dark)}
 .sub{font-size:13px;color:var(--muted);line-height:1.7}
 .btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--petrol),var(--dark));color:#fff;text-decoration:none;font-weight:800;font-size:13px;border:0;cursor:pointer}
 .btn-light{background:var(--soft);color:var(--petrol);margin-right:8px}
+.post-item{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fcfdfd}
+.post-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.post-title{margin:0;font-size:15px;font-weight:900;color:var(--dark)}
+.post-meta{font-size:11.5px;color:var(--muted);font-weight:700}
+.post-desc{margin:8px 0;font-size:13.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-img{width:100%;max-height:280px;object-fit:contain;border-radius:12px;background:#f2f5f5;margin:8px 0}
+.post-price{display:inline-block;background:var(--gold-soft);color:#7b5318;border:1px solid #e7d0ab;padding:4px 10px;border-radius:9px;font-size:12.5px;font-weight:800}
+.del-btn{background:#fdecea;color:var(--danger);border:0;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:20px 10px;font-size:13.5px;line-height:1.8}
 #debugErr{display:none;background:#fdecea;color:#b42318;border:1px solid #f5c2c7;border-radius:12px;padding:12px;font-size:12.5px;white-space:pre-wrap;margin-top:12px}
 .nav{position:fixed;bottom:10px;left:12px;right:12px;max-width:600px;margin:0 auto;display:flex;justify-content:space-around;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px}
 .nav a{text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:800}
@@ -58,119 +68,15 @@ h1{margin:12px 0 4px;font-size:18px;font-weight:900;color:var(--dark)}
     </div>
     <div id="debugErr"></div>
   </section>
+
+  <section class="card">
+    <h2>⊞ منشوراتي</h2>
+    <div id="myPostsList" class="empty">سجّل دخولك لعرض منشوراتك وإدارتها.</div>
+  </section>
 </main>
 
 <nav class="nav">
   <a href="index.html">🏠 الرئيسية</a>
   <a href="reels.html">🎬 الريلز</a>
   <a href="messages.html">💬 الرسائل</a>
-  <a href="profile.html" class="active">👤 حسابي</a>
-</nav>
-
-<script>
-const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-
-function withTimeout(promise, ms = 4000) {
-  return Promise.race([
-    promise,
-    new Promise(resolve => setTimeout(() => resolve({ timedOut: true }), ms))
-  ]);
-}
-
-function showErr(msg) {
-  const el = document.getElementById("debugErr");
-  el.style.display = "block";
-  el.textContent = msg;
-}
-
-window.addEventListener("error", e => showErr("خطأ بالصفحة: " + (e.message || "")));
-window.addEventListener("unhandledrejection", e => showErr("خطأ غير معالج: " + (e.reason?.message || e.reason || "")));
-
-let client = null;
-try {
-  if (window.supabase && typeof window.supabase.createClient === "function") {
-    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    client.auth.onAuthStateChange((_ev, session) => {
-      applyUserSession(session?.user || null);
-    });
-  } else {
-    showErr("مكتبة Supabase لم تُحمّل.");
-  }
-} catch (err) {
-  showErr("خطأ إنشاء العميل: " + err.message);
-}
-
-async function applyUserSession(user) {
-  const st = document.getElementById("uStatus");
-  const nm = document.getElementById("uName");
-  const av = document.getElementById("av");
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  if (!user) {
-    nm.textContent = "أنت غير مسجل الدخول";
-    st.innerHTML = 'سجّل دخولك من <a href="index.html" style="color:var(--petrol);font-weight:800">الصفحة الرئيسية</a> لعرض حسابك وإحصائياتك.';
-    logoutBtn.style.display = "none";
-    return;
-  }
-
-  const m = user.user_metadata || {};
-  nm.textContent = m.showroom_name || m.full_name || user.email || "عضو دمياطي";
-  st.textContent = user.email || "حساب مفعّل";
-  if (m.avatar_url) av.src = m.avatar_url;
-  logoutBtn.style.display = "inline-block";
-
-  if (!client) return;
-
-  const [postsRes, followersRes, followingRes] = await Promise.allSettled([
-    withTimeout(client.from("posts").select("*", { count: "exact", head: true }).eq("user_id", user.id), 4000),
-    withTimeout(client.from("follows").select("*", { count: "exact", head: true }).eq("following_id", user.id), 4000),
-    withTimeout(client.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", user.id), 4000)
-  ]);
-
-  if (postsRes.status === "fulfilled" && !postsRes.value.timedOut && typeof postsRes.value.count === "number") {
-    document.getElementById("pCount").textContent = postsRes.value.count;
-  }
-  if (followersRes.status === "fulfilled" && !followersRes.value.timedOut && typeof followersRes.value.count === "number") {
-    document.getElementById("fInCount").textContent = followersRes.value.count;
-  }
-  if (followingRes.status === "fulfilled" && !followingRes.value.timedOut && typeof followingRes.value.count === "number") {
-    document.getElementById("fOutCount").textContent = followingRes.value.count;
-  }
-}
-
-async function loadProfileData() {
-  const st = document.getElementById("uStatus");
-  const nm = document.getElementById("uName");
-
-  if (!client) {
-    nm.textContent = "أنت غير مسجل الدخول";
-    st.innerHTML = 'سجّل دخولك من <a href="index.html" style="color:var(--petrol);font-weight:800">الصفحة الرئيسية</a>.';
-    return;
-  }
-
-  try {
-    const res = await withTimeout(client.auth.getSession(), 4000);
-    if (res?.timedOut) {
-      nm.textContent = "أنت غير مسجل الدخول";
-      st.innerHTML = 'انتهت مهلة التحقق — سجّل دخولك من <a href="index.html" style="color:var(--petrol);font-weight:800">الصفحة الرئيسية</a> أو اضغط تحديث.';
-      return;
-    }
-    if (res?.error) throw res.error;
-    await applyUserSession(res?.data?.session?.user || null);
-  } catch (err) {
-    nm.textContent = "أنت غير مسجل الدخول";
-    st.innerHTML = 'تعذر التحقق من الجلسة. سجّل دخولك من <a href="index.html" style="color:var(--petrol);font-weight:800">الصفحة الرئيسية</a>.';
-    showErr(err.message || String(err));
-  }
-}
-
-async function doLogout() {
-  if (client) await client.auth.signOut();
-  applyUserSession(null);
-}
-
-loadProfileData();
-</script>
-</body>
-</html>
+  <a href="profile.html

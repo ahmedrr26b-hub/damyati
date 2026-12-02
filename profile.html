@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0c2e30">
-<title>سوق الأثاث | دمياطي</title>
+<title>الملف الشخصي | دمياطي</title>
 <style>
 :root{
   --petrol:#14494c;
@@ -41,27 +41,81 @@ header{
   color:var(--gold);display:flex;align-items:center;justify-content:center;
   font-weight:900;font-size:18px;
 }
-.badge-gold{
-  background:var(--gold-soft);color:#7b5318;
-  border:1px solid #e7d0ab;padding:5px 11px;
-  border-radius:999px;font-size:12px;font-weight:800;
-}
+.head-link{text-decoration:none;color:var(--petrol);font-weight:800;font-size:13px;background:var(--soft);padding:6px 12px;border-radius:10px}
+
 .wrap{max-width:680px;margin:14px auto;padding:0 14px}
-.hero{
+
+.profile-hero{
   background:linear-gradient(145deg,var(--dark),var(--petrol));
   color:#fff;border-radius:22px;padding:18px;margin-bottom:14px;
   border:1px solid rgba(197,155,95,.35);
   box-shadow:0 8px 24px rgba(12,46,48,.12);
 }
-.hero h1{margin:0 0 6px;font-size:19px;font-weight:900;color:#fff}
-.hero p{margin:0;font-size:13px;color:#e3efef;line-height:1.7}
+.hero-top{display:flex;align-items:center;gap:14px}
+.avatar-box{
+  position:relative;width:74px;height:74px;border-radius:50%;
+  background:var(--gold-soft);border:3px solid var(--gold);
+  overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--dark);font-size:28px;font-weight:900;
+}
+.avatar-box img{width:100%;height:100%;object-fit:cover;display:none}
+.avatar-box.has-img img{display:block}
+.avatar-box.has-img .avatar-fallback{display:none}
+
+.hero-identity{flex:1;min-width:0}
+.hero-title{margin:0;font-size:18px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-sub{margin-top:4px;font-size:12.5px;color:#d7e7e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-badge{
+  display:inline-block;margin-top:6px;
+  background:rgba(197,155,95,.2);color:#f3d7ab;
+  border:1px solid rgba(197,155,95,.45);
+  padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800;
+}
+
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.14);
+  text-align:center;
+}
+.stat-box{background:rgba(255,255,255,.07);border-radius:14px;padding:9px 6px}
+.stat-val{font-size:17px;font-weight:900;color:var(--gold)}
+.stat-lbl{font-size:11px;color:#e3efef;font-weight:700;margin-top:2px}
+
+.hero-bio{
+  margin:12px 0 0;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-size:13px;line-height:1.7;color:#f1f7f7;
+  white-space:pre-wrap;overflow-wrap:anywhere;display:none;
+}
+.hero-phone{margin-top:8px;font-size:12.5px;font-weight:800;color:#f3d7ab;display:none}
+
+.actions-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:14px;
+}
+.act-btn,.act-link{
+  border:0;border-radius:12px;padding:10px 8px;
+  font-family:inherit;font-size:12.5px;font-weight:800;
+  text-align:center;text-decoration:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.act-gold{background:var(--gold);color:var(--dark)}
+.act-light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
 
 .card{
   background:var(--card);border:1px solid var(--line);
   border-radius:20px;padding:16px;margin-bottom:14px;
   box-shadow:0 2px 10px rgba(12,46,48,.04);
 }
-h2{margin:0 0 10px;font-size:15.5px;font-weight:900;color:var(--dark)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+h2{margin:0;font-size:15.5px;font-weight:900;color:var(--dark)}
+.mini-btn{
+  border:0;border-radius:10px;padding:6px 11px;
+  background:var(--soft);color:var(--petrol);font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;
+}
 label{display:block;font-size:12.5px;font-weight:800;margin:10px 0 5px;color:var(--text)}
 input,textarea,select{
   width:100%;padding:11px 12px;border:1px solid var(--line);
@@ -70,38 +124,32 @@ input,textarea,select{
 }
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);background:#fff}
 
-.btn-main{
+.submit-btn{
   width:100%;margin-top:12px;border:0;border-radius:12px;padding:11px;
   background:linear-gradient(135deg,var(--petrol),var(--dark));
   color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;
 }
 .msg{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.6}
 .msg.ok{display:block;background:#e8f6ee;color:var(--ok)}
-.msg.err{display:block;background:#fdecea;color:var(--danger)}
 
-.post-card{
-  border:1px solid var(--line);border-radius:16px;padding:14px;
-  margin-bottom:12px;background:#fcfdfd;
+.my-post{
+  border:1px solid var(--line);border-radius:15px;padding:13px;
+  margin-bottom:10px;background:#fcfdfd;
 }
-.post-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.post-owner{font-weight:900;font-size:13.5px;color:var(--dark)}
-.post-type{font-size:11.5px;font-weight:800;background:var(--soft);color:var(--petrol);padding:3px 9px;border-radius:999px}
-.post-title{margin:6px 0;font-size:15px;font-weight:900;color:var(--dark)}
-.post-desc{margin:6px 0 10px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.post-img{width:100%;max-height:290px;object-fit:contain;border-radius:12px;background:#f2f5f5;margin:6px 0}
-.post-price{
-  display:inline-block;margin-top:6px;
+.my-post-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.my-post-title{margin:0;font-size:14.5px;font-weight:900;color:var(--dark)}
+.my-post-desc{margin:6px 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.my-post-img{width:100%;max-height:220px;object-fit:contain;border-radius:11px;background:#f2f5f5;margin:6px 0}
+.my-post-price{
+  display:inline-block;margin-top:4px;
   background:var(--gold-soft);color:#7b5318;border:1px solid #e7d0ab;
-  padding:4px 10px;border-radius:9px;font-size:12.5px;font-weight:900;
+  padding:3px 9px;border-radius:8px;font-size:12px;font-weight:900;
 }
-.post-actions{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.pill-btn{
-  border:0;border-radius:999px;padding:7px 13px;font-family:inherit;
-  font-size:12px;font-weight:800;background:var(--soft);color:var(--dark);cursor:pointer;
+.del-btn{
+  border:0;border-radius:9px;padding:5px 10px;
+  background:#fdecea;color:var(--danger);font-family:inherit;
+  font-size:11.5px;font-weight:800;cursor:pointer;
 }
-.pill-btn.liked{background:var(--petrol);color:#fff}
-.del-pill{background:#fdecea;color:var(--danger)}
-
 .empty{text-align:center;color:var(--muted);padding:18px 10px;font-size:13px;line-height:1.7}
 
 .nav{
@@ -117,199 +165,3 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol);
 <body>
 
 <header>
-  <a class="brand" href="index.html"><span class="icon">د</span><span>دمياطي</span></a>
-  <span class="badge-gold">سوق الأثاث</span>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <h1>سوق الأثاث الدمياطي</h1>
-    <p>اعرض منتجاتك أو اطلب أثاثك بسهولة، وتظهر منشوراتك في السوق وفي ملفك الشخصي مباشرة.</p>
-  </section>
-
-  <section class="card">
-    <h2>إضافة منشور جديد</h2>
-    <label for="mType">نوع المنشور</label>
-    <select id="mType">
-      <option value="عرض أثاث">عرض أثاث</option>
-      <option value="طلب شراء">طلب شراء</option>
-    </select>
-
-    <label for="mTitle">عنوان المنشور</label>
-    <input id="mTitle" type="text" placeholder="مثال: غرفة نوم مودرن خشب زان">
-
-    <label for="mDesc">الوصف والتفاصيل</label>
-    <textarea id="mDesc" rows="3" placeholder="اكتب الخامات والمقاسات والتفاصيل..."></textarea>
-
-    <label for="mPrice">السعر بالجنيه (اختياري)</label>
-    <input id="mPrice" type="number" min="0" placeholder="مثال: 45000">
-
-    <label for="mPhoto">صورة من الجهاز (اختياري)</label>
-    <input id="mPhoto" type="file" accept="image/*" onchange="onMarketPhotoPick(this)">
-
-    <button class="btn-main" type="button" onclick="publishMarketPost()">نشر الآن</button>
-    <div id="mMsg" class="msg" role="status" aria-live="polite"></div>
-  </section>
-
-  <section class="card">
-    <h2>المعروضات والطلبات</h2>
-    <div id="marketFeed"></div>
-  </section>
-</main>
-
-<nav class="nav">
-  <a href="index.html">الرئيسية</a>
-  <a href="reels.html">الريلز</a>
-  <a href="messages.html">الرسائل</a>
-  <a href="profile.html">حسابي</a>
-</nav>
-
-<script>
-var POSTS_KEY = "damyati_market_posts_v1";
-var PROFILE_KEY = "damyati_profile_clean_v1";
-var pickedPhoto = "";
-
-function readJson(key, fallback) {
-  try {
-    var raw = window.localStorage ? window.localStorage.getItem(key) : "";
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) {
-    return fallback;
-  }
-}
-
-function writeJson(key, val) {
-  try {
-    if (window.localStorage) {
-      window.localStorage.setItem(key, JSON.stringify(val));
-    }
-  } catch (e) {}
-}
-
-function esc(v) {
-  return String(v || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function onMarketPhotoPick(input) {
-  var file = input && input.files && input.files[0];
-  if (!file || !window.FileReader) return;
-  var reader = new FileReader();
-  reader.onload = function () {
-    pickedPhoto = String(reader.result || "");
-  };
-  reader.readAsDataURL(file);
-}
-
-function showMarketMsg(text, isErr) {
-  var el = document.getElementById("mMsg");
-  el.textContent = text;
-  el.className = isErr ? "msg err" : "msg ok";
-  el.style.display = "block";
-}
-
-function publishMarketPost() {
-  var title = document.getElementById("mTitle").value.trim();
-  var desc = document.getElementById("mDesc").value.trim();
-  var type = document.getElementById("mType").value;
-  var priceRaw = document.getElementById("mPrice").value.trim();
-
-  if (!title && !desc) {
-    showMarketMsg("من فضلك اكتب عنواناً أو وصفاً للمنشور.", true);
-    return;
-  }
-
-  var prof = readJson(PROFILE_KEY, {});
-  var posts = readJson(POSTS_KEY, []);
-
-  var newPost = {
-    id: Date.now(),
-    owner: prof.name || "عضو دمياطي",
-    type: type,
-    title: title || type,
-    desc: desc,
-    price: priceRaw,
-    image: pickedPhoto || "",
-    likes: 0,
-    liked: false,
-    createdAt: new Date().toLocaleDateString("ar-EG")
-  };
-
-  posts.unshift(newPost);
-  writeJson(POSTS_KEY, posts);
-
-  document.getElementById("mTitle").value = "";
-  document.getElementById("mDesc").value = "";
-  document.getElementById("mPrice").value = "";
-  document.getElementById("mPhoto").value = "";
-  pickedPhoto = "";
-
-  showMarketMsg("تم نشر المنشور بنجاح وإضافته إلى السوق وحسابك.");
-  renderMarketFeed();
-}
-
-function toggleLike(id) {
-  var posts = readJson(POSTS_KEY, []);
-  for (var i = 0; i < posts.length; i++) {
-    if (posts[i].id === id) {
-      posts[i].liked = !posts[i].liked;
-      posts[i].likes = Math.max(0, (posts[i].likes || 0) + (posts[i].liked ? 1 : -1));
-      break;
-    }
-  }
-  writeJson(POSTS_KEY, posts);
-  renderMarketFeed();
-}
-
-function deletePost(id) {
-  var posts = readJson(POSTS_KEY, []);
-  var filtered = posts.filter(function (p) { return p.id !== id; });
-  writeJson(POSTS_KEY, filtered);
-  renderMarketFeed();
-}
-
-function renderMarketFeed() {
-  var wrap = document.getElementById("marketFeed");
-  var posts = readJson(POSTS_KEY, []);
-
-  if (!posts.length) {
-    wrap.innerHTML = '<div class="empty">لا توجد منشورات بعد في السوق — أضف أول منشور من النموذج بالأعلى.</div>';
-    return;
-  }
-
-  var html = "";
-  for (var i = 0; i < posts.length; i++) {
-    var p = posts[i];
-    var priceHtml = p.price
-      ? '<div class="post-price">السعر: ' + esc(Number(p.price).toLocaleString("ar-EG")) + ' جنيه</div>'
-      : "";
-    var imgHtml = p.image
-      ? '<img class="post-img" src="' + esc(p.image) + '" alt="">'
-      : "";
-
-    html += '<article class="post-card">' +
-      '<div class="post-top">' +
-        '<span class="post-owner">' + esc(p.owner || "عضو دمياطي") + '</span>' +
-        '<span class="post-type">' + esc(p.type || "عرض أثاث") + '</span>' +
-      '</div>' +
-      '<h3 class="post-title">' + esc(p.title) + '</h3>' +
-      (p.desc ? '<p class="post-desc">' + esc(p.desc) + '</p>' : '') +
-      imgHtml +
-      priceHtml +
-      '<div class="post-actions">' +
-        '<button type="button" class="pill-btn ' + (p.liked ? 'liked' : '') + '" onclick="toggleLike(' + p.id + ')">إعجاب (' + (p.likes || 0) + ')</button>' +
-        '<button type="button" class="pill-btn del-pill" onclick="deletePost(' + p.id + ')">حذف</button>' +
-      '</div>' +
-    '</article>';
-  }
-
-  wrap.innerHTML = html;
-}
-
-renderMarketFeed();
-</script>
-</body>
-</html>

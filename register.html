@@ -1,137 +1,163 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#174f52">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0c2e30">
 <title>تسجيل المعارض والمصانع | دمياطي</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --petrol:#174f52;
-  --dark:#103b3e;
-  --light:#e7f0ee;
-  --beige:#e9d9c2;
-  --cream:#faf7f1;
-  --sand:#d5bd9c;
-  --text:#293c3b;
-  --muted:#7d8985;
-  --line:#e8e1d6;
+:root{
+  --petrol:#14494c;
+  --petrol-dark:#0c2e30;
+  --petrol-soft:#ebf3f2;
+  --gold:#c59b5f;
+  --gold-soft:#fbf6ee;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --text:#1c2727;
+  --muted:#6d7b7a;
+  --line:#e5e8eb;
+  --danger:#c93b32;
+  --success:#1b7a43;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-sm:0 2px 10px rgba(12,46,48,.05);
+  --shadow-md:0 10px 28px rgba(12,46,48,.08);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--cream);
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  background:var(--bg);
   color:var(--text);
+  padding-bottom:36px;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:.18s}
+button:disabled{opacity:.6;cursor:not-allowed}
+
 header{
-  background:white;
-  padding:14px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:3px double var(--sand);
+  position:sticky;top:0;z-index:25;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);
 }
-.logo{color:var(--petrol);font-size:25px;font-weight:900}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-icon{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+  color:var(--gold);display:grid;place-items:center;
+  font-weight:900;font-size:18px;
+}
+.logo{color:var(--petrol-dark);font-size:20px;font-weight:900}
 .back{
-  background:var(--light);
-  color:var(--petrol);
-  text-decoration:none;
-  padding:10px 15px;
-  border-radius:11px;
-  font-size:14px;
-  font-weight:bold;
+  background:var(--petrol-soft);color:var(--petrol);
+  text-decoration:none;padding:8px 14px;border-radius:11px;
+  font-size:13px;font-weight:800;
 }
-.container{max-width:680px;margin:25px auto;padding:0 14px 30px}
+
+.container{max-width:640px;margin:18px auto;padding:0 14px}
+
 .hero{
-  background:linear-gradient(125deg,var(--dark),var(--petrol));
-  color:white;
-  border:3px double var(--sand);
-  border-radius:19px;
-  padding:25px 20px;
-  margin-bottom:17px;
+  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+  color:#fff;
+  border-radius:var(--radius-xl);
+  padding:24px 20px;
+  margin-bottom:16px;
   text-align:center;
+  box-shadow:var(--shadow-md);
 }
-.hero h1{margin:0 0 10px;font-size:25px}
-.hero p{margin:0;line-height:1.9;font-size:14px}
-.decoration{color:var(--beige);font-size:22px;margin-top:13px;letter-spacing:5px}
+.hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(197,155,95,.55);
+  color:#f6e2c2;
+  padding:4px 12px;border-radius:999px;
+  font-size:11.5px;font-weight:800;margin-bottom:8px;
+}
+.hero h1{margin:0 0 8px;font-size:22px;font-weight:900}
+.hero p{margin:0;line-height:1.8;font-size:13.5px;color:rgba(255,255,255,.9)}
+
 .card{
-  background:white;
+  background:var(--surface);
   border:1px solid var(--line);
-  border-radius:17px;
-  padding:22px;
-  box-shadow:0 5px 20px rgba(16,59,62,.08);
+  border-radius:var(--radius-xl);
+  padding:20px;
+  box-shadow:var(--shadow-sm);
 }
 .section-title{
-  color:var(--petrol);
-  font-size:17px;
-  font-weight:800;
-  margin:22px 0 13px;
-  border-right:4px solid var(--sand);
+  color:var(--petrol-dark);
+  font-size:16px;font-weight:900;
+  margin:22px 0 10px;
+  border-right:4px solid var(--gold);
   padding-right:10px;
 }
 .section-title:first-child{margin-top:0}
-label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
+
+label{display:block;font-weight:800;font-size:13px;margin:12px 0 6px;color:var(--text)}
 input,select,textarea{
   width:100%;
-  padding:13px;
+  padding:11px 13px;
   border:1px solid var(--line);
-  border-radius:11px;
-  background:#fffdfa;
+  border-radius:var(--radius-md);
+  background:#fafbfc;
   color:var(--text);
-  font-family:inherit;
-  font-size:15px;
+  font-size:14px;
   outline:none;
 }
 input:focus,select:focus,textarea:focus{
+  background:#fff;
   border-color:var(--petrol);
-  box-shadow:0 0 0 3px var(--light);
+  box-shadow:0 0 0 3px var(--petrol-soft);
 }
-textarea{min-height:90px;resize:vertical;line-height:1.8}
+textarea{min-height:88px;resize:vertical;line-height:1.7}
+
 .submit{
   width:100%;
-  background:var(--petrol);
-  color:white;
-  border:0;
-  border-radius:11px;
-  padding:15px;
-  font-size:17px;
-  font-weight:bold;
-  margin-top:22px;
-  cursor:pointer;
-  font-family:inherit;
+  background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
+  color:#fff;border:0;border-radius:14px;
+  padding:14px;font-size:15.5px;font-weight:900;
+  margin-top:20px;
+  box-shadow:0 6px 18px rgba(20,73,76,.22);
 }
-.submit:hover{background:var(--dark)}
-.submit:disabled{opacity:.6;cursor:not-allowed}
+.submit:hover{opacity:.96}
+
 .notice{
-  background:var(--light);
-  border:1px solid var(--sand);
-  border-radius:12px;
-  padding:14px;
-  margin-top:18px;
-  font-size:13px;
-  line-height:1.9;
-  color:var(--dark);
+  background:var(--gold-soft);
+  border:1px solid #e7d0ab;
+  border-radius:14px;
+  padding:13px 14px;
+  margin-top:16px;
+  font-size:12.5px;
+  line-height:1.8;
+  color:#6e4914;
 }
+
 #result{
   display:none;
-  margin-top:15px;
+  margin-top:14px;
   padding:13px;
-  border-radius:10px;
-  line-height:1.9;
-  font-size:14px;
+  border-radius:12px;
+  line-height:1.8;
+  font-size:13.5px;font-weight:700;
   white-space:pre-line;
   overflow-wrap:anywhere;
 }
-#result.success{display:block;background:var(--light);color:var(--dark)}
-#result.error{display:block;background:#f9e9e6;color:#a83c35}
-footer{text-align:center;color:var(--muted);padding:10px 15px 25px;font-size:13px}
+#result.success{display:block;background:#e8f6ee;color:var(--success)}
+#result.error{display:block;background:#fdecea;color:var(--danger)}
+
+footer{text-align:center;color:var(--muted);padding:14px 15px 10px;font-size:12.5px;font-weight:700}
+
 @media(max-width:500px){
-  .hero h1{font-size:21px}
-  .card{padding:17px}
-  .container{margin-top:15px}
+  .hero h1{font-size:20px}
+  .card{padding:16px}
 }
 </style>
 </head>
@@ -139,206 +165,25 @@ footer{text-align:center;color:var(--muted);padding:10px 15px 25px;font-size:13p
 <body>
 
 <header>
-  <div class="logo">دمياطي</div>
+  <a href="index.html" class="brand">
+    <div class="brand-icon">د</div>
+    <span class="logo">دمياطي</span>
+  </a>
   <a class="back" href="index.html">الرئيسية ←</a>
 </header>
 
 <main class="container">
 
-<section class="hero">
-  <h1>انضم إلى دمياطي</h1>
-  <p>
-    بوابتك إلى مجتمع الأثاث في دمياط.
-    سجل معرضك أو مصنعك وعرّف العملاء بمنتجاتك.
-  </p>
-  <div class="decoration">✧ ❧ ✧ ❧ ✧</div>
-</section>
+  <section class="hero">
+    <div class="hero-badge">✦ دليل المعارض والورش والمصانع</div>
+    <h1>انضم إلى دمياطي</h1>
+    <p>سجّل معرضك أو مصنعك أو ورشتك وعرّف العملاء بمنتجاتك وخاماتك في دمياط وباقي المحافظات.</p>
+  </section>
 
-<section class="card">
+  <section class="card">
+    <form id="registerForm">
 
-<form id="registerForm">
+      <h2 class="section-title">بيانات المعرض أو المصنع أو الورشة</h2>
 
-<h2 class="section-title">بيانات المعرض أو المصنع</h2>
-
-<label for="name">اسم المعرض أو المصنع *</label>
-<input id="name" type="text" maxlength="150"
-placeholder="اكتب الاسم التجاري" required>
-
-<label for="owner">اسم صاحب المعرض أو المسؤول *</label>
-<input id="owner" type="text" maxlength="150"
-placeholder="الاسم بالكامل" required>
-
-<label for="phone">رقم الهاتف *</label>
-<input id="phone" type="tel" maxlength="20"
-placeholder="01xxxxxxxxx" required>
-
-<label for="type">نوع النشاط *</label>
-<select id="type" required>
-  <option value="">اختر نوع النشاط</option>
-  <option value="معرض">معرض أثاث</option>
-  <option value="مصنع">مصنع أثاث</option>
-  <option value="ورشة">ورشة أثاث</option>
-</select>
-
-<h2 class="section-title">الموقع والعنوان</h2>
-
-<label for="governorate">المحافظة *</label>
-<select id="governorate" required>
-  <option value="">اختر المحافظة</option>
-  <option value="دمياط">دمياط</option>
-  <option value="القاهرة">القاهرة</option>
-  <option value="الجيزة">الجيزة</option>
-  <option value="الإسكندرية">الإسكندرية</option>
-  <option value="الدقهلية">الدقهلية</option>
-  <option value="الشرقية">الشرقية</option>
-  <option value="بورسعيد">بورسعيد</option>
-  <option value="الغربية">الغربية</option>
-  <option value="المنوفية">المنوفية</option>
-  <option value="القليوبية">القليوبية</option>
-  <option value="كفر الشيخ">كفر الشيخ</option>
-  <option value="أخرى">أخرى</option>
-</select>
-
-<label for="address">عنوان المعرض بالتفصيل *</label>
-<textarea id="address" maxlength="500"
-placeholder="المدينة والمنطقة والشارع والعلامة المميزة" required></textarea>
-
-<h2 class="section-title">تفاصيل المنتجات</h2>
-
-<label for="products">أنواع الأثاث الذي تقدمه</label>
-<textarea id="products" maxlength="1000"
-placeholder="غرف نوم، سفرة، انتريهات، مطابخ..."></textarea>
-
-<button class="submit" id="submitBtn" type="submit">
-إرسال طلب التسجيل
-</button>
-
-</form>
-
-<div id="result" role="status" aria-live="polite"></div>
-
-<div class="notice">
-<strong>ملحوظة:</strong>
-التسجيل يتيح تقديم بيانات النشاط للمراجعة.
-صفة «معتمد من دمياطي» تُمنح بشكل منفصل بعد اجتياز فحص الجودة.
-</div>
-
-</section>
-</main>
-
-<footer>دمياطي – الثقة تبدأ من الجودة</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-(function(){
-
-"use strict";
-
-const SUPABASE_URL =
-"https://lytlefegtvcjgfvfbwnu.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-
-const form = document.getElementById("registerForm");
-const result = document.getElementById("result");
-const submitBtn = document.getElementById("submitBtn");
-
-function showMessage(message,type){
-  result.className = type;
-  result.textContent = message;
-  result.style.display = "block";
-}
-
-if(!window.supabase){
-  showMessage("تعذر تحميل خدمة التسجيل. تحقق من الإنترنت وأعد تحميل الصفحة.","error");
-  return;
-}
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-form.addEventListener("submit",async function(event){
-
-  event.preventDefault();
-
-  if(!form.reportValidity()) return;
-
-  const businessName = document.getElementById("name").value.trim();
-  const owner = document.getElementById("owner").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const type = document.getElementById("type").value;
-  const governorate = document.getElementById("governorate").value;
-  const address = document.getElementById("address").value.trim();
-  const products = document.getElementById("products").value.trim();
-
-  const record = {
-    owner_name: "اسم المعرض: " + businessName +
-                " - المسؤول: " + owner,
-    phone: phone,
-    governorate: governorate,
-    address: address,
-    furniture_type: "نوع النشاط: " + type +
-                    (products ? " - المنتجات: " + products : ""),
-    status: "pending"
-  };
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "جارٍ إرسال الطلب...";
-  result.style.display = "none";
-
-  try{
-
-    const { error } = await db
-  .from("showroom_requests")
-  .insert([record]);
-
-if(error) throw error;
-
-showMessage(
-  "تم إرسال طلب التسجيل بنجاح.\n" +
-  "طلبك الآن قيد المراجعة.",
-  "success"
-);
-
-form.reset();
-submitBtn.textContent = "تم إرسال الطلب";
-
-    if(error) throw error;
-showMessage(
-  "تم إرسال طلب التسجيل بنجاح.\n" +
-  "طلبك الآن قيد المراجعة.",
-  "success"
-);
-
-form.reset();
-submitBtn.textContent = "تم إرسال الطلب";
-
-    form.reset();
-    submitBtn.textContent = "تم إرسال الطلب";
-
-  }catch(error){
-
-    console.error("DAMYATI registration error:",error);
-
-    showMessage(
-      "تعذر حفظ طلب التسجيل.\n" +
-      "سبب الخطأ: " + (error.message || "خطأ غير معروف"),
-      "error"
-    );
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = "إرسال طلب التسجيل";
-  }
-
-});
-
-})();
-</script>
-
-</body>
-</html>
- 
+      <label for="name">اسم المعرض أو المصنع أو الورشة *</label>
+      <input id="name" type="text" maxlength="150" placeholder="ا

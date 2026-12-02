@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسابي | دمياطي</title>
+
 <style>
+*{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6f7;color:#142021;padding-bottom:80px}
 header{background:#fff;border-bottom:1px solid #e2e7e8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
 .brand{text-decoration:none;color:#092325;font-weight:bold;font-size:19px;display:flex;align-items:center;gap:8px}
@@ -45,170 +48,229 @@ nav a{text-decoration:none;color:#5c6d6e;font-size:12px;font-weight:bold;padding
 nav a.active{background:#e8f1f0;color:#134245}
 </style>
 </head>
+
 <body>
 
 <header>
-  <a class="brand" href="index.html"><span class="mark">د</span><span>دمياطي</span></a>
-  <a class="top-a" href="messages.html">الرسائل</a>
+<a class="brand" href="index.html">
+<span class="mark">د</span><span>دمياطي</span>
+</a>
+<a class="top-a" href="messages.html">الرسائل</a>
 </header>
 
 <div class="wrap">
-  <div class="card hero">
-    <div class="row">
-      <div id="av" class="av"><span id="avCh">د</span><img id="avImg" src="" alt="" onerror="noImg()"></div>
-      <div>
-        <h1 id="vName">الملف الشخصي</h1>
-        <div id="vPhone" class="phone"></div>
-        <div class="sub">حساب دمياطي للأثاث</div>
-      </div>
-    </div>
-    <p id="vBio" class="bio"></p>
-    <div class="stats">
-      <div class="st"><b id="cPosts">0</b><span>منشوراتي</span></div>
-      <div class="st"><b>0</b><span>المتابعون</span></div>
-      <div class="st"><b>0</b><span>أتابعهم</span></div>
-    </div>
-    <div class="btns">
-      <button class="btn-gold" type="button" onclick="toggleBox('editBox')">تعديل البيانات</button>
-      <button class="btn-soft" type="button" onclick="toggleBox('addBox')">+ منشور جديد</button>
-      <a class="link-btn btn-soft" href="market.html">السوق</a>
-    </div>
-  </div>
 
-  <div id="editBox" class="card" style="display:none">
-    <h3>تعديل البيانات</h3>
-    <label>الاسم</label>
-    <input id="iName" type="text" placeholder="الاسم أو اسم المعرض">
-    <label>رقم الهاتف</label>
-    <input id="iPhone" type="tel" placeholder="01xxxxxxxxx">
-    <label>النبذة / السيرة الذاتية</label>
-    <textarea id="iBio" rows="2" placeholder="نبذة مختصرة..."></textarea>
-    <label>رابط الصورة (اختياري)</label>
-    <input id="iPhoto" type="url" placeholder="https://...">
-    <div class="btns">
-      <button class="btn-petrol" type="button" onclick="saveProf()">حفظ</button>
-    </div>
-    <div id="eMsg" class="msg"></div>
-  </div>
+<div class="card hero">
+<div class="row">
+<div id="av" class="av">
+<span id="avCh">د</span>
+<img id="avImg" src="" alt="" onerror="noImg()">
+</div>
+<div>
+<h1 id="vName">الملف الشخصي</h1>
+<div id="vPhone" class="phone"></div>
+<div class="sub">حساب دمياطي للأثاث</div>
+</div>
+</div>
 
-  <div id="addBox" class="card" style="display:none">
-    <h3>إضافة منشور</h3>
-    <label>النوع</label>
-    <select id="pType">
-      <option value="عرض أثاث">عرض أثاث</option>
-      <option value="طلب شراء">طلب شراء</option>
-    </select>
-    <label>العنوان</label>
-    <input id="pTitle" type="text" placeholder="مثال: غرفة نوم مودرن">
-    <label>التفاصيل</label>
-    <textarea id="pDesc" rows="2" placeholder="التفاصيل والخامات..."></textarea>
-    <label>السعر (اختياري)</label>
-    <input id="pPrice" type="number" placeholder="مثال: 40000">
-    <div class="btns">
-      <button class="btn-petrol" type="button" onclick="addPost()">نشر</button>
-    </div>
-    <div id="pMsg" class="msg"></div>
-  </div>
+<p id="vBio" class="bio"></p>
 
-  <div class="card">
-    <h3>منشوراتي</h3>
-    <div id="postsList">لا توجد منشورات بعد.</div>
-  </div>
+<div class="stats">
+<div class="st"><b id="cPosts">0</b><span>منشوراتي</span></div>
+<div class="st"><b>0</b><span>المتابعون</span></div>
+<div class="st"><b>0</b><span>أتابعهم</span></div>
+</div>
+
+<div class="btns">
+<a class="link-btn btn-gold" href="edit-profile.html">تعديل البيانات</a>
+<button class="btn-soft" type="button" onclick="toggleBox('addBox')">+ منشور جديد</button>
+<a class="link-btn btn-soft" href="index.html">الرئيسية</a>
+</div>
+</div>
+
+<div id="addBox" class="card" style="display:none">
+<h3>إضافة منشور</h3>
+
+<label>النوع</label>
+<select id="pType">
+<option value="عرض أثاث">عرض أثاث</option>
+<option value="طلب شراء">طلب شراء</option>
+</select>
+
+<label>العنوان</label>
+<input id="pTitle" type="text" placeholder="مثال: غرفة نوم مودرن">
+
+<label>التفاصيل</label>
+<textarea id="pDesc" rows="2" placeholder="التفاصيل والخامات..."></textarea>
+
+<label>السعر (اختياري)</label>
+<input id="pPrice" type="number" placeholder="مثال: 40000">
+
+<div class="btns">
+<button class="btn-petrol" type="button" onclick="addPost()">نشر</button>
+</div>
+<div id="pMsg" class="msg"></div>
+</div>
+
+<div class="card">
+<h3>منشوراتي</h3>
+<div id="postsList">جاري تحميل المنشورات...</div>
+</div>
+
 </div>
 
 <nav>
-  <a href="index.html">الرئيسية</a>
-  <a href="reels.html">الريلز</a>
-  <a href="messages.html">الرسائل</a>
-  <a href="profile.html" class="active">حسابي</a>
+<a href="index.html">الرئيسية</a>
+<a href="reels.html">الريلز</a>
+<a href="messages.html">الرسائل</a>
+<a href="profile.html" class="active">حسابي</a>
 </nav>
 
 <script>
-var PK = "damyati_p_simple";
-var MK = "damyati_market_posts_v1";
+var PK="damyati_p_simple";
+var MK="damyati_market_posts_v1";
 
-function getJ(k, d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
-function setJ(k, v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function toggleBox(id){var e=document.getElementById(id);e.style.display=e.style.display==="none"?"block":"none";}
-function noImg(){document.getElementById("avImg").src="";document.getElementById("av").classList.remove("has");}
-
-function renderP(){
-  var p=getJ(PK,{}), name=p.name||"الملف الشخصي";
-  document.getElementById("vName").textContent=name;
-  document.getElementById("avCh").textContent=name.trim().charAt(0)||"د";
-  var ph=document.getElementById("vPhone");
-  ph.style.display=p.phone?"block":"none";
-  ph.textContent=p.phone||"";
-  var bio=document.getElementById("vBio");
-  bio.style.display=p.bio?"block":"none";
-  bio.textContent=p.bio||"";
-  var img=document.getElementById("avImg"), av=document.getElementById("av");
-  if(p.photo){img.src=p.photo;av.classList.add("has");}else{noImg();}
-  document.getElementById("iName").value=p.name||"";
-  document.getElementById("iPhone").value=p.phone||"";
-  document.getElementById("iBio").value=p.bio||"";
-  document.getElementById("iPhoto").value=p.photo||"";
+function getJ(k,d){
+try{
+var v=localStorage.getItem(k);
+return v?JSON.parse(v):d;
+}catch(e){return d;}
 }
 
-function saveProf(){
-  var p={
-    name:document.getElementById("iName").value.trim(),
-    phone:document.getElementById("iPhone").value.trim(),
-    bio:document.getElementById("iBio").value.trim(),
-    photo:document.getElementById("iPhoto").value.trim()
-  };
-  setJ(PK,p);
-  renderP();
-  document.getElementById("eMsg").textContent="تم الحفظ.";
+function setJ(k,v){
+try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+}
+
+function esc(s){
+return String(s||"").replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;");
+}
+
+function toggleBox(id){
+var e=document.getElementById(id);
+e.style.display=e.style.display==="none"?"block":"none";
+}
+
+function noImg(){
+document.getElementById("avImg").src="";
+document.getElementById("av").classList.remove("has");
+}
+
+function renderP(){
+var p=getJ(PK,{});
+var name=p.name||"الملف الشخصي";
+
+document.getElementById("vName").textContent=name;
+document.getElementById("avCh").textContent=name.trim().charAt(0)||"د";
+
+var ph=document.getElementById("vPhone");
+ph.style.display=p.phone?"block":"none";
+ph.textContent=p.phone||"";
+
+var bio=document.getElementById("vBio");
+bio.style.display=p.bio?"block":"none";
+bio.textContent=p.bio||"";
+
+var img=document.getElementById("avImg");
+var av=document.getElementById("av");
+
+if(p.photo){
+img.src=p.photo;
+av.classList.add("has");
+}else{
+noImg();
+}
 }
 
 function addPost(){
-  var t=document.getElementById("pTitle").value.trim(), d=document.getElementById("pDesc").value.trim();
-  if(!t && !d) return;
-  var p=getJ(PK,{}), list=getJ(MK,[]);
-  list.unshift({
-    id:Date.now(),
-    owner:p.name||"عضو دمياطي",
-    type:document.getElementById("pType").value,
-    title:t||document.getElementById("pType").value,
-    desc:d,
-    price:document.getElementById("pPrice").value.trim(),
-    likes:0,
-    liked:false,
-    createdAt:new Date().toLocaleDateString("ar-EG")
-  });
-  setJ(MK,list);
-  document.getElementById("pTitle").value="";
-  document.getElementById("pDesc").value="";
-  document.getElementById("pPrice").value="";
-  document.getElementById("pMsg").textContent="تم النشر.";
-  renderPosts();
+var t=document.getElementById("pTitle").value.trim();
+var d=document.getElementById("pDesc").value.trim();
+
+if(!t&&!d)return;
+
+var p=getJ(PK,{});
+var list=getJ(MK,[]);
+
+list.unshift({
+id:Date.now(),
+owner:p.name||"عضو دمياطي",
+type:document.getElementById("pType").value,
+title:t||document.getElementById("pType").value,
+desc:d,
+price:document.getElementById("pPrice").value.trim(),
+likes:0,
+liked:false,
+createdAt:new Date().toLocaleDateString("ar-EG")
+});
+
+setJ(MK,list);
+
+document.getElementById("pTitle").value="";
+document.getElementById("pDesc").value="";
+document.getElementById("pPrice").value="";
+document.getElementById("pMsg").textContent="تم النشر.";
+
+renderPosts();
 }
 
 function delP(id){
-  setJ(MK,getJ(MK,[]).filter(function(x){return x.id!==id;}));
-  renderPosts();
+if(!confirm("هل تريد حذف هذا المنشور؟"))return;
+
+setJ(MK,getJ(MK,[]).filter(function(x){
+return x.id!==id;
+}));
+
+renderPosts();
 }
 
 function renderPosts(){
-  var list=getJ(MK,[]);
-  document.getElementById("cPosts").textContent=list.length;
-  var box=document.getElementById("postsList");
-  if(!list.length){box.innerHTML="لا توجد منشورات بعد.";return;}
-  var h="";
-  for(var i=0;i<list.length;i++){
-    var x=list[i];
-    h+='<div class="post"><div class="post-top"><div><h3>'+esc(x.title)+'</h3><small style="color:#5c6d6e">'+esc(x.type||"")+'</small></div><button class="btn-del" type="button" onclick="delP('+x.id+')">حذف</button></div>';
-    if(x.desc) h+='<p>'+esc(x.desc)+'</p>';
-    if(x.price) h+='<span class="price">'+esc(Number(x.price).toLocaleString("ar-EG"))+' جنيه</span>';
-    h+='</div>';
-  }
-  box.innerHTML=h;
+var all=getJ(MK,[]);
+var p=getJ(PK,{});
+var name=p.name||"عضو دمياطي";
+
+var list=all.filter(function(x){
+return x.owner===name;
+});
+
+document.getElementById("cPosts").textContent=list.length;
+
+var box=document.getElementById("postsList");
+
+if(!list.length){
+box.innerHTML="لا توجد منشورات بعد.";
+return;
+}
+
+var h="";
+
+for(var i=0;i<list.length;i++){
+var x=list[i];
+
+h+='<div class="post">';
+h+='<div class="post-top"><div>';
+h+='<h3>'+esc(x.title)+'</h3>';
+h+='<small style="color:#5c6d6e">'+esc(x.type||"")+'</small>';
+h+='</div>';
+h+='<button class="btn-del" type="button" onclick="delP('+Number(x.id)+')">حذف</button>';
+h+='</div>';
+
+if(x.desc)h+='<p>'+esc(x.desc)+'</p>';
+
+if(x.price){
+h+='<span class="price">'+esc(Number(x.price).toLocaleString("ar-EG"))+' جنيه</span>';
+}
+
+h+='</div>';
+}
+
+box.innerHTML=h;
 }
 
 renderP();
 renderPosts();
 </script>
+
 </body>
 </html>

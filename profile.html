@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--petrol:#14494c;--dark:#0c2e30;--soft:#ebf3f2;--gold:#c59b5f;--gold-soft:#fbf6ee;--bg:#f5f6f8;--card:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;--danger:#c93b32}
+:root{--petrol:#14494c;--dark:#0c2e30;--soft:#ebf3f2;--gold:#c59b5f;--gold-soft:#fbf6ee;--bg:#f5f6f8;--card:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;--danger:#c93b32;--ok:#1b7a43}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px}
 header{position:sticky;top:0;z-index:20;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
@@ -24,8 +24,12 @@ header{position:sticky;top:0;z-index:20;background:#fff;padding:12px 16px;displa
 h1{margin:12px 0 4px;font-size:18px;font-weight:900;color:var(--dark)}
 h2{margin:0 0 12px;font-size:16px;font-weight:900;color:var(--dark)}
 .sub{font-size:13px;color:var(--muted);line-height:1.7}
-.btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--petrol),var(--dark));color:#fff;text-decoration:none;font-weight:800;font-size:13px;border:0;cursor:pointer}
+.btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--petrol),var(--dark));color:#fff;text-decoration:none;font-weight:800;font-size:13px;border:0;cursor:pointer}
 .btn-light{background:var(--soft);color:var(--petrol);margin-right:8px}
+label{display:block;font-size:12.5px;font-weight:800;margin:10px 0 5px}
+input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;background:#fafbfc}
+input:focus{outline:none;border-color:var(--petrol);background:#fff}
+.login-box{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .post-item{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fcfdfd}
 .post-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
 .post-title{margin:0;font-size:15px;font-weight:900;color:var(--dark)}
@@ -58,14 +62,25 @@ h2{margin:0 0 12px;font-size:16px;font-weight:900;color:var(--dark)}
         <div><div id="fOutCount" class="val">0</div><div class="lbl">أتابعهم</div></div>
       </div>
     </div>
+
     <h1 id="uName">الملف الشخصي</h1>
-    <div id="uStatus" class="sub">جارٍ التحقق من الجلسة...</div>
+    <div id="uStatus" class="sub">جاهز — يمكنك تسجيل الدخول أو تحديث البيانات.</div>
+
     <div>
       <button id="refreshBtn" class="btn" type="button" onclick="loadProfileData()">تحديث البيانات</button>
-      <a class="btn btn-light" href="index.html">الرئيسية</a>
       <a class="btn btn-light" href="market.html">السوق</a>
       <button id="logoutBtn" class="btn btn-light" type="button" style="display:none" onclick="doLogout()">خروج</button>
     </div>
+
+    <form id="quickLoginForm" class="login-box" onsubmit="doQuickLogin(event)">
+      <div style="font-weight:900;font-size:14px;color:var(--dark);margin-bottom:4px">تسجيل الدخول السريع لحسابك</div>
+      <label for="loginEmail">البريد الإلكتروني</label>
+      <input id="loginEmail" type="email" required placeholder="example@mail.com">
+      <label for="loginPass">كلمة المرور</label>
+      <input id="loginPass" type="password" required placeholder="••••••••">
+      <button id="loginSubmitBtn" class="btn" type="submit" style="width:100%;margin-top:12px">دخول إلى حسابي</button>
+    </form>
+
     <div id="debugErr"></div>
   </section>
 
@@ -79,4 +94,213 @@ h2{margin:0 0 12px;font-size:16px;font-weight:900;color:var(--dark)}
   <a href="index.html">🏠 الرئيسية</a>
   <a href="reels.html">🎬 الريلز</a>
   <a href="messages.html">💬 الرسائل</a>
-  <a href="profile.html
+  <a href="profile.html" class="active">👤 حسابي</a>
+</nav>
+
+<script>
+const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+
+let currentUser = null;
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+function withTimeout(promise, ms = 3500) {
+  return Promise.race([
+    promise,
+    new Promise(resolve => setTimeout(() => resolve({ timedOut: true }), ms))
+  ]);
+}
+
+function showErr(msg) {
+  const el = document.getElementById("debugErr");
+  el.style.display = "block";
+  el.textContent = msg;
+}
+
+window.addEventListener("error", e => showErr("خطأ بالصفحة: " + (e.message || "")));
+window.addEventListener("unhandledrejection", e => showErr("خطأ غير معالج: " + (e.reason?.message || e.reason || "")));
+
+let client = null;
+try {
+  if (window.supabase && typeof window.supabase.createClient === "function") {
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    client.auth.onAuthStateChange((_ev, session) => {
+      applyUserSession(session?.user || null);
+    });
+  } else {
+    showErr("مكتبة Supabase لم تُحمّل.");
+  }
+} catch (err) {
+  showErr("خطأ إنشاء العميل: " + err.message);
+}
+
+async function doQuickLogin(e) {
+  e.preventDefault();
+  if (!client) return showErr("تعذر الاتصال بـ Supabase.");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPass").value;
+  const btn = document.getElementById("loginSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ الدخول...";
+  try {
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await applyUserSession(data?.user || null);
+  } catch (err) {
+    showErr("فشل تسجيل الدخول: " + (err.message || String(err)));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "دخول إلى حسابي";
+  }
+}
+
+async function loadMyPostsList(userId) {
+  const wrap = document.getElementById("myPostsList");
+  if (!client || !userId) {
+    wrap.innerHTML = '<div class="empty">سجّل دخولك لعرض منشوراتك وإدارتها.</div>';
+    return;
+  }
+
+  wrap.innerHTML = '<div class="empty">جارٍ تحميل منشوراتك...</div>';
+
+  try {
+    const res = await withTimeout(
+      client
+        .from("posts")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(40),
+      4000
+    );
+
+    if (res?.timedOut) {
+      wrap.innerHTML = '<div class="empty">انتهت مهلة تحميل المنشورات. اضغط «تحديث البيانات».</div>';
+      return;
+    }
+    if (res?.error) throw res.error;
+
+    const rows = res?.data || [];
+    document.getElementById("pCount").textContent = rows.length;
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty">لا توجد منشورات بعد على حسابك. يمكنك إضافة منشور جديد من <a href="market.html" style="color:var(--petrol);font-weight:800">السوق</a>.</div>';
+      return;
+    }
+
+    wrap.innerHTML = rows.map(p => {
+      const dt = p.created_at ? new Date(p.created_at).toLocaleDateString("ar-EG", { day: "numeric", month: "short" }) : "";
+      const priceHtml = (p.price !== null && p.price !== undefined && p.price !== "")
+        ? `<div class="post-price">السعر: ${Number(p.price).toLocaleString("ar-EG")} جنيه</div>`
+        : "";
+      const imgHtml = p.image_url
+        ? `<img class="post-img" src="${esc(p.image_url)}" alt="" loading="lazy">`
+        : "";
+      return `
+        <article class="post-item">
+          <div class="post-head">
+            <div>
+              <h3 class="post-title">${esc(p.title || "منشور")}</h3>
+              <div class="post-meta">${esc(p.post_type || "منشور")}${dt ? " • " + esc(dt) : ""}</div>
+            </div>
+            <button type="button" class="del-btn" onclick="deletePost(${Number(p.id)})">حذف</button>
+          </div>
+          ${p.description ? `<p class="post-desc">${esc(p.description)}</p>` : ""}
+          ${imgHtml}
+          ${priceHtml}
+        </article>
+      `;
+    }).join("");
+  } catch (err) {
+    wrap.innerHTML = '<div class="empty">تعذر تحميل منشوراتك حالياً.</div>';
+    showErr("خطأ تحميل المنشورات: " + (err.message || String(err)));
+  }
+}
+
+async function deletePost(postId) {
+  if (!currentUser || !client || !confirm("هل تريد حذف هذا المنشور؟")) return;
+  const { error } = await client.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
+  if (error) {
+    showErr("تعذر الحذف: " + error.message);
+    return;
+  }
+  await loadMyPostsList(currentUser.id);
+}
+
+async function applyUserSession(user) {
+  currentUser = user;
+  const st = document.getElementById("uStatus");
+  const nm = document.getElementById("uName");
+  const av = document.getElementById("av");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const loginForm = document.getElementById("quickLoginForm");
+  const wrap = document.getElementById("myPostsList");
+
+  if (!user) {
+    nm.textContent = "الملف الشخصي";
+    st.textContent = "أنت غير مسجل الدخول على هذا المتصفح — سجّل دخولك بالأسفل.";
+    logoutBtn.style.display = "none";
+    loginForm.style.display = "block";
+    document.getElementById("pCount").textContent = "0";
+    document.getElementById("fInCount").textContent = "0";
+    document.getElementById("fOutCount").textContent = "0";
+    wrap.innerHTML = '<div class="empty">سجّل دخولك لعرض منشوراتك وإدارتها.</div>';
+    return;
+  }
+
+  const m = user.user_metadata || {};
+  nm.textContent = m.showroom_name || m.full_name || user.email || "عضو دمياطي";
+  st.textContent = user.email || "حساب مفعّل";
+  if (m.avatar_url) av.src = m.avatar_url;
+  logoutBtn.style.display = "inline-block";
+  loginForm.style.display = "none";
+
+  await loadMyPostsList(user.id);
+
+  if (!client) return;
+  const [followersRes, followingRes] = await Promise.allSettled([
+    withTimeout(client.from("follows").select("*", { count: "exact", head: true }).eq("following_id", user.id), 3500),
+    withTimeout(client.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", user.id), 3500)
+  ]);
+
+  if (followersRes.status === "fulfilled" && !followersRes.value.timedOut && typeof followersRes.value.count === "number") {
+    document.getElementById("fInCount").textContent = followersRes.value.count;
+  }
+  if (followingRes.status === "fulfilled" && !followingRes.value.timedOut && typeof followingRes.value.count === "number") {
+    document.getElementById("fOutCount").textContent = followingRes.value.count;
+  }
+}
+
+async function loadProfileData() {
+  const st = document.getElementById("uStatus");
+  if (!client) {
+    st.textContent = "تعذر الاتصال بـ Supabase — يمكنك المحاولة مرة أخرى.";
+    return;
+  }
+
+  try {
+    const res = await withTimeout(client.auth.getSession(), 3500);
+    if (res?.timedOut) {
+      await applyUserSession(null);
+      return;
+    }
+    if (res?.error) throw res.error;
+    await applyUserSession(res?.data?.session?.user || null);
+  } catch (err) {
+    await applyUserSession(null);
+    showErr(err.message || String(err));
+  }
+}
+
+async function doLogout() {
+  if (client) await client.auth.signOut();
+  applyUserSession(null);
+}
+
+loadProfileData();
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@
 <div id="dashboard">
 <header class="header"><div class="header-top"><div class="brand"><div class="logo">♛</div><div><h1>DAMYATI</h1><small>ROYAL ADMINISTRATION</small></div></div><button class="logout" onclick="logout()">تسجيل الخروج</button></div><div class="welcome"><h2>مرحباً بك في إدارة دمياطي</h2><p>مركز التحكم الرئيسي في منصة دمياطي للأثاث</p></div></header>
 <main class="container">
-<div class="admin-info"><div><strong>المدير العام</strong><small id="adminId"></small></div><span class="verified">✓ تم التحقق من الصلاحية</span></div>
+<div class="admin-info"><div><strong>المدير / المشرف</strong><small id="adminId"></small></div><span class="verified">✓ تم التحقق من الصلاحية</span></div>
 <nav class="nav" id="nav">
 <button class="active" data-panel="overview">الرئيسية</button><button data-panel="members">الأعضاء</button><button data-panel="showrooms">طلبات المعارض</button><button data-panel="shipping">شركات الشحن</button><button data-panel="reports">البلاغات</button><button data-panel="ads">الإعلانات</button><button data-panel="partners">الرعاة والشركاء</button><button data-panel="featured">العروض المميزة</button><button data-panel="quality">جودة الأثاث</button><button data-panel="finance">التقارير المالية</button><button data-panel="admins">المشرفون</button><button data-panel="logs">سجل العمليات</button><button data-panel="settings">الإعدادات</button><button data-panel="posts">المنشورات</button>
 </nav>
@@ -40,10 +40,10 @@
 <section class="panel" id="panel-featured"><h3 class="section-title">العروض المميزة</h3><div class="toolbar"><button class="btn" onclick="openCreate('featured')">إضافة عرض مميز</button><button class="btn gold" onclick="loadTable('featured')">تحديث</button></div><div class="box"><div id="featuredMessage" class="message">جاري التحميل...</div><div id="featuredList"></div></div></section>
 <section class="panel" id="panel-quality"><h3 class="section-title">معايير جودة الأثاث</h3><div class="toolbar"><button class="btn" onclick="openCreate('quality')">إضافة معيار</button><button class="btn gold" onclick="loadTable('quality')">تحديث</button></div><div class="box"><div id="qualityMessage" class="message">جاري التحميل...</div><div id="qualityList"></div></div></section>
 <section class="panel" id="panel-finance"><h3 class="section-title">التقارير المالية</h3><div class="toolbar"><button class="btn" onclick="openCreate('finance')">إضافة حركة مالية</button><button class="btn gold" onclick="loadTable('finance')">تحديث</button></div><div class="box"><div id="financeMessage" class="message">جاري التحميل...</div><div id="financeList"></div></div></section>
-<section class="panel" id="panel-admins"><h3 class="section-title">المشرفون</h3><p class="muted">هذه القائمة تعرض المديرين المسجلين في جدول صلاحيات الإدارة.</p><div class="toolbar"><button class="btn gold" onclick="loadTable('admins')">تحديث</button></div><div class="box"><div id="adminsMessage" class="message">جاري التحميل...</div><div id="adminsList"></div></div></section>
+<section class="panel" id="panel-admins"><h3 class="section-title">المشرفون</h3><p class="muted">هذه القائمة تعرض المديرين والمشرفين المسجلين في جدول صلاحيات الإدارة.</p><div class="toolbar"><button class="btn gold" onclick="loadTable('admins')">تحديث</button></div><div class="box"><div id="adminsMessage" class="message">جاري التحميل...</div><div id="adminsList"></div></div></section>
 <section class="panel" id="panel-logs"><h3 class="section-title">سجل العمليات</h3><div class="toolbar"><button class="btn gold" onclick="loadTable('logs')">تحديث</button></div><div class="box"><div id="logsMessage" class="message">جاري التحميل...</div><div id="logsList"></div></div></section>
 <section class="panel" id="panel-settings"><h3 class="section-title">إعدادات الموقع</h3><div class="box"><div id="settingsMessage" class="message">جاري التحميل...</div><div id="settingsList"></div><button class="btn" onclick="openCreate('settings')">إضافة إعداد</button></div></section>
-<section class="panel" id="panel-posts"><h3 class="section-title">إدارة المنشورات</h3><div class="box"><div class="message">لم يتم ربط هذا القسم بعد لأن أسماء أعمدة جدول posts الحالي لم يتم فحصها. لن نخمن أسماء الأعمدة حتى لا تتعطل المنشورات الموجودة.</div></div></section>
+<section class="panel" id="panel-posts"><h3 class="section-title">إدارة المنشورات</h3><div class="box"><div class="message">لم يتم ربط هذا القسم بعد لأن أسماء أعمدة جدول posts الحالي لم يتم فحصها. سنربطه فور إرسال هيكل جدول المنشورات.</div></div></section>
 <div class="box muted">تنبيه أمني: كل عمليات القراءة والكتابة في جداول الإدارة محمية بسياسات قاعدة البيانات. إدارة كلمات المرور أو حذف حسابات Authentication أو الحظر الفعلي تتطلب وظيفة خادمية آمنة، ولا تتم بمفتاح المتصفح العام.</div>
 </main><footer class="footer">DAMYATI © 2026<br>جميع الحقوق محفوظة</footer>
 </div>
@@ -51,8 +51,41 @@
 <script>
 const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co";
 const SUPABASE_KEY="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-const ADMIN_ID="a6ec737d-7904-4323-a658-321e4d03cb3b";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const FIELD_LABELS={
+  name:"اسم الشركة / الشريك",
+  phone:"رقم الهاتف",
+  governorate:"المحافظة",
+  address:"العنوان",
+  description:"الوصف",
+  reporter_name:"اسم المبلّغ",
+  reporter_contact:"وسيلة التواصل",
+  category:"التصنيف",
+  details:"التفاصيل",
+  status:"الحالة",
+  created_at:"تاريخ الإنشاء",
+  title:"العنوان",
+  image_url:"رابط الصورة",
+  target_url:"رابط الوجهة",
+  starts_at:"بداية العرض",
+  ends_at:"نهاية العرض",
+  active:"نشط",
+  website:"الموقع الإلكتروني",
+  owner_name:"اسم المعرض / العضو",
+  required:"إلزامي",
+  entry_type:"النوع",
+  amount:"المبلغ",
+  currency:"العملة",
+  notes:"ملاحظات",
+  entry_date:"التاريخ",
+  setting_key:"مفتاح الإعداد",
+  setting_value:"قيمة الإعداد",
+  user_id:"معرّف المستخدم",
+  admin_id:"معرّف المشرف",
+  action:"الإجراء",
+  target_table:"الجدول المستهدف",
+  target_id:"معرّف السجل"
+};
 const CONFIG={
  shipping:{table:"shipping_companies",title:"شركة شحن",fields:[["name","اسم الشركة"],["phone","رقم الهاتف"],["governorate","المحافظة"],["address","العنوان"],["description","وصف الخدمة"]],show:["name","phone","governorate","address","description"]},
  reports:{table:"platform_reports",title:"بلاغ",fields:[],show:["reporter_name","reporter_contact","category","details","status","created_at"]},
@@ -67,24 +100,200 @@ const CONFIG={
 };
 let currentUser=null,currentCreateType=null,membersCache=[];
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function formatValue(key,val){
+  if(typeof val==="boolean")return val?"نعم":"لا";
+  if(val && typeof val==="object")return JSON.stringify(val);
+  if((key==="created_at"||key==="starts_at"||key==="ends_at")&&typeof val==="string"){
+    const dt=new Date(val);
+    if(!Number.isNaN(dt.getTime()))return dt.toLocaleString("ar-EG");
+  }
+  return String(val);
+}
 function showDenied(m){document.getElementById("loading").style.display="none";document.getElementById("dashboard").style.display="none";document.getElementById("denied").style.display="flex";document.getElementById("deniedMessage").textContent=m;}
 function goLogin(){location.href="login.html?next=admin.html";}
-async function checkAdmin(){try{const {data:s,error:se}=await db.auth.getSession();if(se)throw se;currentUser=s.session?.user;if(!currentUser){showDenied("سجل الدخول بحسابك أولاً.");return;}if(currentUser.id!==ADMIN_ID){showDenied("هذا الحساب غير مصرح له بدخول لوحة المدير العام.");return;}const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;if(!data){showDenied("لم يتم العثور على صلاحية الإدارة لهذا الحساب.");return;}document.getElementById("adminId").textContent=currentUser.id;document.getElementById("loading").style.display="none";document.getElementById("dashboard").style.display="block";await refreshAll();}catch(e){showDenied("تعذر التحقق من الصلاحيات: "+e.message);}}
-document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-panel]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="panel-"+b.dataset.panel));});
-async function loadMembers(){const msg=document.getElementById("membersMessage"),list=document.getElementById("membersList");msg.className="message";msg.textContent="جاري تحميل الأعضاء...";list.innerHTML="";const {data,error}=await db.from("profiles").select("id,email,created_at").order("created_at",{ascending:false});if(error){msg.className="message error";msg.textContent="تعذر تحميل الأعضاء: "+error.message;return;}membersCache=data||[];document.getElementById("countMembers").textContent=membersCache.length;renderMembers(membersCache);msg.style.display=membersCache.length?"none":"block";if(!membersCache.length)msg.textContent="لا يوجد أعضاء مسجلون حتى الآن.";}
-function renderMembers(rows){const list=document.getElementById("membersList");list.innerHTML="";rows.forEach(u=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<h4>${esc(u.email||"بريد غير متاح")}</h4><p><b>معرّف الحساب:</b> ${esc(u.id)}</p><p><b>تاريخ التسجيل:</b> ${esc(u.created_at?new Date(u.created_at).toLocaleString("ar-EG"):"غير محدد")}</p>`;list.appendChild(d);});}
-function filterMembers(){const q=document.getElementById("memberSearch").value.toLowerCase();renderMembers(membersCache.filter(x=>(x.email||"").toLowerCase().includes(q)||x.id.toLowerCase().includes(q)));}
-async function loadShowrooms(){const msg=document.getElementById("showroomsMessage"),list=document.getElementById("showroomsList");msg.className="message";msg.textContent="جاري تحميل الطلبات...";list.innerHTML="";const {data,error}=await db.from("showroom_requests").select("id,created_at,owner_name,phone,governorate,address,furniture_type,status").order("created_at",{ascending:false});if(error){msg.className="message error";msg.textContent="تعذر تحميل الطلبات: "+error.message;return;}document.getElementById("countShowrooms").textContent=(data||[]).length;if(!data?.length){msg.textContent="لا توجد طلبات معارض حالياً.";return;}msg.style.display="none";data.forEach(r=>{const d=document.createElement("div");d.className="item";const pending=r.status==="pending";d.innerHTML=`<h4>طلب معرض جديد</h4><p><b>اسم المسؤول:</b> ${esc(r.owner_name)}</p><p><b>الهاتف:</b> ${esc(r.phone)}</p><p><b>المحافظة:</b> ${esc(r.governorate)}</p><p><b>العنوان:</b> ${esc(r.address)}</p><p><b>نوع الأثاث:</b> ${esc(r.furniture_type)}</p><p><b>التاريخ:</b> ${esc(r.created_at?new Date(r.created_at).toLocaleString("ar-EG"):"غير محدد")}</p><span class="pill">${esc(statusLabel(r.status))}</span>${pending?`<div class="actions"><button class="btn green" data-status="approved">قبول الطلب</button><button class="btn red" data-status="rejected">رفض الطلب</button></div>`:""}`;d.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>updateShowroom(r.id,b.dataset.status)));list.appendChild(d);});}
+async function checkAdmin(){
+  try{
+    const {data:s,error:se}=await db.auth.getSession();
+    if(se)throw se;
+    currentUser=s.session?.user;
+    if(!currentUser){showDenied("سجل الدخول بحسابك أولاً.");return;}
+    const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+    if(error)throw error;
+    if(!data){showDenied("لم يتم العثور على صلاحية الإدارة لهذا الحساب في جدول المشرفين.");return;}
+    document.getElementById("adminId").textContent=currentUser.id;
+    document.getElementById("loading").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    await refreshAll();
+  }catch(e){
+    showDenied("تعذر التحقق من الصلاحيات: "+e.message);
+  }
+}
+document.getElementById("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-panel]");
+  if(!b)return;
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="panel-"+b.dataset.panel));
+});
+async function loadMembers(){
+  const msg=document.getElementById("membersMessage"),list=document.getElementById("membersList");
+  msg.className="message";msg.textContent="جاري تحميل الأعضاء...";list.innerHTML="";
+  const {data,error}=await db.from("profiles").select("id,email,created_at").order("created_at",{ascending:false});
+  if(error){msg.className="message error";msg.textContent="تعذر تحميل الأعضاء: "+error.message;return;}
+  membersCache=data||[];
+  document.getElementById("countMembers").textContent=membersCache.length;
+  renderMembers(membersCache);
+  msg.style.display=membersCache.length?"none":"block";
+  if(!membersCache.length)msg.textContent="لا يوجد أعضاء مسجلون حتى الآن.";
+}
+function renderMembers(rows){
+  const list=document.getElementById("membersList");
+  list.innerHTML="";
+  rows.forEach(u=>{
+    const d=document.createElement("div");
+    d.className="item";
+    d.innerHTML=`<h4>${esc(u.email||"بريد غير متاح")}</h4><p><b>معرّف الحساب:</b> ${esc(u.id)}</p><p><b>تاريخ التسجيل:</b> ${esc(u.created_at?new Date(u.created_at).toLocaleString("ar-EG"):"غير محدد")}</p>`;
+    list.appendChild(d);
+  });
+}
+function filterMembers(){
+  const q=document.getElementById("memberSearch").value.toLowerCase();
+  renderMembers(membersCache.filter(x=>(x.email||"").toLowerCase().includes(q)||x.id.toLowerCase().includes(q)));
+}
+async function loadShowrooms(){
+  const msg=document.getElementById("showroomsMessage"),list=document.getElementById("showroomsList");
+  msg.className="message";msg.textContent="جاري تحميل الطلبات...";list.innerHTML="";
+  const {data,error}=await db.from("showroom_requests").select("id,created_at,owner_name,phone,governorate,address,furniture_type,status").order("created_at",{ascending:false});
+  if(error){msg.className="message error";msg.textContent="تعذر تحميل الطلبات: "+error.message;return;}
+  document.getElementById("countShowrooms").textContent=(data||[]).length;
+  if(!data?.length){msg.textContent="لا توجد طلبات معارض حالياً.";return;}
+  msg.style.display="none";
+  data.forEach(r=>{
+    const d=document.createElement("div");
+    d.className="item";
+    const pending=r.status==="pending";
+    d.innerHTML=`<h4>طلب معرض جديد</h4><p><b>اسم المسؤول:</b> ${esc(r.owner_name)}</p><p><b>الهاتف:</b> ${esc(r.phone)}</p><p><b>المحافظة:</b> ${esc(r.governorate)}</p><p><b>العنوان:</b> ${esc(r.address)}</p><p><b>نوع الأثاث:</b> ${esc(r.furniture_type)}</p><p><b>التاريخ:</b> ${esc(r.created_at?new Date(r.created_at).toLocaleString("ar-EG"):"غير محدد")}</p><span class="pill">${esc(statusLabel(r.status))}</span>${pending?`<div class="actions"><button class="btn green" data-status="approved">قبول الطلب</button><button class="btn red" data-status="rejected">رفض الطلب</button></div>`:""}`;
+    d.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>updateShowroom(r.id,b.dataset.status)));
+    list.appendChild(d);
+  });
+}
 function statusLabel(s){return s==="pending"?"قيد المراجعة":s==="approved"?"تم القبول":s==="rejected"?"مرفوض":s||"غير محدد";}
-async function updateShowroom(id,status){const word=status==="approved"?"قبول":"رفض";if(!confirm("هل أنت متأكد من "+word+" الطلب؟"))return;const {data,error}=await db.from("showroom_requests").update({status}).eq("id",id).select("id,status").maybeSingle();if(error){alert("تعذر تحديث الطلب: "+error.message);return;}if(!data){alert("لم يتم تحديث الطلب. تحقق من الصلاحيات.");return;}await logAction("تغيير حالة طلب معرض","showroom_requests",id,status);alert("تم تحديث حالة الطلب.");loadShowrooms();}
-async function loadTable(type){const c=CONFIG[type],msg=document.getElementById(type+"Message"),list=document.getElementById(type+"List");if(!c||!msg||!list)return;msg.className="message";msg.textContent="جاري التحميل...";list.innerHTML="";const {data,error}=await db.from(c.table).select("*").order("created_at",{ascending:false}).limit(200);if(error){msg.className="message error";msg.textContent="تعذر تحميل "+c.title+": "+error.message;return;}if(type==="shipping")document.getElementById("countShipping").textContent=(data||[]).length;if(type==="reports")document.getElementById("countReports").textContent=(data||[]).length;if(!data?.length){msg.textContent="لا توجد بيانات في هذا القسم حالياً.";return;}msg.style.display="none";data.forEach(row=>{const d=document.createElement("div");d.className="item";const heading=row.name||row.title||row.setting_key||row.category||c.title;let html=`<h4>${esc(heading)}</h4>`;c.show.forEach(k=>{if(row[k]!==undefined&&row[k]!==null)html+=`<p><b>${esc(k)}:</b> ${esc(typeof row[k]==="object"?JSON.stringify(row[k]):row[k])}</p>`;});if(type==="reports"){html+=`<div class="actions"><button class="btn green" data-report="resolved">تمت المعالجة</button><button class="btn gold" data-report="reviewing">قيد المراجعة</button></div>`;}if(type==="ads"||type==="featured"){html+=`<div class="actions"><button class="btn gold" data-toggle="1">تبديل حالة النشر</button></div>`;}d.innerHTML=html;if(type==="reports"){d.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>updateGeneric(type,row.id,{status:b.dataset.report})));}if(type==="ads"||type==="featured"){d.querySelector("[data-toggle]").addEventListener("click",()=>updateGeneric(type,row.id,{active:!row.active}));}list.appendChild(d);});}
-async function updateGeneric(type,id,changes){const c=CONFIG[type];const {error}=await db.from(c.table).update(changes).eq("id",id);if(error){alert("تعذر التحديث: "+error.message);return;}await logAction("تحديث "+c.title,c.table,id,changes);loadTable(type);}
-function openCreate(type){const c=CONFIG[type];if(!c?.fields?.length)return;currentCreateType=type;document.getElementById("modalTitle").textContent="إضافة "+c.title;const wrap=document.getElementById("modalFields");wrap.innerHTML="";c.fields.forEach(([key,label])=>{const el=document.createElement(key==="description"||key==="notes"?"textarea":"input");el.className="field";el.dataset.key=key;el.placeholder=label;if(key==="active"||key==="required")el.value="true";wrap.appendChild(el);});document.getElementById("editModal").style.display="block";}
+async function updateShowroom(id,status){
+  const word=status==="approved"?"قبول":"رفض";
+  if(!confirm("هل أنت متأكد من "+word+" الطلب؟"))return;
+  const {data,error}=await db.from("showroom_requests").update({status}).eq("id",id).select("id,status").maybeSingle();
+  if(error){alert("تعذر تحديث الطلب: "+error.message);return;}
+  if(!data){alert("لم يتم تحديث الطلب. تحقق من الصلاحيات.");return;}
+  await logAction("تغيير حالة طلب معرض","showroom_requests",id,status);
+  alert("تم تحديث حالة الطلب.");
+  loadShowrooms();
+}
+async function fetchOrderedRows(tableName){
+  let res=await db.from(tableName).select("*").order("created_at",{ascending:false}).limit(200);
+  if(res.error && /created_at/i.test(res.error.message||"")){
+    res=await db.from(tableName).select("*").limit(200);
+  }
+  return res;
+}
+async function loadTable(type){
+  const c=CONFIG[type],msg=document.getElementById(type+"Message"),list=document.getElementById(type+"List");
+  if(!c||!msg||!list)return;
+  msg.className="message";msg.textContent="جاري التحميل...";list.innerHTML="";
+  const {data,error}=await fetchOrderedRows(c.table);
+  if(error){msg.className="message error";msg.textContent="تعذر تحميل "+c.title+": "+error.message;return;}
+  if(type==="shipping")document.getElementById("countShipping").textContent=(data||[]).length;
+  if(type==="reports")document.getElementById("countReports").textContent=(data||[]).length;
+  if(!data?.length){msg.textContent="لا توجد بيانات في هذا القسم حالياً.";return;}
+  msg.style.display="none";
+  data.forEach(row=>{
+    const d=document.createElement("div");
+    d.className="item";
+    const heading=row.name||row.title||row.setting_key||row.category||c.title;
+    const labelMap=Object.fromEntries(c.fields||[]);
+    let html=`<h4>${esc(heading)}</h4>`;
+    c.show.forEach(k=>{
+      if(row[k]!==undefined&&row[k]!==null){
+        const fieldLabel=FIELD_LABELS[k]||labelMap[k]||k;
+        html+=`<p><b>${esc(fieldLabel)}:</b> ${esc(formatValue(k,row[k]))}</p>`;
+      }
+    });
+    if(type==="reports"){html+=`<div class="actions"><button class="btn green" data-report="resolved">تمت المعالجة</button><button class="btn gold" data-report="reviewing">قيد المراجعة</button></div>`;}
+    if(type==="ads"||type==="featured"){html+=`<div class="actions"><button class="btn gold" data-toggle="1">تبديل حالة النشر</button></div>`;}
+    d.innerHTML=html;
+    if(type==="reports"){d.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>updateGeneric(type,row.id,{status:b.dataset.report})));}
+    if(type==="ads"||type==="featured"){d.querySelector("[data-toggle]").addEventListener("click",()=>updateGeneric(type,row.id,{active:!row.active}));}
+    list.appendChild(d);
+  });
+}
+async function updateGeneric(type,id,changes){
+  const c=CONFIG[type];
+  const {error}=await db.from(c.table).update(changes).eq("id",id);
+  if(error){alert("تعذر التحديث: "+error.message);return;}
+  await logAction("تحديث "+c.title,c.table,id,changes);
+  loadTable(type);
+}
+function openCreate(type){
+  const c=CONFIG[type];
+  if(!c?.fields?.length)return;
+  currentCreateType=type;
+  document.getElementById("modalTitle").textContent="إضافة "+c.title;
+  const wrap=document.getElementById("modalFields");
+  wrap.innerHTML="";
+  c.fields.forEach(([key,label])=>{
+    const el=document.createElement(key==="description"||key==="notes"?"textarea":"input");
+    el.className="field";
+    el.dataset.key=key;
+    el.placeholder=label;
+    if(key==="starts_at"||key==="ends_at"||key==="entry_date")el.type="date";
+    if(key==="amount")el.type="number";
+    if(key==="active"||key==="required")el.value="true";
+    wrap.appendChild(el);
+  });
+  document.getElementById("editModal").style.display="block";
+}
 function closeModal(){document.getElementById("editModal").style.display="none";}
-async function saveModal(){const type=currentCreateType,c=CONFIG[type],obj={};document.querySelectorAll("#modalFields [data-key]").forEach(el=>{let v=el.value.trim();if(["active","required"].includes(el.dataset.key))v=v.toLowerCase()==="true";if(el.dataset.key==="amount")v=Number(v);obj[el.dataset.key]=v;});const {data,error}=await db.from(c.table).insert(obj).select("id").maybeSingle();if(error){alert("تعذر الحفظ: "+error.message);return;}await logAction("إضافة "+c.title,c.table,data?.id||null,obj);closeModal();loadTable(type);alert("تمت الإضافة.");}
-async function logAction(action,table,id,details){try{await db.from("admin_activity_logs").insert({admin_id:currentUser.id,action,target_table:table,target_id:id?String(id):null,details:JSON.stringify(details??{})});}catch(e){/* سجل العمليات لا يعطل الإجراء الأساسي */}}
-async function refreshAll(){await Promise.all([loadMembers(),loadShowrooms(),loadTable("shipping"),loadTable("reports"),loadTable("ads"),loadTable("partners"),loadTable("featured"),loadTable("quality"),loadTable("finance"),loadTable("admins"),loadTable("logs"),loadTable("settings")]);}
-async function logout(){if(!confirm("هل تريد تسجيل الخروج من إدارة دمياطي؟"))return;const {error}=await db.auth.signOut();if(error){alert("تعذر تسجيل الخروج: "+error.message);return;}location.href="login.html";}
+function normalizeFieldValue(key,raw){
+  const v=raw.trim();
+  if(v==="")return null;
+  if(key==="active"||key==="required"){
+    if(v.toLowerCase()==="true"||v==="1"||v==="نعم")return true;
+    if(v.toLowerCase()==="false"||v==="0"||v==="لا")return false;
+    return null;
+  }
+  if(key==="amount"){
+    const num=Number(v);
+    return Number.isNaN(num)?null:num;
+  }
+  return v;
+}
+async function saveModal(){
+  const type=currentCreateType,c=CONFIG[type],obj={};
+  if(!c)return;
+  document.querySelectorAll("#modalFields [data-key]").forEach(el=>{
+    const key=el.dataset.key;
+    const val=normalizeFieldValue(key,el.value);
+    if(val!==null)obj[key]=val;
+  });
+  const {data,error}=await db.from(c.table).insert(obj).select("id").maybeSingle();
+  if(error){alert("تعذر الحفظ: "+error.message);return;}
+  await logAction("إضافة "+c.title,c.table,data?.id||null,obj);
+  closeModal();
+  loadTable(type);
+  alert("تمت الإضافة.");
+}
+async function logAction(action,table,id,details){
+  try{
+    await db.from("admin_activity_logs").insert({admin_id:currentUser.id,action,target_table:table,target_id:id?String(id):null,details:JSON.stringify(details??{})});
+  }catch(e){/* سجل العمليات لا يعطل الإجراء الأساسي */}
+}
+async function refreshAll(){
+  await Promise.all([loadMembers(),loadShowrooms(),loadTable("shipping"),loadTable("reports"),loadTable("ads"),loadTable("partners"),loadTable("featured"),loadTable("quality"),loadTable("finance"),loadTable("admins"),loadTable("logs"),loadTable("settings")]);
+}
+async function logout(){
+  if(!confirm("هل تريد تسجيل الخروج من إدارة دمياطي؟"))return;
+  const {error}=await db.auth.signOut();
+  if(error){alert("تعذر تسجيل الخروج: "+error.message);return;}
+  location.href="login.html";
+}
 checkAdmin();
 </script>
 </body>

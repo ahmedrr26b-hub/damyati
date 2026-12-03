@@ -11,179 +11,233 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --petrol:#14494c;
-  --petrol-dark:#0c2e30;
-  --petrol-soft:#ebf3f2;
-  --gold:#c59b5f;
-  --gold-soft:#fbf6ee;
-  --bg:#f5f6f8;
-  --surface:#ffffff;
-  --text:#1c2727;
-  --muted:#6d7b7a;
-  --line:#e5e8eb;
-  --danger:#c93b32;
-  --success:#1b7a43;
-  --radius-xl:22px;
-  --radius-lg:16px;
-  --radius-md:12px;
-  --shadow-sm:0 2px 10px rgba(12,46,48,.05);
-  --shadow-md:0 10px 28px rgba(12,46,48,.08);
+  --petrol:#14494c;--petrol-dark:#0c2e30;--petrol-soft:#ebf3f2;
+  --gold:#c59b5f;--gold-soft:#fbf6ee;--bg:#f5f6f8;--surface:#fff;
+  --text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;
+  --danger:#c93b32;--success:#1b7a43;--radius-xl:22px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;
-  font-family:'Cairo',Tahoma,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  padding-bottom:36px;
-}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:36px}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;transition:.18s}
+button{cursor:pointer}
 button:disabled{opacity:.6;cursor:not-allowed}
-
-header{
-  position:sticky;top:0;z-index:25;
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(14px);
-  padding:11px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border-bottom:1px solid var(--line);
-}
+header{position:sticky;top:0;z-index:25;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
-.brand-icon{
-  width:36px;height:36px;border-radius:11px;
-  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
-  color:var(--gold);display:grid;place-items:center;
-  font-weight:900;font-size:18px;
-}
+.brand-icon{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:18px}
 .logo{color:var(--petrol-dark);font-size:20px;font-weight:900}
-.back{
-  background:var(--petrol-soft);color:var(--petrol);
-  text-decoration:none;padding:8px 14px;border-radius:11px;
-  font-size:13px;font-weight:800;
-}
-
+.back{background:var(--petrol-soft);color:var(--petrol);text-decoration:none;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:800}
 .container{max-width:640px;margin:18px auto;padding:0 14px}
-
-.hero{
-  background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
-  color:#fff;
-  border-radius:var(--radius-xl);
-  padding:24px 20px;
-  margin-bottom:16px;
-  text-align:center;
-  box-shadow:var(--shadow-md);
-}
-.hero-badge{
-  display:inline-block;
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(197,155,95,.55);
-  color:#f6e2c2;
-  padding:4px 12px;border-radius:999px;
-  font-size:11.5px;font-weight:800;margin-bottom:8px;
-}
+.hero{background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));color:#fff;border-radius:var(--radius-xl);padding:24px 20px;margin-bottom:16px;text-align:center;box-shadow:0 10px 28px rgba(12,46,48,.08)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(197,155,95,.55);color:#f6e2c2;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:800;margin-bottom:8px}
 .hero h1{margin:0 0 8px;font-size:22px;font-weight:900}
 .hero p{margin:0;line-height:1.8;font-size:13.5px;color:rgba(255,255,255,.9)}
-
-.card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius-xl);
-  padding:20px;
-  box-shadow:var(--shadow-sm);
-}
-.section-title{
-  color:var(--petrol-dark);
-  font-size:16px;font-weight:900;
-  margin:22px 0 10px;
-  border-right:4px solid var(--gold);
-  padding-right:10px;
-}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:20px;box-shadow:0 2px 10px rgba(12,46,48,.05)}
+.section-title{color:var(--petrol-dark);font-size:16px;font-weight:900;margin:22px 0 10px;border-right:4px solid var(--gold);padding-right:10px}
 .section-title:first-child{margin-top:0}
-
 label{display:block;font-weight:800;font-size:13px;margin:12px 0 6px;color:var(--text)}
-input,select,textarea{
-  width:100%;
-  padding:11px 13px;
-  border:1px solid var(--line);
-  border-radius:var(--radius-md);
-  background:#fafbfc;
-  color:var(--text);
-  font-size:14px;
-  outline:none;
-}
-input:focus,select:focus,textarea:focus{
-  background:#fff;
-  border-color:var(--petrol);
-  box-shadow:0 0 0 3px var(--petrol-soft);
-}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fafbfc;color:var(--text);font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft)}
 textarea{min-height:88px;resize:vertical;line-height:1.7}
-
-.submit{
-  width:100%;
-  background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
-  color:#fff;border:0;border-radius:14px;
-  padding:14px;font-size:15.5px;font-weight:900;
-  margin-top:20px;
-  box-shadow:0 6px 18px rgba(20,73,76,.22);
-}
-.submit:hover{opacity:.96}
-
-.notice{
-  background:var(--gold-soft);
-  border:1px solid #e7d0ab;
-  border-radius:14px;
-  padding:13px 14px;
-  margin-top:16px;
-  font-size:12.5px;
-  line-height:1.8;
-  color:#6e4914;
-}
-
-#result{
-  display:none;
-  margin-top:14px;
-  padding:13px;
-  border-radius:12px;
-  line-height:1.8;
-  font-size:13.5px;font-weight:700;
-  white-space:pre-line;
-  overflow-wrap:anywhere;
-}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.submit{width:100%;background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));color:#fff;border:0;border-radius:14px;padding:14px;font-size:15.5px;font-weight:900;margin-top:20px;box-shadow:0 6px 18px rgba(20,73,76,.22)}
+.notice{background:var(--gold-soft);border:1px solid #e7d0ab;border-radius:14px;padding:13px 14px;margin-top:16px;font-size:12.5px;line-height:1.8;color:#6e4914}
+#result{display:none;margin-top:14px;padding:13px;border-radius:12px;line-height:1.8;font-size:13.5px;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
 #result.success{display:block;background:#e8f6ee;color:var(--success)}
 #result.error{display:block;background:#fdecea;color:var(--danger)}
-
 footer{text-align:center;color:var(--muted);padding:14px 15px 10px;font-size:12.5px;font-weight:700}
-
-@media(max-width:500px){
-  .hero h1{font-size:20px}
-  .card{padding:16px}
-}
+@media(max-width:500px){.hero h1{font-size:20px}.card{padding:16px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <a href="index.html" class="brand">
-    <div class="brand-icon">د</div>
-    <span class="logo">دمياطي</span>
-  </a>
+  <a href="index.html" class="brand"><div class="brand-icon">د</div><span class="logo">دمياطي</span></a>
   <a class="back" href="index.html">الرئيسية ←</a>
 </header>
 
 <main class="container">
-
   <section class="hero">
     <div class="hero-badge">✦ دليل المعارض والورش والمصانع</div>
     <h1>انضم إلى دمياطي</h1>
-    <p>سجّل معرضك أو مصنعك أو ورشتك وعرّف العملاء بمنتجاتك وخاماتك في دمياط وباقي المحافظات.</p>
+    <p>أنشئ حساب معرضك أو مصنعك أو ورشتك وابدأ في عرض منتجاتك مباشرة دون طلب تقديم أو انتظار موافقة.</p>
   </section>
 
   <section class="card">
     <form id="registerForm">
+      <h2 class="section-title">بيانات النشاط</h2>
 
-      <h2 class="section-title">بيانات المعرض أو المصنع أو الورشة</h2>
+      <label for="businessName">اسم المعرض أو المصنع أو الورشة *</label>
+      <input id="businessName" type="text" maxlength="150" placeholder="اكتب اسم النشاط" autocomplete="organization" required>
 
-      <label for="name">اسم المعرض أو المصنع أو الورشة *</label>
-      <input id="name" type="text" maxlength="150" placeholder="ا
+      <label for="ownerName">اسم المسؤول *</label>
+      <input id="ownerName" type="text" maxlength="120" placeholder="الاسم بالكامل" autocomplete="name" required>
+
+      <div class="grid">
+        <div>
+          <label for="activityType">نوع النشاط *</label>
+          <select id="activityType" required>
+            <option value="">اختر نوع النشاط</option>
+            <option value="معرض">معرض</option>
+            <option value="مصنع">مصنع</option>
+            <option value="ورشة">ورشة</option>
+          </select>
+        </div>
+        <div>
+          <label for="governorate">المحافظة *</label>
+          <select id="governorate" required>
+            <option value="">اختر المحافظة</option>
+            <option>دمياط</option><option>القاهرة</option><option>الجيزة</option>
+            <option>الإسكندرية</option><option>القليوبية</option><option>الدقهلية</option>
+            <option>الشرقية</option><option>الغربية</option><option>كفر الشيخ</option>
+            <option>البحيرة</option><option>المنوفية</option><option>بورسعيد</option>
+            <option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option>
+            <option>جنوب سيناء</option><option>البحر الأحمر</option><option>الفيوم</option>
+            <option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
+            <option>سوهاج</option><option>قنا</option><option>الأقصر</option>
+            <option>أسوان</option><option>الوادي الجديد</option><option>مطروح</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="phone">رقم الهاتف *</label>
+      <input id="phone" type="tel" maxlength="30" placeholder="رقم الهاتف للتواصل" autocomplete="tel" required>
+
+      <label for="address">العنوان التفصيلي</label>
+      <input id="address" type="text" maxlength="250" placeholder="المنطقة والشارع (اختياري)" autocomplete="street-address">
+
+      <label for="furnitureType">أنواع الأثاث أو المنتجات</label>
+      <textarea id="furnitureType" maxlength="1000" placeholder="مثال: غرف نوم، سفرة، انتريهات، مطابخ..."></textarea>
+
+      <h2 class="section-title">بيانات الدخول</h2>
+      <label for="email">البريد الإلكتروني *</label>
+      <input id="email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" required>
+
+      <div class="grid">
+        <div>
+          <label for="password">كلمة المرور *</label>
+          <input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل" required>
+        </div>
+        <div>
+          <label for="confirmPassword">تأكيد كلمة المرور *</label>
+          <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" required>
+        </div>
+      </div>
+
+      <button class="submit" id="submitBtn" type="submit">إنشاء حساب المعرض والدخول</button>
+      <div id="result" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="notice">
+      التسجيل مباشر ومتاح للمعارض والمصانع والورش دون طلب تقديم أو موافقة إدارية. قد يطلب Supabase تأكيد البريد الإلكتروني حسب إعدادات أمان المشروع؛ وهذا تأكيد حساب فقط وليس موافقة على النشاط.
+    </div>
+  </section>
+</main>
+
+<footer>© دمياطي — منصة الأثاث والورش والمصانع</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
+
+  const form = document.getElementById("registerForm");
+  const button = document.getElementById("submitBtn");
+  const result = document.getElementById("result");
+
+  function showMessage(message, type) {
+    result.textContent = message;
+    result.className = type;
+  }
+
+  function friendlyError(error) {
+    const message = (error && error.message) ? error.message : "حدث خطأ غير متوقع.";
+    if (/already registered|user already registered/i.test(message)) {
+      return "البريد الإلكتروني مسجل بالفعل. سجّل الدخول من صفحة الدخول.";
+    }
+    if (/password/i.test(message)) return "كلمة المرور غير مقبولة. استخدم 8 أحرف على الأقل.";
+    if (/email/i.test(message) && /invalid/i.test(message)) return "تأكد من كتابة بريد إلكتروني صحيح.";
+    return "تعذر إنشاء الحساب: " + message;
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    result.className = "";
+    result.textContent = "";
+
+    const businessName = document.getElementById("businessName").value.trim();
+    const ownerName = document.getElementById("ownerName").value.trim();
+    const activityType = document.getElementById("activityType").value;
+    const governorate = document.getElementById("governorate").value;
+    const phone = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const furnitureType = document.getElementById("furnitureType").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!businessName || !ownerName || !activityType || !governorate || !phone || !email || !password) {
+      showMessage("من فضلك أكمل كل البيانات المطلوبة بعلامة النجمة.", "error");
+      return;
+    }
+    if (password.length < 8) {
+      showMessage("كلمة المرور يجب ألا تقل عن 8 أحرف.", "error");
+      return;
+    }
+    if (password !== confirmPassword) {
+      showMessage("كلمتا المرور غير متطابقتين.", "error");
+      return;
+    }
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      showMessage("تعذر تحميل خدمة التسجيل. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "جارٍ إنشاء الحساب...";
+
+    try {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+
+      const { data, error } = await client.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: ownerName,
+            phone: phone,
+            account_type: "showroom",
+            showroom_name: businessName,
+            governorate: governorate,
+            activity_type: activityType,
+            address: address,
+            furniture_type: furnitureType
+          },
+          emailRedirectTo: window.location.origin + "/index.html"
+        }
+      });
+
+      if (error) throw error;
+
+      if (data && data.session) {
+        showMessage("تم إنشاء حساب نشاطك بنجاح. جاري تحويلك إلى دمياطي...", "success");
+        form.reset();
+        setTimeout(function () { window.location.href = "index.html"; }, 1200);
+      } else {
+        showMessage("تم إنشاء الحساب بنجاح. راجع بريدك الإلكتروني لتأكيد الحساب إذا طُلب منك ذلك، ثم سجّل الدخول من صفحة الدخول. لا توجد أي موافقة إدارية أو طلب معرض.", "success");
+        form.reset();
+      }
+    } catch (error) {
+      showMessage(friendlyError(error), "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = "إنشاء حساب المعرض والدخول";
+    }
+  });
+})();
+</script>
+</body>
+</html>

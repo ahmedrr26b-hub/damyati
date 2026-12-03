@@ -77,27 +77,30 @@ function hideMsg(id){$(id).style.display="none";}
 function safeDate(v){if(!v)return "غير محدد";const d=new Date(v);return isNaN(d)?"غير محدد":d.toLocaleString("ar-EG");}
 
 async function loadMembers(){
- setMsg("membersMessage","جاري تحميل الأعضاء...");$("membersList").innerHTML="";
+ setMsg("membersMessage","جاري تحميل الأعضاء من المصدر الآمن...");$("membersList").innerHTML="";
  try{
-  memberCache=await DAMYATI_ADMIN.list("profiles",500);
+  memberCache=await DAMYATI_ADMIN.members();
   $("countMembers").textContent=memberCache.length;
   renderMembers(memberCache);
-  if(memberCache.length)hideMsg("membersMessage");else setMsg("membersMessage","لا توجد حسابات ظاهرة في جدول profiles، أو لا توجد صلاحية قراءة.");
+  if(memberCache.length)hideMsg("membersMessage");else setMsg("membersMessage","لا توجد حسابات مسجلة لعرضها.");
  }catch(e){setMsg("membersMessage","تعذر تحميل الأعضاء: "+e.message,true);}
 }
 function renderMembers(rows){
  const list=$("membersList");list.innerHTML="";
  rows.forEach(u=>{
-  const name=u.full_name||u.name||u.username||u.showroom_name||"عضو دمياطي";
-  const type=u.account_type||u.user_type||u.role||"غير محدد";
-  const avatar=u.avatar_url||u.photo_url||u.image_url||"";
+  const name=u.full_name||u.showroom_name||"عضو دمياطي";
+  const type=u.account_type||"غير محدد";
+  const avatar=u.avatar_url||"";
   const d=document.createElement("div");d.className="item";
   d.innerHTML=(avatar?'<img class="preview" style="width:72px;height:72px;object-fit:cover;border-radius:50%" src="'+esc(avatar)+'" alt="">':"")+
-   "<h4>"+esc(name)+"</h4><p><b>نوع الحساب:</b> "+esc(type)+"</p><p><b>تاريخ التسجيل:</b> "+esc(safeDate(u.created_at))+"</p><p class=\"muted\">معرّف الحساب: "+esc(u.id||u.user_id||"غير متاح")+"</p>";
+   "<h4>"+esc(name)+"</h4><p><b>نوع الحساب:</b> "+esc(type)+"</p>"+
+   (u.showroom_name?("<p><b>اسم المعرض:</b> "+esc(u.showroom_name)+"</p>"):"")+
+   (u.bio?("<p>"+esc(u.bio)+"</p>"):"")+
+   "<p><b>تاريخ التسجيل:</b> "+esc(safeDate(u.created_at))+"</p>";
   list.appendChild(d);
  });
 }
-function filterMembers(){const q=$("memberSearch").value.trim().toLowerCase();renderMembers(memberCache.filter(u=>JSON.stringify([u.full_name,u.name,u.username,u.showroom_name,u.account_type,u.user_type,u.id,u.user_id]).join(" ").toLowerCase().includes(q)));}
+function filterMembers(){const q=$("memberSearch").value.trim().toLowerCase();renderMembers(memberCache.filter(u=>JSON.stringify([u.full_name,u.showroom_name,u.account_type,u.id]).join(" ").toLowerCase().includes(q)));}
 async function loadPosts(){
  setMsg("postsMessage","جاري تحميل المنشورات...");$("postsList").innerHTML="";
  try{

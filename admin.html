@@ -92,11 +92,20 @@ function renderMembers(rows){
   const type=u.account_type||"غير محدد";
   const avatar=u.avatar_url||"";
   const d=document.createElement("div");d.className="item";
+  const userId=u.id||u.user_id||"";
   d.innerHTML=(avatar?'<img class="preview" style="width:72px;height:72px;object-fit:cover;border-radius:50%" src="'+esc(avatar)+'" alt="">':"")+
    "<h4>"+esc(name)+"</h4><p><b>نوع الحساب:</b> "+esc(type)+"</p>"+
    (u.showroom_name?("<p><b>اسم المعرض:</b> "+esc(u.showroom_name)+"</p>"):"")+
    (u.bio?("<p>"+esc(u.bio)+"</p>"):"")+
-   "<p><b>تاريخ التسجيل:</b> "+esc(safeDate(u.created_at))+"</p>";
+   "<p><b>تاريخ التسجيل:</b> "+esc(safeDate(u.created_at))+"</p>"+
+   '<div class="actions"><button class="btn red" data-delete-user '+(!userId||userId==="a6ec737d-7904-4323-a658-321e4d03cb3b"?"disabled":"")+'>حذف الحساب نهائياً</button></div>';
+  const deleteButton=d.querySelector("[data-delete-user]");
+  if(userId && userId!=="a6ec737d-7904-4323-a658-321e4d03cb3b") deleteButton.addEventListener("click",async()=>{
+   if(!confirm("تأكيد حذف حساب «"+name+"» نهائياً؟ سيتم حذف حساب تسجيل الدخول، وقد تُحذف بياناته المرتبطة حسب علاقات قاعدة البيانات. لا يمكن التراجع عن العملية."))return;
+   deleteButton.disabled=true;deleteButton.textContent="جاري الحذف...";
+   try{await DAMYATI_ADMIN.deleteUser(userId);alert("تم حذف الحساب بنجاح.");await loadMembers();}
+   catch(e){alert("تعذر حذف الحساب: "+e.message);deleteButton.disabled=false;deleteButton.textContent="حذف الحساب نهائياً";}
+  });
   list.appendChild(d);
  });
 }

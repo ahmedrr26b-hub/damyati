@@ -1,61 +1,1015 @@
-
-async function signupShowroom(){
-  const name = document.getElementById("showroomName").value.trim();
-  const owner = document.getElementById("showroomOwner").value.trim();
-  const email = document.getElementById("showroomEmail").value.trim();
-  const password = document.getElementById("showroomPassword").value;
-  const phone = document.getElementById("showroomPhone").value.trim();
-  const governorate = document.getElementById("showroomGovernorate").value;
-  const address = document.getElementById("showroomAddress").value.trim();
-  const activity = document.getElementById("showroomActivity").value;
-  const products = document.getElementById("showroomProducts").value.trim();
-
-  if(!name || !owner || !email || !password || !phone){
-    showAuthMessage("من فضلك أكمل البيانات المطلوبة.",true);
-    return;
-  }
-
-  setBusy("showroomSignupBtn",true,"جارٍ إنشاء الحساب...");
-
-  const {data,error} = await db.auth.signUp({
-    email,
-    password,
-    options:{
-      emailRedirectTo:location.origin+"/index.html",
-      data:{
-        full_name:owner,
-        showroom_name:name,
-        activity_type:activity,
-        phone,
-        governorate,
-        address,
-        products,
-        account_type:"showroom"
-      }
-    }
-  });
-
-  setBusy("showroomSignupBtn",false);
-
-  if(error){
-    showAuthMessage("تعذر إنشاء الحساب: "+error.message,true);
-    return;
-  }
-
-  if(!data.user){
-    showAuthMessage("لم يتم إنشاء الحساب، حاول مرة أخرى.",true);
-    return;
-  }
-
-  if(data.session){
-    currentUser=data.user;
-    updateAccountUI();
-    showAuthMessage("تم إنشاء حساب المعرض بنجاح. يمكنك استخدام دمياطي مباشرة.");
-    setTimeout(()=>{
-      closeAccountModal();
-      loadPosts();
-    },900);
-  }else{
-    showAuthMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع إلى دمياطي وسجّل الدخول.");
-  }
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">  
+<meta name="theme-color" content="#103b3e">  
+<title>دمياطي | منصة الأثاث والورش</title>  
+<link rel="preconnect" href="https://fonts.googleapis.com">  
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+<style>  
+:root{  
+  --petrol:#14494c;  
+  --petrol-dark:#0c2e30;  
+  --petrol-soft:#ebf3f2;  
+  --gold:#c59b5f;  
+  --gold-soft:#fbf6ee;  
+  --bg:#f5f6f8;  
+  --surface:#ffffff;  
+  --text:#1c2727;  
+  --muted:#6d7b7a;  
+  --line:#e5e8eb;  
+  --danger:#c93b32;  
+  --radius-xl:22px;  
+  --radius-lg:16px;  
+  --radius-md:12px;  
+  --shadow-sm:0 2px 10px rgba(12,46,48,.05);  
+  --shadow-md:0 10px 28px rgba(12,46,48,.08);  
+}  
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}  
+html{scroll-behavior:smooth}  
+body{  
+  margin:0;  
+  font-family:'Cairo',Tahoma,Arial,sans-serif;  
+  background:var(--bg);  
+  color:var(--text);  
+  padding-bottom:84px;  
+}  
+button,input,textarea,select{font:inherit}  
+button{cursor:pointer;transition:transform .15s ease,background .2s ease,box-shadow .2s ease}  
+button:active{transform:scale(.98)}  /* Header */
+header{
+position:sticky;top:0;z-index:30;
+background:rgba(255,255,255,.92);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+padding:10px 14px;
+display:flex;align-items:center;gap:10px;
+border-bottom:1px solid var(--line);
 }
+.brand-wrap{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-icon{
+width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));
+color:var(--gold);display:grid;place-items:center;
+font-weight:900;font-size:19px;box-shadow:0 4px 12px rgba(20,73,76,.22);
+}
+.logo{color:var(--petrol-dark);font-size:21px;font-weight:900;letter-spacing:-.3px}
+.search-box{
+flex:1;min-width:0;position:relative;display:flex;align-items:center;
+}
+.search{
+width:100%;border:1px solid transparent;background:#eef1f3;
+border-radius:999px;padding:9px 36px 9px 14px;
+outline:none;color:var(--text);font-size:14px;margin:0;
+transition:.2s;
+}
+.search:focus{background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft)}
+.search-icon{position:absolute;right:12px;color:var(--muted);font-size:15px;pointer-events:none}
+.icon-btn{
+width:40px;height:40px;border:1px solid var(--line);border-radius:12px;
+background:#fff;color:var(--petrol);font-size:18px;
+display:grid;place-items:center;flex-shrink:0;
+}
+.icon-btn:hover{background:var(--petrol-soft)}
+.account-btn{
+border:0;border-radius:12px;
+background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));
+color:#fff;padding:9px 14px;font-weight:700;font-size:13px;
+white-space:nowrap;box-shadow:0 4px 12px rgba(20,73,76,.18);
+}
+
+/* Container */
+.container{width:100%;max-width:740px;margin:16px auto;padding:0 14px}
+
+/* Modern Hero */
+.hero{
+position:relative;overflow:hidden;
+background:linear-gradient(135deg,#0b292b 0%,#154d50 55%,#1d6064 100%);
+color:#fff;border-radius:var(--radius-xl);
+padding:22px 20px;margin-bottom:16px;
+box-shadow:var(--shadow-md);
+}
+.hero::before{
+content:"";position:absolute;top:-40px;left:-40px;
+width:150px;height:150px;border-radius:50%;
+background:radial-gradient(circle,rgba(197,155,95,.28),transparent 70%);
+}
+.hero-tag{
+display:inline-flex;align-items:center;gap:6px;
+background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+color:#f5dfc0;padding:4px 12px;border-radius:999px;
+font-size:12px;font-weight:700;margin-bottom:10px;
+}
+.hero h1{margin:0 0 6px;font-size:22px;font-weight:900;line-height:1.35}
+.hero p{margin:0 0 14px;color:rgba(255,255,255,.85);font-size:14px;line-height:1.7}
+.hero-cta-row{display:flex;gap:8px;flex-wrap:wrap}
+.hero-btn{
+border:0;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;
+text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+}
+.hero-btn.gold{background:var(--gold);color:#142424}
+.hero-btn.glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2)}
+
+/* Quick Actions Grid */
+.quick-grid{
+display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+margin-bottom:16px;
+}
+.quick-item{
+background:var(--surface);border:1px solid var(--line);
+border-radius:var(--radius-lg);padding:12px 6px;
+text-align:center;text-decoration:none;color:var(--text);
+box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+align-items:center;gap:6px;font-size:12px;font-weight:700;
+}
+.quick-item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.quick-ico{
+width:40px;height:40px;border-radius:12px;
+background:var(--petrol-soft);color:var(--petrol);
+display:grid;place-items:center;font-size:19px;
+}
+.quick-item.highlight .quick-ico{background:var(--gold-soft);color:#9c7236}
+
+/* Card & Composer */
+.card{
+background:var(--surface);border:1px solid var(--line);
+border-radius:var(--radius-xl);padding:16px;margin-bottom:16px;
+box-shadow:var(--shadow-sm);
+}
+.composer-trigger{
+display:flex;align-items:center;gap:12px;width:100%;
+border:0;background:transparent;padding:0;text-align:right;
+}
+.avatar{
+width:44px;height:44px;border-radius:50%;object-fit:cover;
+background:var(--petrol-soft);border:2px solid var(--gold);flex-shrink:0;
+}
+.fake-input{
+flex:1;background:#f2f4f6;color:var(--muted);
+border-radius:999px;padding:11px 16px;font-size:14px;
+text-align:right;border:1px solid transparent;
+}
+.composer-trigger:hover .fake-input{background:#e9edf0}
+.composer-shortcuts{
+display:flex;gap:8px;margin-top:12px;padding-top:12px;
+border-top:1px solid var(--line);
+}
+.shortcut-chip{
+flex:1;border:0;background:#f7f8fa;color:var(--text);
+border-radius:10px;padding:8px;font-size:12px;font-weight:700;
+display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.shortcut-chip:hover{background:var(--petrol-soft);color:var(--petrol)}
+.composer-form{
+display:none;border-top:1px solid var(--line);
+padding-top:14px;margin-top:12px;
+}
+.composer-form.open{display:block}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+textarea,input,select{
+width:100%;padding:11px 13px;border:1px solid var(--line);
+border-radius:var(--radius-md);background:#fafbfc;color:var(--text);
+margin:0 0 10px;outline:none;font-size:14px;transition:.2s;
+}
+textarea:focus,input:focus,select:focus{
+background:#fff;border-color:var(--petrol);box-shadow:0 0 0 3px var(--petrol-soft);
+}
+textarea{min-height:92px;resize:vertical;line-height:1.65}
+.field-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:4px 0 6px}
+
+/* Buttons */
+.primary,.secondary,.danger{border:0;border-radius:var(--radius-md);padding:11px 16px;font-weight:700;font-size:14px}
+.primary{background:var(--petrol);color:#fff}
+.primary:hover{background:var(--petrol-dark)}
+.secondary{background:var(--petrol-soft);color:var(--petrol)}
+.danger{background:var(--danger);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+
+/* Feed Header & Filter Pills */
+.feed-header{
+display:flex;align-items:center;justify-content:space-between;
+margin:6px 0 10px;
+}
+.section-title{color:var(--petrol-dark);font-size:18px;font-weight:900;margin:0}
+.feed-tabs{
+display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;
+scrollbar-width:none;
+}
+.feed-tabs::-webkit-scrollbar{display:none}
+.feed-tab{
+white-space:nowrap;border:1px solid var(--line);background:#fff;
+color:var(--muted);border-radius:999px;padding:8px 16px;
+font-size:13px;font-weight:700;box-shadow:var(--shadow-sm);
+}
+.feed-tab.active{
+background:var(--petrol-dark);color:#fff;border-color:var(--petrol-dark);
+}
+
+/* Modern Post Card */
+.post{
+background:var(--surface);border:1px solid var(--line);
+border-radius:var(--radius-xl);padding:16px;margin-bottom:14px;
+box-shadow:var(--shadow-sm);
+}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:relative}
+.post-meta{min-width:0;flex:1}
+.post-name{font-weight:800;font-size:15px;color:var(--text);overflow-wrap:anywhere}
+.post-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.post-date{font-size:12px;color:var(--muted)}
+.type-pill{
+font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;
+background:var(--petrol-soft);color:var(--petrol);
+}
+.type-pill.sale{background:#e8f6ee;color:#1b7a43}
+.type-pill.request{background:#fff3e0;color:#b26200}
+.type-pill.reel{background:var(--gold-soft);color:#8f6426;border:1px solid #ebd5b3}
+
+.post-title{margin:4px 0 6px;font-size:16px;font-weight:800;color:var(--petrol-dark)}
+.post-text{font-size:14.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#2c3838}
+.price-tag{
+display:inline-flex;align-items:center;gap:6px;
+margin-top:10px;padding:6px 13px;border-radius:10px;
+background:var(--gold-soft);border:1px solid #ead4b2;
+color:#7c5319;font-weight:900;font-size:14px;
+}
+
+#preview,.post-images{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;margin:12px 0 4px;
+}
+.preview-item{position:relative}
+#preview img,.post-images img{
+width:100%;height:210px;object-fit:cover;
+border-radius:14px;border:1px solid var(--line);display:block;
+}
+.post-images.single-img{grid-template-columns:1fr}
+.post-images.single-img img{height:auto;max-height:380px}
+.preview-item button{
+position:absolute;top:8px;left:8px;width:28px;height:28px;
+border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:17px;
+}
+.post-video{
+width:100%;max-height:440px;border-radius:14px;
+background:#0a1415;margin:12px 0 4px;display:block;
+}
+
+.post-actions{
+display:flex;gap:8px;border-top:1px solid var(--line);
+padding-top:11px;margin-top:12px;
+}
+.post-actions button{
+flex:1;min-width:0;padding:9px 8px;font-size:13px;font-weight:700;
+border-radius:11px;background:#f4f6f8;color:var(--text);
+display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.post-actions button:hover{background:var(--petrol-soft);color:var(--petrol)}
+.post-actions button.liked{background:var(--petrol-soft);color:var(--petrol);font-weight:800}
+
+/* Post Menu */
+.post-menu-wrap{position:relative}
+.menu-trigger{
+width:34px;height:34px;border:0;background:transparent;
+color:var(--muted);font-size:22px;border-radius:50%;display:grid;place-items:center;
+}
+.menu-trigger:hover{background:#f2f4f6;color:var(--text)}
+.post-menu{
+display:none;position:absolute;top:38px;left:0;z-index:12;
+min-width:165px;background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:6px;box-shadow:var(--shadow-md);
+}
+.post-menu.open{display:block}
+.post-menu button{
+display:block;width:100%;text-align:right;padding:10px 12px;
+border:0;border-radius:9px;background:#fff;color:var(--text);font-size:13px;font-weight:700;
+}
+.post-menu button:hover{background:var(--petrol-soft)}
+
+#status{text-align:center;color:var(--muted);padding:20px 8px;font-size:14px}
+.empty-state{
+background:#fff;border:1px dashed #cfd6da;border-radius:var(--radius-xl);
+text-align:center;padding:30px 15px;color:var(--muted);font-size:14px;
+}
+
+/* Floating Modern Bottom Nav */
+.bottom-nav{
+position:fixed;bottom:10px;left:12px;right:12px;z-index:25;
+max-width:620px;margin:0 auto;
+display:flex;justify-content:space-around;align-items:center;
+background:rgba(255,255,255,.94);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+border:1px solid var(--line);
+border-radius:20px;
+box-shadow:0 8px 28px rgba(12,46,48,.12);
+padding:7px 6px;
+}
+.bottom-nav a{
+flex:1;color:var(--muted);text-decoration:none;text-align:center;
+font-size:11px;font-weight:700;padding:4px 2px;border-radius:12px;
+display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.bottom-nav a span{font-size:18px;line-height:1.1}
+.bottom-nav a.active,.bottom-nav a:hover{color:var(--petrol);background:var(--petrol-soft)}
+
+/* Modals */
+.modal-overlay{
+position:fixed;inset:0;z-index:50;display:none;
+align-items:flex-end;justify-content:center;
+background:rgba(10,24,25,.6);backdrop-filter:blur(3px);padding:12px;
+}
+@media(min-width:600px){.modal-overlay{align-items:center}}
+.modal-overlay.show{display:flex}
+.modal-box{
+width:100%;max-width:500px;max-height:88vh;overflow:auto;
+background:#fff;border-radius:22px;padding:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-head h3{color:var(--petrol-dark);margin:0;font-size:18px;font-weight:900}
+.close-modal{
+width:34px;height:34px;border:0;border-radius:50%;
+background:#f1f3f5;color:var(--text);font-size:21px;display:grid;place-items:center;
+}
+.modal-actions{display:flex;gap:9px;margin-top:12px}.modal-actions button{flex:1}
+.modal-note{color:var(--muted);font-size:13px;line-height:1.65}
+.auth-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.auth-type{
+border:1px solid var(--line);background:#f8f9fa;color:var(--text);
+border-radius:12px;padding:12px 8px;font-weight:700;font-size:13px;
+}
+.auth-type.active{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.auth-switch{display:flex;gap:6px;background:#f1f3f5;padding:4px;border-radius:12px;margin:12px 0}
+.auth-switch button{flex:1;padding:9px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:13px}
+.auth-switch button.active{background:#fff;color:var(--petrol-dark);box-shadow:var(--shadow-sm)}
+.auth-form{display:none}.auth-form.active{display:block}
+.auth-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:4px 0 5px}
+.auth-message{
+display:none;padding:11px 13px;border-radius:12px;
+background:var(--petrol-soft);color:var(--petrol-dark);
+font-size:13px;line-height:1.7;margin:10px 0;font-weight:600;
+}
+.auth-message.show{display:block}
+
+@media(max-width:480px){
+.logo{font-size:18px}
+.hero{padding:18px 16px}
+.hero h1{font-size:19px}
+.form-row-2{grid-template-columns:1fr}
+.account-btn{padding:8px 11px;font-size:12px}
+}
+</style>
+
+<link rel="manifest" href="/manifest.json">  
+<meta name="mobile-web-app-capable" content="yes">  
+<meta name="apple-mobile-web-app-capable" content="yes">  
+<meta name="apple-mobile-web-app-title" content="دمياطي">  
+<meta name="theme-color" content="#103b3e">  
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">  
+<link rel="apple-touch-icon" href="/icons/icon.svg">  </head>  
+<body>  <header>  
+  <a href="index.html" class="brand-wrap">  
+    <div class="brand-icon">د</div>  
+    <div class="logo">دمياطي</div>  
+  </a>  
+  <div class="search-box">  
+    <span class="search-icon">🔍</span>  
+    <input class="search" id="searchInput" placeholder="ابحث عن غرفة، ورشة، معرض...">  
+  </div>  
+  <button class="icon-btn" onclick="location.href='messages.html'" aria-label="الرسائل" title="الرسائل">💬</button>  
+  <button class="account-btn" id="accountHeaderBtn" onclick="openAccountModal()">دخول / حسابي</button>  
+</header>  <main class="container">  
+  <section class="hero">  
+    <span class="hero-tag">✦ سوق الأثاث والورش الأول في دمياط</span>  
+    <h1>أثاث دمياطي أصيل من الورشة والمعرض لبيتك</h1>  
+    <p>تصفح أحدث التصميمات والريلز، تواصل مباشرة مع الورش والمعارض، أو انشر طلبك وعروضك مجاناً.</p>  
+    <div class="hero-cta-row">  
+      <a href="reels.html" class="hero-btn gold">🎬 شاهد الريلز</a>  
+      <button type="button" class="hero-btn glass" onclick="openAccountModal('showroom','signup')">🏬 سجّل معرضك أو ورشتك</button>  
+    </div>  
+  </section>    <section class="quick-grid">  
+    <a href="#postsSection" class="quick-item">  
+      <div class="quick-ico">🛋️</div>  
+      <span>العروض</span>  
+    </a>  
+    <a href="reels.html" class="quick-item">  
+      <div class="quick-ico">🎬</div>  
+      <span>ريلز الأثاث</span>  
+    </a>  
+    <a href="messages.html" class="quick-item">  
+      <div class="quick-ico">💬</div>  
+      <span>الرسائل</span>  
+    </a>  
+    <a href="profile.html" class="quick-item highlight">  
+      <div class="quick-ico">👤</div>  
+      <span>ملفي</span>  
+    </a>  
+  </section>    <section class="card">  
+    <button type="button" class="composer-trigger" onclick="toggleComposer()">  
+      <img class="avatar" id="composerAvatar" src="https://placehold.co/100x100/ebf3f2/14494c?text=D" alt="الصورة الشخصية">  
+      <span class="fake-input">انشر عرض أثاث، طلب شراء، أو فيديو ريلز...</span>  
+    </button>  
+    <div class="composer-shortcuts">  
+      <button type="button" class="shortcut-chip" onclick="toggleComposer(true)">🖼️ صور منتج</button>  
+      <button type="button" class="shortcut-chip" onclick="toggleComposer(true)">🎬 فيديو ريلز</button>  
+      <button type="button" class="shortcut-chip" onclick="toggleComposer(true)">🏷️ عرض للبيع</button>  
+    </div>  <div class="composer-form" id="composerForm">  
+  <textarea id="description" placeholder="اكتب تفاصيل القطعة، الخشب، المقاسات، أو طلبك..."></textarea>  
+  <div class="form-row-2">  
+    <input id="title" placeholder="عنوان العرض (اختياري)">  
+    <input id="price" type="number" min="0" placeholder="السعر بالجنيه (اختياري)">  
+  </div>  
+  <select id="postType">  
+    <option value="عام">منشور عام</option>  
+    <option value="بيع">عرض منتج للبيع</option>  
+    <option value="طلب">طلب شراء</option>  
+    <option value="ريلز">ريلز / فيديو أثاث</option>  
+  </select>  
+  <label class="field-label" for="images">إضافة صور (يمكن اختيار أكثر من صورة)</label>  
+  <input id="images" type="file" accept="image/*" multiple>  
+  <label class="field-label" for="videoFile">إضافة فيديو / ريلز (بحد أقصى 15 ميجابايت)</label>  
+  <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime">  
+  <div id="videoPreviewWrap"></div>  
+  <div id="preview"></div>  
+  <div class="modal-actions">  
+    <button class="primary" id="publishBtn" onclick="createPost()">نشر الآن</button>  
+    <button class="secondary" type="button" onclick="toggleComposer(false)">إلغاء</button>  
+  </div>  
+</div>
+
+  </section>    <div class="feed-header" id="postsSection">  
+    <h2 class="section-title">أحدث المنشورات والعروض</h2>  
+  </div>  
+  <div class="feed-tabs" id="feedTabs">  
+    <button type="button" class="feed-tab active" data-filter="all">الكل</button>  
+    <button type="button" class="feed-tab" data-filter="ريلز">🎬 الريلز</button>  
+    <button type="button" class="feed-tab" data-filter="بيع">🏷️ عروض للبيع</button>  
+    <button type="button" class="feed-tab" data-filter="طلب">🔎 طلبات الشراء</button>  
+  </div>    <div id="status">جارٍ تحميل المنشورات...</div>  
+  <div id="posts"></div>  
+</main>  <nav class="bottom-nav">  
+  <a href="index.html" class="active"><span>🏠</span>الرئيسية</a>  
+  <a href="reels.html"><span>🎬</span>الريلز</a>  
+  <a href="messages.html"><span>💬</span>الرسائل</a>  
+  <a href="profile.html"><span>👤</span>حسابي</a>  
+</nav>  <!-- نافذة الحساب الموحدة -->  <div class="modal-overlay" id="accountModal" role="dialog" aria-modal="true">  
+  <div class="modal-box">  
+    <div class="modal-head">  
+      <h3>حسابك في دمياطي</h3>  
+      <button class="close-modal" type="button" onclick="closeAccountModal()">×</button>  
+    </div>  
+    <div id="authFormsArea">  
+      <p class="modal-note">اختر نوع الحساب للمتابعة</p>  
+      <div class="auth-types">  
+        <button type="button" class="auth-type active" id="customerTypeBtn" onclick="chooseAccountType('customer')">👤 عميل</button>  
+        <button type="button" class="auth-type" id="showroomTypeBtn" onclick="chooseAccountType('showroom')">🏬 معرض / مصنع / ورشة</button>  
+      </div>  
+      <div class="auth-switch">  
+        <button type="button" id="loginModeBtn" class="active" onclick="chooseAuthMode('login')">تسجيل الدخول</button>  
+        <button type="button" id="signupModeBtn" onclick="chooseAuthMode('signup')">حساب جديد</button>  
+      </div>  <div id="loginForm" class="auth-form active">  
+    <label class="auth-label">البريد الإلكتروني</label>  
+    <input id="loginEmail" type="email" autocomplete="email" placeholder="example@email.com">  
+    <label class="auth-label">كلمة المرور</label>  
+    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••">  
+    <button class="primary" id="loginBtn" type="button" style="width:100%" onclick="loginAccount()">دخول</button>  
+  </div>  
+
+  <div id="customerSignupForm" class="auth-form">  
+    <label class="auth-label">الاسم بالكامل</label><input id="customerName" autocomplete="name" placeholder="اسمك بالكامل">  
+    <label class="auth-label">رقم الهاتف</label><input id="customerPhone" type="tel" placeholder="01xxxxxxxxx">  
+    <label class="auth-label">البريد الإلكتروني</label><input id="customerEmail" type="email" autocomplete="email" placeholder="example@email.com">  
+    <label class="auth-label">كلمة المرور</label><input id="customerPassword" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل">  
+    <label class="auth-label">تأكيد كلمة المرور</label><input id="customerPasswordConfirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">  
+    <button class="primary" id="customerSignupBtn" type="button" style="width:100%" onclick="signupCustomer()">إنشاء حساب عميل</button>  
+  </div>  
+
+  <div id="showroomSignupForm" class="auth-form">  
+    <label class="auth-label">اسم المعرض أو المصنع أو الورشة</label><input id="showroomName" placeholder="الاسم التجاري">  
+    <label class="auth-label">اسم صاحب الحساب أو المسؤول</label><input id="showroomOwner" placeholder="الاسم بالكامل">  
+    <label class="auth-label">رقم الهاتف</label><input id="showroomPhone" type="tel" placeholder="01xxxxxxxxx">  
+    <label class="auth-label">نوع النشاط</label>  
+    <select id="showroomActivity"><option value="معرض">معرض أثاث</option><option value="مصنع">مصنع أثاث</option><option value="ورشة">ورشة أثاث</option></select>  
+    <label class="auth-label">المحافظة</label><input id="showroomGovernorate" placeholder="مثال: دمياط">  
+    <label class="auth-label">العنوان</label><input id="showroomAddress" placeholder="المدينة / المنطقة / الشارع">  
+    <label class="auth-label">أنواع المنتجات</label><textarea id="showroomProducts" placeholder="مثال: غرف نوم، سفرة، أنتريهات..."></textarea>  
+    <label class="auth-label">البريد الإلكتروني</label><input id="showroomEmail" type="email" autocomplete="email" placeholder="example@email.com">  
+    <label class="auth-label">كلمة المرور</label><input id="showroomPassword" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل">  
+    <label class="auth-label">تأكيد كلمة المرور</label><input id="showroomPasswordConfirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">  
+    <button class="primary" id="showroomSignupBtn" type="button" style="width:100%" onclick="signupShowroom()">إرسال طلب التسجيل</button>  
+    <p class="modal-note">سيتم إرسال بيانات المعرض أو الورشة للمراجعة بعد إنشاء الحساب.</p>  
+  </div>  
+</div>  
+
+<div id="signedInArea" style="display:none">  
+  <p id="signedInName" style="font-weight:800;color:var(--petrol-dark);margin-bottom:4px"></p>  
+  <p id="signedInRoleNote" class="modal-note" style="margin-top:0"></p>  
+  <button class="secondary" type="button" style="width:100%;margin-bottom:9px" onclick="location.href='profile.html'">الذهاب إلى حسابي</button>  
+  <button class="danger" type="button" style="width:100%" onclick="logoutAccount()">تسجيل الخروج</button>  
+</div>  
+<div id="authMessage" class="auth-message"></div>
+
+  </div>  
+</div>  <!-- نافذة تعديل المنشور -->  <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">  
+  <div class="modal-box">  
+    <div class="modal-head"><h3 id="editModalTitle">تعديل المنشور</h3><button class="close-modal" type="button" onclick="closeEditModal()">×</button></div>  
+    <label class="auth-label" for="editTitle">عنوان المنشور</label><input id="editTitle" placeholder="عنوان المنشور (اختياري)">  
+    <label class="auth-label" for="editDescription">محتوى المنشور</label><textarea id="editDescription" placeholder="اكتب محتوى المنشور"></textarea>  
+    <label class="auth-label" for="editPrice">السعر بالجنيه</label><input id="editPrice" type="number" min="0" placeholder="السعر (اختياري)">  
+    <label class="auth-label" for="editType">نوع المنشور</label>  
+    <select id="editType"><option value="عام">منشور عام</option><option value="بيع">عرض منتج للبيع</option><option value="طلب">طلب شراء</option><option value="ريلز">ريلز / فيديو أثاث</option></select>  
+    <div class="modal-actions"><button class="primary" id="saveEditBtn" type="button" onclick="saveEditPost()">حفظ التعديلات</button><button class="secondary" type="button" onclick="closeEditModal()">إلغاء</button></div>  
+  </div>  
+</div>  <!-- نافذة حذف المنشور -->  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">  
+  <div class="modal-box">  
+    <div class="modal-head"><h3 id="deleteModalTitle">تأكيد حذف المنشور</h3><button class="close-modal" type="button" onclick="closeDeleteModal()">×</button></div>  
+    <p class="modal-note">هل أنت متأكد أنك تريد حذف هذا المنشور؟ لا يمكن التراجع بعد الحذف.</p>  
+    <div class="modal-actions"><button class="danger" id="confirmDeleteBtn" type="button" onclick="confirmDeletePost()">نعم، احذف المنشور</button><button class="secondary" type="button" onclick="closeDeleteModal()">إلغاء</button></div>  
+  </div>  
+</div>  <script>  
+const SUPABASE_URL = "https://lytlefegtvcjgfvfbwnu.supabase.co";  
+const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";  
+const MAX_VIDEO_BYTES = 15 * 1024 * 1024;  
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);  
+  
+let currentUser = null;  
+let allPosts = [];  
+let activeFeedFilter = "all";  
+let selectedFiles = [];  
+let selectedVideoFile = null;  
+let previewImageUrls = [];  
+let previewVideoUrl = null;  
+let selectedAccountType = "customer";  
+let selectedAuthMode = "login";  
+let editingPostId = null;  
+let deletingPostId = null;  
+  
+function escapeHTML(value) {  
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));  
+}  
+function userDisplayName() {  
+  const m = currentUser?.user_metadata || {};  
+  return m.showroom_name || m.full_name || currentUser?.email || "عضو في دمياطي";  
+}  
+function showAuthMessage(message, isError=false) {  
+  const box=document.getElementById("authMessage");  
+  box.textContent=message;  
+  box.style.background=isError?"#fdecea":"var(--petrol-soft)";  
+  box.style.color=isError?"var(--danger)":"var(--petrol-dark)";  
+  box.classList.add("show");  
+}  
+function clearAuthMessage(){const box=document.getElementById("authMessage");box.textContent="";box.classList.remove("show");}  
+function openAccountModal(type, mode) {  
+  document.getElementById("accountModal").classList.add("show");  
+  clearAuthMessage();  
+  if(currentUser){  
+    const accType=currentUser.user_metadata?.account_type==="showroom"?"حساب معرض / ورشة / مصنع":"حساب عميل";  
+    document.getElementById("authFormsArea").style.display="none";  
+    document.getElementById("signedInArea").style.display="block";  
+    document.getElementById("signedInName").textContent="مرحباً، "+userDisplayName();  
+    document.getElementById("signedInRoleNote").textContent="نوع الحساب: "+accType;  
+  } else {  
+    document.getElementById("authFormsArea").style.display="block";  
+    document.getElementById("signedInArea").style.display="none";  
+    chooseAccountType(type || "customer");  
+    chooseAuthMode(mode || "login");  
+  }  
+}  
+function closeAccountModal(){document.getElementById("accountModal").classList.remove("show");}  
+function chooseAccountType(type) {  
+  selectedAccountType=type;  
+  document.getElementById("customerTypeBtn").classList.toggle("active",type==="customer");  
+  document.getElementById("showroomTypeBtn").classList.toggle("active",type==="showroom");  
+  updateAuthForms();  
+}  
+function chooseAuthMode(mode) {  
+  selectedAuthMode=mode;  
+  document.getElementById("loginModeBtn").classList.toggle("active",mode==="login");  
+  document.getElementById("signupModeBtn").classList.toggle("active",mode==="signup");  
+  updateAuthForms();  
+}  
+function updateAuthForms(){  
+  document.getElementById("loginForm").classList.toggle("active",selectedAuthMode==="login");  
+  document.getElementById("customerSignupForm").classList.toggle("active",selectedAuthMode==="signup"&&selectedAccountType==="customer");  
+  document.getElementById("showroomSignupForm").classList.toggle("active",selectedAuthMode==="signup"&&selectedAccountType==="showroom");  
+  clearAuthMessage();  
+}  
+function setBusy(id,busy,label){  
+  const b=document.getElementById(id);  
+  b.disabled=busy;  
+  if(busy){b.dataset.oldText=b.textContent;b.textContent=label;}  
+  else{b.textContent=b.dataset.oldText||b.textContent;}  
+}  
+async function loginAccount(){  
+  const email=document.getElementById("loginEmail").value.trim();  
+  const password=document.getElementById("loginPassword").value;  
+  if(!email||!password){showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور.",true);return;}  
+  setBusy("loginBtn",true,"جارٍ تسجيل الدخول...");  
+  const {data,error}=await db.auth.signInWithPassword({email,password});  
+  setBusy("loginBtn",false);  
+  if(error){showAuthMessage("تعذر تسجيل الدخول: "+error.message,true);return;}  
+  currentUser=data.user;  
+  let extraNote="";  
+  if(currentUser.user_metadata?.account_type==="showroom"){  
+    const {data:reqRow}=await db.from("showroom_requests").select("status").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1).maybeSingle();  
+    if(reqRow?.status==="pending")extraNote=" (طلب المعرض قيد المراجعة)";  
+    if(reqRow?.status==="rejected")extraNote=" (تم رفض طلب المعرض سابقاً)";  
+  }  
+  updateAccountUI();  
+  showAuthMessage("تم تسجيل الدخول بنجاح"+extraNote+".");  
+  setTimeout(()=>{closeAccountModal();loadPosts();},700);  
+}  
+function validatePassword(password,confirm){  
+  if(password.length<6)return "كلمة المرور يجب ألا تقل عن 6 أحرف.";  
+  if(password!==confirm)return "كلمتا المرور غير متطابقتين.";  
+  return "";  
+}  
+async function signupCustomer(){  
+  const name=document.getElementById("customerName").value.trim();  
+  const phone=document.getElementById("customerPhone").value.trim();  
+  const email=document.getElementById("customerEmail").value.trim();  
+  const password=document.getElementById("customerPassword").value;  
+  const confirm=document.getElementById("customerPasswordConfirm").value;  
+  const validation=validatePassword(password,confirm);  
+  if(!name||!email||!phone){showAuthMessage("أكمل الاسم ورقم الهاتف والبريد الإلكتروني.",true);return;}  
+  if(validation){showAuthMessage(validation,true);return;}  
+  setBusy("customerSignupBtn",true,"جارٍ إنشاء الحساب...");  
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone,account_type:"customer"}}});  
+  setBusy("customerSignupBtn",false);  
+  if(error){showAuthMessage("تعذر إنشاء الحساب: "+error.message,true);return;}  
+  if(data.session){  
+    currentUser=data.user;updateAccountUI();  
+    showAuthMessage("تم إنشاء حسابك وتسجيل دخولك بنجاح.");  
+    setTimeout(()=>{closeAccountModal();loadPosts();},900);  
+  }else{  
+    showAuthMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع إلى دمياطي وسجّل الدخول.");  
+  }  
+}  
+  
+async function signupShowroom(){  
+  const name=document.getElementById("showroomName").value.trim();  
+  const owner=document.getElementById("showroomOwner").value.trim();  
+  const phone=document.getElementById("showroomPhone").value.trim();  
+  const activity=document.getElementById("showroomActivity").value;  
+  const governorate=document.getElementById("showroomGovernorate").value.trim();  
+  const address=document.getElementById("showroomAddress").value.trim();  
+  const products=document.getElementById("showroomProducts").value.trim();  
+  const email=document.getElementById("showroomEmail").value.trim();  
+  const password=document.getElementById("showroomPassword").value;  
+  const confirm=document.getElementById("showroomPasswordConfirm").value;  
+  
+  const validation=validatePassword(password,confirm);  
+  
+  if(!name||!owner||!phone||!governorate||!address||!email){  
+    showAuthMessage("أكمل البيانات الأساسية للمعرض.",true);  
+    return;  
+  }  
+  
+  if(validation){  
+    showAuthMessage(validation,true);  
+    return;  
+  }  
+  
+  setBusy("showroomSignupBtn",true,"جارٍ إرسال الطلب...");  
+  
+  const {data,error}=await db.auth.signUp({  
+    email,  
+    password,  
+    options:{  
+      emailRedirectTo:location.origin+"/index.html",  
+      data:{  
+        full_name:owner,  
+        showroom_name:name,  
+        activity_type:activity,  
+        phone,  
+        governorate,  
+        account_type:"showroom"  
+      }  
+    }  
+  });  
+  
+  if(error){  
+    setBusy("showroomSignupBtn",false);  
+    showAuthMessage("تعذر إنشاء الحساب: "+error.message,true);  
+    return;  
+  }  
+  
+  if(!data.user){  
+    setBusy("showroomSignupBtn",false);  
+    showAuthMessage("تم استلام التسجيل، لكن لم يرجع النظام بيانات الحساب.",true);  
+    return;  
+  }  
+  
+  const furnitureSummary=activity+(products?" - "+products:"");  
+  const {error:requestError}=await db.from("showroom_requests").insert({  
+    user_id:data.user.id,  
+    owner_name:name+" ("+owner+")",  
+    phone:phone,  
+    governorate:governorate,  
+    address:address,  
+    furniture_type:furnitureSummary,  
+    status:"pending"  
+  });  
+  
+  setBusy("showroomSignupBtn",false);  
+  
+  if(requestError){  
+    showAuthMessage("تم إنشاء حساب الدخول، لكن تعذر حفظ طلب المعرض: "+requestError.message+" . لا تعِد التسجيل بنفس البريد.",true);  
+    return;  
+  }  
+  
+  if(data.session){  
+    currentUser=data.user;  
+    updateAccountUI();  
+    showAuthMessage("تم إنشاء الحساب وإرسال طلب المعرض للمراجعة.");  
+  }else{  
+    showAuthMessage("تم إنشاء الحساب وإرسال طلب المعرض. افتح بريدك واضغط رابط التأكيد، ثم سجّل الدخول.");  
+  }  
+}  
+  
+async function logoutAccount(){  
+  const {error}=await db.auth.signOut();  
+  if(error){showAuthMessage("تعذر تسجيل الخروج: "+error.message,true);return;}  
+  currentUser=null;updateAccountUI();closeAccountModal();await loadPosts();  
+}  
+function updateAccountUI(){  
+  const btn=document.getElementById("accountHeaderBtn");  
+  btn.textContent=currentUser?"حسابي":"دخول";  
+  const avatar=currentUser?.user_metadata?.avatar_url;  
+  document.getElementById("composerAvatar").src=avatar||"https://placehold.co/100x100/ebf3f2/14494c?text=D";  
+}  
+  
+function clearImagePreviewUrls(){  
+  previewImageUrls.forEach(u=>URL.revokeObjectURL(u));  
+  previewImageUrls=[];  
+}  
+function clearVideoPreviewUrl(){  
+  if(previewVideoUrl){URL.revokeObjectURL(previewVideoUrl);previewVideoUrl=null;}  
+  document.getElementById("videoPreviewWrap").innerHTML="";  
+}  
+  
+document.getElementById("images").addEventListener("change",event=>{  
+  selectedFiles=Array.from(event.target.files||[]);  
+  showPreview();  
+});  
+document.getElementById("videoFile").addEventListener("change",event=>{  
+  const file=event.target.files?.[0]||null;  
+  clearVideoPreviewUrl();  
+  if(!file){selectedVideoFile=null;return;}  
+  if(!file.type.startsWith("video/")){  
+    alert("اختر ملف فيديو صحيح (MP4 أو WebM).");  
+    event.target.value="";selectedVideoFile=null;return;  
+  }  
+  if(file.size>MAX_VIDEO_BYTES){  
+    alert("حجم الفيديو أكبر من 15 ميجابايت. اختر فيديو أقصر أو أقل حجماً لتوفير مساحة التخزين.");  
+    event.target.value="";selectedVideoFile=null;return;  
+  }  
+  selectedVideoFile=file;  
+  previewVideoUrl=URL.createObjectURL(file);  
+  document.getElementById("videoPreviewWrap").innerHTML=`<video class="post-video" src="${previewVideoUrl}" controls playsinline></video><button type="button" class="secondary" style="margin-bottom:10px" onclick="removeVideoPreview()">إزالة الفيديو</button>`;  
+});  
+function removeVideoPreview(){  
+  selectedVideoFile=null;  
+  document.getElementById("videoFile").value="";  
+  clearVideoPreviewUrl();  
+}  
+function showPreview(){  
+  clearImagePreviewUrls();  
+  const box=document.getElementById("preview");box.innerHTML="";  
+  selectedFiles.forEach((file,index)=>{  
+    const url=URL.createObjectURL(file);  
+    previewImageUrls.push(url);  
+    const item=document.createElement("div");item.className="preview-item";  
+    item.innerHTML=`<img src="${url}" alt="معاينة الصورة"><button type="button" aria-label="حذف الصورة" onclick="removePreview(${index})">×</button>`;  
+    box.appendChild(item);  
+  });  
+}  
+function removePreview(index){  
+  selectedFiles.splice(index,1);const input=document.getElementById("images");const transfer=new DataTransfer();  
+  selectedFiles.forEach(file=>transfer.items.add(file));input.files=transfer.files;showPreview();  
+}  
+function toggleComposer(forceOpen){  
+  if(!currentUser){openAccountModal("customer","login");showAuthMessage("سجّل دخولك أولاً حتى تستطيع النشر.");return;}  
+  const form=document.getElementById("composerForm");  
+  const open=typeof forceOpen==="boolean"?forceOpen:!form.classList.contains("open");  
+  form.classList.toggle("open",open);if(open)document.getElementById("description").focus();  
+}  
+async function startPage(){  
+  try {  
+    const { data, error } = await db.auth.getSession();  
+    if (error) console.warn(error.message);  
+    currentUser = data?.session?.user || null;  
+  } catch(error) {  
+    console.warn("تعذر التحقق من تسجيل الدخول", error);  
+  }  
+  updateAccountUI();  
+  await loadPosts();  
+}  
+  
+db.auth.onAuthStateChange((_event, session) => {  
+  currentUser = session?.user || null;  
+  updateAccountUI();  
+});  
+  
+function badgeForPost(type, isReel) {  
+  if (isReel) return `<span class="type-pill reel">🎬 ريلز</span>`;  
+  if (type === "بيع") return `<span class="type-pill sale">للبيع</span>`;  
+  if (type === "طلب") return `<span class="type-pill request">طلب شراء</span>`;  
+  return `<span class="type-pill">عام</span>`;  
+}  
+  
+async function loadPosts(){  
+  const status=document.getElementById("status"),area=document.getElementById("posts");  
+  status.textContent="جارٍ تحميل المنشورات...";area.innerHTML="";  
+  const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(60);  
+  if(error){status.textContent="تعذر تحميل المنشورات: "+error.message;return;}  
+  allPosts=data||[];  
+  if(!allPosts.length){status.textContent="لسه مفيش منشورات. كن أول من ينشر في دمياطي.";return;}  
+  const ids=allPosts.map(p=>p.id);  
+  const {data:imageRows,error:imageError}=await db.from("post_images").select("post_id,image_url").in("post_id",ids);  
+  const imagesMap={};if(!imageError)(imageRows||[]).forEach(row=>{(imagesMap[row.post_id]||=[]).push(row.image_url);});  
+  const {data:likesRows}=await db.from("post_likes").select("post_id,user_id").in("post_id",ids);  
+  const likesMap={},likedByMe={};  
+  (likesRows||[]).forEach(row=>{likesMap[row.post_id]=(likesMap[row.post_id]||0)+1;if(currentUser&&row.user_id===currentUser.id)likedByMe[row.post_id]=true;});  
+  status.textContent="";  
+  allPosts.forEach(post=>{  
+    let urls=imagesMap[post.id]||[];if(!urls.length&&post.image_url)urls=[post.image_url];  
+    const videoSrc=post.video_url||(post.post_type==="ريلز"?post.media_url:null)||null;  
+    const isReel=post.post_type==="ريلز"||Boolean(videoSrc);  
+    const owner=currentUser&&currentUser.id===post.user_id;  
+    const pics=urls.map(url=>`<img src="${escapeHTML(url)}" alt="صورة المنشور" loading="lazy">`).join("");  
+    const gridClass=urls.length===1?"post-images single-img":"post-images";  
+    const date=post.created_at?new Date(post.created_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";  
+    const isLiked=Boolean(likedByMe[post.id]);  
+    const article=document.createElement("article");article.className="post";  
+    article.dataset.type=isReel?"ريلز":(post.post_type||"عام");  
+    article.dataset.search=`${post.title||""} ${post.description||""} ${post.user_name||""} ${post.post_type||""}`.toLowerCase();  
+    article.innerHTML=`  
+      <div class="post-head">  
+        <img class="avatar" src="${escapeHTML(post.user_avatar||"https://placehold.co/100x100/ebf3f2/14494c?text=D")}" alt="">  
+        <div class="post-meta">  
+          <div class="post-name">${escapeHTML(post.user_name||"عضو في دمياطي")}</div>  
+          <div class="post-sub">  
+            <span class="post-date">${escapeHTML(date)}</span>  
+            ${badgeForPost(post.post_type,isReel)}  
+          </div>  
+        </div>  
+        ${owner?`<div class="post-menu-wrap"><button class="menu-trigger" type="button" aria-label="خيارات المنشور" onclick="togglePostMenu(${Number(post.id)})">⋮</button><div class="post-menu" id="menu-${Number(post.id)}"><button type="button" onclick="openEditModal(${Number(post.id)})">✏️ تعديل المنشور</button><button type="button" onclick="deletePost(${Number(post.id)})">🗑️ حذف المنشور</button></div></div>`:""}  
+      </div>  
+      ${post.title?`<div class="post-title">${escapeHTML(post.title)}</div>`:""}  
+      <div class="post-text">${escapeHTML(post.description)}</div>  
+      ${post.price!==null&&post.price!==""?`<div class="price-tag">💰 ${escapeHTML(Number(post.price).toLocaleString("ar-EG"))} جنيه</div>`:""}  
+      ${videoSrc?`<video class="post-video" src="${escapeHTML(videoSrc)}" controls playsinline preload="metadata"></video>`:""}  
+      ${pics?`<div class="${gridClass}">${pics}</div>`:""}  
+      <div class="post-actions">  
+        <button class="${isLiked?"liked":""}" onclick="toggleLike(${Number(post.id)})">${isLiked?"❤️ أعجبني":"🤍 إعجاب"} (${likesMap[post.id]||0})</button>  
+        <button onclick="sendMessage('${escapeHTML(post.user_id||"")}')">💬 مراسلة</button>  
+      </div>`;  
+    area.appendChild(article);  
+  });  
+  applyFilters();  
+}  
+async function createPost(){  
+  if(!currentUser){openAccountModal("customer","login");showAuthMessage("سجّل دخولك أولاً حتى تستطيع النشر.");return;}  
+  const description=document.getElementById("description").value.trim(),title=document.getElementById("title").value.trim(),priceText=document.getElementById("price").value.trim();  
+  let postType=document.getElementById("postType").value;  
+  if(!description&&!selectedVideoFile&&!selectedFiles.length){alert("اكتب محتوى المنشور أو اختر صورة أو فيديو.");return;}  
+  if(priceText&&(!Number.isFinite(Number(priceText))||Number(priceText)<0)){alert("اكتب سعرًا صحيحًا.");return;}  
+  if(selectedVideoFile&&postType==="عام")postType="ريلز";  
+  const button=document.getElementById("publishBtn");button.disabled=true;button.textContent="جارٍ النشر...";  
+  try{  
+    const uploaded=[];  
+    for(let i=0;i<selectedFiles.length;i++){  
+      const file=selectedFiles[i];if(!file.type.startsWith("image/"))throw new Error("اختر ملفات صور فقط.");  
+      const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=`${currentUser.id}/${Date.now()}_${i}.${ext}`;  
+      const {error:upError}=await db.storage.from("post-images").upload(path,file);if(upError)throw upError;  
+      const {data:publicData}=db.storage.from("post-images").getPublicUrl(path);uploaded.push(publicData.publicUrl);  
+    }  
+    let videoUrl=null;  
+    if(selectedVideoFile){  
+      const vExt=(selectedVideoFile.name.split(".").pop()||"mp4").replace(/[^a-zA-Z0-9]/g,"");  
+      const vPath=`${currentUser.id}/${Date.now()}_reel.${vExt}`;  
+      const {error:vUpErr}=await db.storage.from("reels").upload(vPath,selectedVideoFile);  
+      if(vUpErr)throw new Error("تعذر رفع الفيديو (تأكد من وجود مجلد reels في Supabase Storage وصلاحياته): "+vUpErr.message);  
+      const {data:vPub}=db.storage.from("reels").getPublicUrl(vPath);  
+      videoUrl=vPub.publicUrl;  
+    }  
+    const meta=currentUser.user_metadata||{};  
+    const payload={  
+      user_id:currentUser.id,  
+      title:title||null,  
+      description:description||(videoUrl?"فيديو ريلز من دمياطي":""),  
+      price:priceText?Number(priceText):null,  
+      post_type:postType,  
+      image_url:uploaded[0]||null,  
+      user_name:userDisplayName(),  
+      user_avatar:meta.avatar_url||null  
+    };  
+    if(videoUrl)payload.video_url=videoUrl;  
+    let {data:newPost,error:postError}=await db.from("posts").insert(payload).select().single();  
+    if(postError && videoUrl && /video_url/i.test(postError.message||"")){  
+      delete payload.video_url;  
+      payload.media_url=videoUrl;  
+      const retry=await db.from("posts").insert(payload).select().single();  
+      newPost=retry.data;postError=retry.error;  
+    }  
+    if(postError)throw postError;  
+    if(uploaded.length){const rows=uploaded.map(url=>({post_id:newPost.id,image_url:url}));const {error:rowsError}=await db.from("post_images").insert(rows);if(rowsError)alert("تم نشر المنشور، لكن تعذر حفظ قائمة الصور الإضافية: "+rowsError.message);}  
+    document.getElementById("description").value="";document.getElementById("title").value="";document.getElementById("price").value="";document.getElementById("images").value="";selectedFiles=[];showPreview();removeVideoPreview();toggleComposer(false);await loadPosts();  
+  }catch(err){alert("لم يتم النشر: "+(err.message||"حدث خطأ غير معروف"));}  
+  finally{button.disabled=false;button.textContent="نشر الآن";}  
+}  
+async function toggleLike(postId){  
+  if(!currentUser){openAccountModal("customer","login");showAuthMessage("سجّل دخولك أولاً للإعجاب بالمنشورات.");return;}  
+  const {data:existing,error:findError}=await db.from("post_likes").select("post_id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();  
+  if(findError){alert("تعذر التحقق من الإعجاب: "+findError.message);return;}  
+  let result;if(existing)result=await db.from("post_likes").delete().eq("post_id",postId).eq("user_id",currentUser.id);  
+  else result=await db.from("post_likes").insert({post_id:postId,user_id:currentUser.id});  
+  if(result.error)alert("تعذر تسجيل الإعجاب: "+result.error.message);else await loadPosts();  
+}  
+function sendMessage(userId){  
+  if(!currentUser){openAccountModal("customer","login");showAuthMessage("سجّل دخولك أولاً لإرسال رسالة.");return;}  
+  if(!userId||userId===currentUser.id){alert("لا يمكنك مراسلة حسابك من هذا المنشور.");return;}  
+  location.href="messages.html?to="+encodeURIComponent(userId);  
+}  
+function togglePostMenu(id){  
+  const target=document.getElementById("menu-"+id);document.querySelectorAll(".post-menu.open").forEach(menu=>{if(menu!==target)menu.classList.remove("open");});  
+  if(target)target.classList.toggle("open");  
+}  
+document.addEventListener("click",event=>{  
+  if(!event.target.closest(".post-menu-wrap")){  
+    document.querySelectorAll(".post-menu.open").forEach(menu=>menu.classList.remove("open"));  
+  }  
+});  
+function openEditModal(id){  
+  const post=allPosts.find(p=>Number(p.id)===Number(id));  
+  if(!post||!currentUser||post.user_id!==currentUser.id){alert("لا يمكنك تعديل هذا المنشور.");return;}  
+  editingPostId=post.id;document.getElementById("editTitle").value=post.title||"";document.getElementById("editDescription").value=post.description||"";document.getElementById("editPrice").value=post.price??"";document.getElementById("editType").value=post.post_type||"عام";document.getElementById("editModal").classList.add("show");  
+}  
+function closeEditModal(){document.getElementById("editModal").classList.remove("show");editingPostId=null;}  
+async function saveEditPost(){  
+  if(editingPostId===null||!currentUser)return;  
+  const title=document.getElementById("editTitle").value.trim(),description=document.getElementById("editDescription").value.trim(),priceText=document.getElementById("editPrice").value.trim(),postType=document.getElementById("editType").value;  
+  if(!description){alert("اكتب محتوى المنشور أولاً.");return;}  
+  if(priceText&&(!Number.isFinite(Number(priceText))||Number(priceText)<0)){alert("اكتب سعرًا صحيحًا.");return;}  
+  const button=document.getElementById("saveEditBtn");button.disabled=true;button.textContent="جارٍ الحفظ...";  
+  const {error}=await db.from("posts").update({title:title||null,description,price:priceText?Number(priceText):null,post_type:postType}).eq("id",editingPostId).eq("user_id",currentUser.id);  
+  button.disabled=false;button.textContent="حفظ التعديلات";  
+  if(error){alert("تعذر تعديل المنشور: "+error.message);return;}closeEditModal();await loadPosts();  
+}  
+function deletePost(id){  
+  const post=allPosts.find(p=>Number(p.id)===Number(id));  
+  if(!post||!currentUser||post.user_id!==currentUser.id){alert("لا يمكنك حذف هذا المنشور.");return;}  
+  deletingPostId=post.id;document.getElementById("deleteModal").classList.add("show");  
+}  
+function closeDeleteModal(){document.getElementById("deleteModal").classList.remove("show");deletingPostId=null;}  
+async function confirmDeletePost(){  
+  if(deletingPostId===null||!currentUser)return;  
+  const button=document.getElementById("confirmDeleteBtn");button.disabled=true;button.textContent="جارٍ الحذف...";  
+  const {error}=await db.from("posts").delete().eq("id",deletingPostId).eq("user_id",currentUser.id);  
+  button.disabled=false;button.textContent="نعم، احذف المنشور";  
+  if(error){alert("تعذر حذف المنشور: "+error.message);return;}closeDeleteModal();await loadPosts();  
+}  
+function applyFilters(){  
+  const term=document.getElementById("searchInput").value.trim().toLowerCase();  
+  let visible=0;  
+  document.querySelectorAll("#posts .post").forEach(card=>{  
+    const matchSearch=!term||card.dataset.search.includes(term);  
+    const matchTab=activeFeedFilter==="all"||card.dataset.type===activeFeedFilter;  
+    const show=matchSearch&&matchTab;  
+    card.style.display=show?"":"none";  
+    if(show)visible++;  
+  });  
+  let empty=document.getElementById("searchEmpty");  
+  if(!empty){empty=document.createElement("div");empty.id="searchEmpty";empty.className="empty-state";document.getElementById("posts").appendChild(empty);}  
+  const hasFilter=Boolean(term)||activeFeedFilter!=="all";  
+  empty.textContent=hasFilter&&visible===0?"لا توجد منشورات مطابقة للتصفية الحالية.":"";  
+  empty.style.display=hasFilter&&visible===0?"block":"none";  
+}  
+document.getElementById("searchInput").addEventListener("input",applyFilters);  
+document.getElementById("feedTabs").addEventListener("click",event=>{  
+  const tab=event.target.closest(".feed-tab");  
+  if(!tab)return;  
+  activeFeedFilter=tab.dataset.filter;  
+  document.querySelectorAll(".feed-tab").forEach(btn=>btn.classList.toggle("active",btn===tab));  
+  applyFilters();  
+});  
+["accountModal","editModal","deleteModal"].forEach(id=>{  
+  document.getElementById(id).addEventListener("click",event=>{  
+    if(event.target.id!==id)return;  
+    if(id==="accountModal")closeAccountModal();  
+    if(id==="editModal")closeEditModal();  
+    if(id==="deleteModal")closeDeleteModal();  
+  });  
+});  
+startPage();  
+</script>  <script>  
+if ("serviceWorker" in navigator) {  
+  window.addEventListener("load", () => {  
+    navigator.serviceWorker.register("/service-worker.js")  
+      .catch(error => console.error("Service Worker:", error));  
+  });  
+}  
+</script>  </body>  
+</html>  

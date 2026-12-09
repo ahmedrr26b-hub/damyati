@@ -363,6 +363,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .account-btn{padding:8px 11px;font-size:12px}
 }
 </style>
+
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دمياطي">
+<meta name="theme-color" content="#103b3e">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon.svg">
+
 </head>
 <body>
 
@@ -1028,6 +1037,16 @@ document.getElementById("feedTabs").addEventListener("click",event=>{
 });
 startPage();
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
+
 </body>
 </html>
  

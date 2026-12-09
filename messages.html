@@ -31,7 +31,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity
 .chat-mini-av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--petrol-soft);color:var(--petrol-dark);border:1px solid var(--gold);display:grid;place-items:center;font-weight:900;font-size:15px;flex-shrink:0}
 .chat-mini-txt{flex:1;min-width:0}.chat-mini-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .chat-mini-name{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-mini-time{font-size:10.5px;color:var(--muted);flex-shrink:0}
-.chat-mini-last{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.chat-mini-last{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.unread-badge{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--gold);color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-right:6px}.read-mark{color:#8fd4d0;font-weight:900;margin-right:5px}
 .chat-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(12,46,48,.07)}
 .messages-area{min-height:340px;max-height:56vh;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background-color:var(--bg);background-image:radial-gradient(rgba(20,73,76,.06) 1px,transparent 0);background-size:18px 18px}
 .empty-bubble{margin:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:center;max-width:320px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
@@ -106,6 +106,18 @@ const contactsMeta=new Map();
 
 function getContactInfo(id){
   return contactsMeta.get(id)||{name:"عضو ("+String(id||"").slice(0,6)+")",avatar:DEFAULT_AVATAR};
+}
+async function markCurrentThreadRead(){
+  if(!user||!db||!partnerId||partnerId===user.id)return;
+  const hasUnread=messages.some(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at);
+  if(!hasUnread)return;
+  try{
+    const {error}=await db.rpc("mark_messages_read",{p_sender_id:partnerId});
+    if(error)throw error;
+    const now=new Date().toISOString();
+    messages=messages.map(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at?{...m,read_at:now}:m);
+    renderChatsList();renderStream();
+  }catch(err){console.error("mark_messages_read:",err);}
 }
 function chooseName(row){
   const keys=["showroom_name","full_name","display_name","user_name","name","store_name","business_name","username"];
@@ -191,8 +203,12 @@ function renderChatsList(){
     const nm=document.createElement("div");nm.className="chat-mini-name";nm.textContent=contact.name;
     const tm=document.createElement("div");tm.className="chat-mini-time";tm.textContent=formatClock(meta.lastTime);
     const pv=document.createElement("div");pv.className="chat-mini-last";pv.textContent=meta.lastText;
+    const unread=messages.filter(m=>m.sender_id===pid&&m.receiver_id===user.id&&!m.read_at).length;
+    if(unread){const badge=document.createElement("span");badge.className="unread-badge";badge.textContent=unread>99?"99+":String(unread);tm.appendChild(badge);}
+    const lastMessage=messages.filter(m=>(m.sender_id===user.id&&m.receiver_id===pid)||(m.sender_id===pid&&m.receiver_id===user.id)).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
+    if(lastMessage&&lastMessage.sender_id===user.id){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=lastMessage.read_at?"✓✓":"✓";pv.textContent="";pv.append(document.createTextNode(meta.lastText),mark);}
     top.append(nm,tm);txt.append(top,pv);row.append(av,txt);
-    row.addEventListener("click",()=>{partnerId=pid;document.getElementById("receiverIdInput").value=pid;hideErr();updatePeer();});
+    row.addEventListener("click",async()=>{partnerId=pid;document.getElementById("receiverIdInput").value=pid;hideErr();updatePeer();await markCurrentThreadRead();});
     list.appendChild(row);
   });
 }
@@ -203,7 +219,7 @@ function renderStream(){
   const threadMsgs=messages.filter(m=>(m.sender_id===user.id&&m.receiver_id===partnerId)||(m.sender_id===partnerId&&m.receiver_id===user.id));
   if(!threadMsgs.length){const contact=getContactInfo(partnerId);box.innerHTML="";const empty=document.createElement("div");empty.className="empty-bubble";const title=document.createElement("div");title.className="empty-title";title.textContent="محادثة خاصة مع "+contact.name;const desc=document.createElement("div");desc.className="empty-desc";desc.textContent="لا توجد رسائل بعد في هذه المحادثة. ابدأ الرسالة الأولى أو اختر استيكر من 😊";empty.append(title,desc);box.appendChild(empty);return;}
   box.innerHTML="";
-  threadMsgs.forEach(m=>{const mine=m.sender_id===user.id,row=document.createElement("div");row.className="m-row "+(mine?"me":"other");const bubble=document.createElement("div");bubble.className="m-bubble"+(STICKERS.includes(m.content)?" m-sticker":"");bubble.textContent=m.content||"";const time=document.createElement("div");time.className="m-time";time.textContent=formatClock(m.created_at);row.append(bubble,time);box.appendChild(row);});
+  threadMsgs.forEach(m=>{const mine=m.sender_id===user.id,row=document.createElement("div");row.className="m-row "+(mine?"me":"other");const bubble=document.createElement("div");bubble.className="m-bubble"+(STICKERS.includes(m.content)?" m-sticker":"");bubble.textContent=m.content||"";const time=document.createElement("div");time.className="m-time";time.textContent=formatClock(m.created_at);if(mine){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=m.read_at?" ✓✓":" ✓";mark.title=m.read_at?"تمت القراءة":"تم الإرسال";time.appendChild(mark);}row.append(bubble,time);box.appendChild(row);});
   box.scrollTop=box.scrollHeight;
 }
 async function fetchMessages(){
@@ -214,6 +230,7 @@ async function fetchMessages(){
   const ids=messages.flatMap(m=>[m.sender_id,m.receiver_id]).filter(id=>id&&id!==user.id);
   await enrichContactsFromProfiles(ids);
   updatePeer();
+  await markCurrentThreadRead();
 }
 async function sendPayload(rawText){
   if(!user||!db){showErr("سجّل دخولك أولاً لإرسال الرسائل.");return;}
@@ -241,6 +258,8 @@ async function startChat(){
   }catch(err){document.getElementById("peerSub").textContent="تنبيه اتصال";renderStream();showErr("ملاحظة: "+(err.message||"تعذر الاتصال بقاعدة البيانات"));}
 }
 startChat();
+// تحديث المحادثات دوريًا لإظهار الرسائل الجديدة وحالة القراءة دون إعادة تحميل الصفحة.
+setInterval(()=>{if(user&&db)fetchMessages();},7000);
 </script>
 </body>
 </html>

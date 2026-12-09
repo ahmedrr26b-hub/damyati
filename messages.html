@@ -133,22 +133,26 @@ async function loadKnownContacts(){
   }catch(_){}
 }
 async function enrichContactsFromProfiles(ids){
-  const unique=[...new Set(ids.filter(Boolean))].filter(id=>!contactsMeta.has(id)||/^عضو \(/.test(contactsMeta.get(id).name));
-  if(!unique.length)return;
-  // قراءة صفوف profiles إن كانت سياسة القراءة تسمح بذلك. لا يتم توسيع صلاحيات قاعدة البيانات هنا.
+  const unique=[...new Set((ids||[]).filter(Boolean))];
+  if(!unique.length||!db)return;
+  // الاسم والصورة محفوظان في بيانات Auth وليس في جدول profiles.
   try{
-    const {data,error}=await db.from("profiles").select("*").in("id",unique);
-    if(!error)(data||[]).forEach(row=>saveContact(row.id,row));
-  }catch(_){}
-  // بعض المشاريع تستخدم user_id بدلاً من id في جدول profiles.
-  const still=unique.filter(id=>/^عضو \(/.test(getContactInfo(id).name));
-  if(still.length){
-    try{
-      const {data,error}=await db.from("profiles").select("*").in("user_id",still);
-      if(!error)(data||[]).forEach(row=>saveContact(row.user_id,row));
-    }catch(_){}
+    const {data,error}=await db.functions.invoke("get-chat-contacts",{body:{user_ids:unique}});
+    if(error)throw error;
+    const rows=Array.isArray(data?.contacts)?data.contacts:[];
+    rows.forEach(row=>{
+      if(!row?.id)return;
+      const name=String(row.name||row.full_name||row.showroom_name||row.display_name||"").trim();
+      const avatar=String(row.avatar_url||row.avatar||"").trim();
+      const old=getContactInfo(row.id);
+      contactsMeta.set(row.id,{name:name||old.name,avatar:avatar||old.avatar});
+    });
+  }catch(err){
+    console.error("get-chat-contacts:",err);
+    showErr("تعذر جلب أسماء الأعضاء. تأكد من نشر وظيفة get-chat-contacts في Supabase.");
   }
 }
+
 function buildTray(){
   const sBox=document.getElementById("stickerGrid"),eBox=document.getElementById("emojiGrid");sBox.innerHTML="";
   STICKERS.forEach(st=>{const b=document.createElement("button");b.type="button";b.className="sticker-btn";b.textContent=st;b.addEventListener("click",()=>sendPayload(st));sBox.appendChild(b);});

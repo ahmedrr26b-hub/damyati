@@ -1,240 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103b3e">
-<title>دمياطي | لوحة الإدارة</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="admin-connection.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#0c2e30"><title>الرسائل | دمياطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--dark:#103b3e;--petrol:#174f52;--gold:#c5a467;--cream:#faf7f1;--text:#243b3c;--muted:#788786;--border:#e8e1d5;--red:#a33730;--green:#216b3d}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--cream);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}
-#loading,#denied{min-height:100vh;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px}#denied{display:none}#dashboard{display:none}
-.header{background:linear-gradient(135deg,var(--dark),var(--petrol));color:#fff;padding:20px 15px 25px;border-bottom:4px solid var(--gold)}.headerTop,.welcome{max-width:1100px;margin:auto}.headerTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:#e8d5ad;font-size:26px}.brand h1{margin:0;color:#e8d5ad;font-size:22px}.brand small{display:block;color:#d9c9a9;margin-top:5px;font-size:10px;letter-spacing:1px}.logout{background:transparent;border:1px solid var(--gold);color:#e8d5ad;border-radius:8px;padding:9px 12px}.welcome{margin-top:20px}.welcome h2{color:#e8d5ad;margin:0 0 7px}.welcome p{margin:0;color:#d9e4df;font-size:13px}
-.container{max-width:1100px;margin:20px auto;padding:0 13px 35px}.adminInfo,.box,.item,.stat{background:#fff;border:1px solid var(--border);border-radius:13px;padding:14px}.adminInfo{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.adminInfo small{display:block;color:var(--muted);direction:ltr;font-size:10px;margin-top:5px}.verified{background:#e9f5ed;color:var(--green);border-radius:20px;padding:6px 10px;font-size:11px}
-.nav{display:flex;gap:7px;overflow:auto;padding:13px 0;position:sticky;top:0;background:var(--cream);z-index:4}.nav button{white-space:nowrap;border:1px solid var(--border);background:white;color:var(--dark);border-radius:8px;padding:10px 12px;font-size:12px}.nav button.active{background:var(--petrol);color:#fff}
-.panel{display:none}.panel.active{display:block}.sectionTitle{font-size:18px;color:var(--dark);margin:20px 0 13px;border-right:4px solid var(--gold);padding-right:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat b{display:block;color:var(--petrol);font-size:24px;margin-bottom:5px}.stat span,.muted{font-size:12px;color:var(--muted)}
-.toolbar,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--petrol);color:#fff;font-weight:bold;font-size:12px}.btn.gold{background:#f5eddf;color:#785b2c}.btn.red{background:#fae9e7;color:var(--red)}.btn.green{background:#e5f3e9;color:var(--green)}.btn:disabled{opacity:.5}
-input,textarea,select{width:100%;border:1px solid var(--border);border-radius:8px;padding:11px;background:#fff;color:var(--text)}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.message,.empty{padding:15px;text-align:center;background:#faf7f1;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.8}.error{color:var(--red);background:#fff0ee}.item{margin:10px 0;overflow-wrap:anywhere}.item h4{margin:0 0 8px;color:var(--dark)}.item p{font-size:13px;line-height:1.7;margin:5px 0}.preview{display:block;max-width:100%;max-height:260px;margin:10px auto;border-radius:10px}.footer{text-align:center;color:#9a927f;font-size:11px;padding:20px}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:15px;overflow:auto}.modalCard{max-width:520px;margin:5vh auto;background:#fff;border-radius:14px;padding:17px}.modalTop{display:flex;justify-content:space-between;align-items:center}.hint{font-size:11px;color:var(--muted);line-height:1.7}.dataLine{font-size:12px;line-height:1.8;overflow-wrap:anywhere;border-top:1px solid #eee;padding-top:6px;margin-top:6px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
-</head>
+:root{--petrol:#14494c;--dark:#0c2e30;--soft:#ebf3f2;--gold:#c59b5f;--bg:#efeae2;--surface:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;--danger:#c93b32}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:#f2f4f6;color:var(--text);padding-bottom:85px}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55}.wa-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--dark),var(--petrol));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 12px #0c2e3029}.h-btn{width:38px;height:38px;border:0;border-radius:50%;background:#ffffff26;color:white;font-size:18px}.wa-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:var(--soft)}.wa-title-wrap{flex:1;min-width:0}.wa-title{font-size:15px;font-weight:900}.wa-sub{font-size:11px;color:#ffffffc9}.wa-home{color:#fff;text-decoration:none;background:#ffffff26;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:800}.wrap{max-width:680px;margin:10px auto;padding:0 10px}.peer-box{display:none;background:white;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;gap:8px}.peer-box.open{display:flex}.peer-box input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px}.chats-box,.chat-card{background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;box-shadow:0 4px 16px #0c2e3010}.chats-box{padding:12px}.chats-head{font-weight:900;color:var(--dark);margin-bottom:8px}.chats-hint{font-size:11px;color:var(--muted);font-weight:600}.chats-list{display:flex;flex-direction:column;gap:7px;max-height:280px;overflow:auto}.chat-row{width:100%;border:1px solid var(--line);background:#f9fafb;text-align:right;padding:9px 11px;border-radius:13px;display:flex;align-items:center;gap:10px}.chat-row.active{background:var(--soft);border-color:var(--petrol)}.chat-mini-av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:var(--soft)}.chat-mini-txt{flex:1;min-width:0}.chat-mini-top{display:flex;justify-content:space-between;gap:6px}.chat-mini-name{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-mini-time,.m-time{font-size:10px;color:var(--muted)}.chat-mini-last{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.unread-badge{min-width:21px;height:21px;padding:0 6px;border-radius:20px;background:var(--gold);color:white;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-right:5px}.read-mark{color:#8fd4d0;font-weight:900;margin-right:5px}.messages-area{min-height:340px;max-height:58vh;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px;background-color:var(--bg);background-image:radial-gradient(#14494c0f 1px,transparent 0);background-size:18px 18px}.empty-bubble{margin:auto;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;max-width:320px}.empty-title{font-weight:900;color:var(--dark)}.empty-desc{font-size:12px;color:var(--muted)}.m-row{display:flex;flex-direction:column;max-width:86%;position:relative}.m-row.me{align-self:flex-start}.m-row.other{align-self:flex-end}.m-bubble{padding:9px 12px;border-radius:15px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 1px 2px #00000012;white-space:pre-wrap}.m-row.me .m-bubble{background:linear-gradient(135deg,var(--petrol),var(--dark));color:white;border-top-right-radius:4px}.m-row.other .m-bubble{background:white;color:var(--text);border-top-left-radius:4px}.m-bubble.deleted{font-style:italic;opacity:.75}.reply-quote{border-right:3px solid var(--gold);background:#0000000c;border-radius:8px;padding:5px 8px;margin-bottom:6px;font-size:11px;max-width:100%;overflow:hidden}.m-row.me .reply-quote{background:#ffffff18}.reply-quote strong{display:block;font-size:10px;margin-bottom:2px}.m-meta{display:flex;align-items:center;gap:8px;margin-top:3px;padding:0 4px}.m-actions{display:none!important}
+/* قائمة إجراءات الرسالة بالضغط المطوّل */
+.message-menu-backdrop{position:fixed;inset:0;z-index:80;background:rgba(8,25,26,.28);display:none;align-items:flex-end;justify-content:center;padding:14px}
+.message-menu-backdrop.open{display:flex}
+.message-menu{width:min(100%,430px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.22);animation:menuIn .16s ease-out}
+.message-menu-title{font-size:12px;color:var(--muted);font-weight:800;padding:2px 6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.message-menu-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.message-menu-actions button{border:1px solid var(--line);background:#f8faf9;color:var(--petrol-dark);border-radius:12px;min-height:48px;padding:8px 4px;font-size:12px;font-weight:800}
+.message-menu-actions button.danger{color:var(--danger);background:#fff8f7}
+@keyframes menuIn{from{transform:translateY(12px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.m-bubble{user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s ease}
+.m-row.swiping .m-bubble{box-shadow:0 3px 12px #0c2e3022}
+.m-row.selected .m-bubble{outline:2px solid var(--gold);outline-offset:2px}.err-msg{display:none;margin:8px;padding:8px;border-radius:10px;background:#fdecea;color:var(--danger);font-size:12px;text-align:center}.err-msg.show{display:block}.tray{display:none;background:#fafbfc;border-top:1px solid var(--line);padding:10px;max-height:180px;overflow:auto}.tray.open{display:block}.sticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}.sticker-btn,.emoji-chip{border:1px solid #e4c898;background:#fbf6ee;border-radius:10px;padding:7px;font-size:12px}.emoji-list{display:flex;flex-wrap:wrap;gap:5px}.emoji-chip{font-size:18px;background:white;border-color:var(--line)}.composer{background:#f7f8fa;border-top:1px solid var(--line);padding:8px;display:flex;align-items:flex-end;gap:7px}.emo-btn,.send-btn{width:41px;height:41px;border-radius:50%;border:1px solid var(--line);background:white;font-size:19px;flex-shrink:0}.send-btn{background:linear-gradient(135deg,var(--petrol),var(--dark));color:white;border:0}.msg-ta{flex:1;min-width:0;min-height:41px;max-height:100px;resize:none;border:1px solid var(--line);border-radius:20px;padding:9px 13px;background:white;font-size:13px;outline:none}.reply-compose{display:none;padding:7px 12px;background:var(--gold-soft,#fbf6ee);border-top:1px solid var(--line);font-size:11px}.reply-compose.show{display:flex;align-items:center;gap:8px}.reply-compose.editing{background:#eaf2f1;border-top:2px solid var(--gold)}.reply-compose span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reply-compose button{border:0;background:transparent;font-size:18px}.bottom-nav{position:fixed;bottom:9px;left:12px;right:12px;z-index:30;max-width:560px;margin:auto;display:flex;justify-content:space-around;background:#fffffff2;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:7px}.bottom-nav a{flex:1;color:var(--muted);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:4px;display:flex;flex-direction:column;gap:2px}.bottom-nav a span{font-size:18px}.bottom-nav a.active{color:var(--petrol);background:var(--soft);border-radius:10px}@media(min-width:700px){.messages-area{max-height:62vh}}
+</style></head>
 <body>
-<div id="loading"><div><div style="font-size:42px;color:#e8d5ad">♛</div><p>جاري التحقق من صلاحيات الإدارة...</p></div></div>
-<div id="denied"><div><div style="font-size:48px;color:#c5a467">♛</div><h2>الدخول غير متاح</h2><p id="deniedMessage"></p><button class="btn" onclick="location.href='login.html'">العودة لتسجيل الدخول</button></div></div>
-<div id="dashboard">
-<header class="header"><div class="headerTop"><div class="brand"><div class="logo">♛</div><div><h1>DAMYATI</h1><small>لوحة الإدارة</small></div></div><button class="logout" onclick="logout()">تسجيل الخروج</button></div><div class="welcome"><h2>مرحباً بك في إدارة دمياطي</h2><p>مركز التحكم في منصة دمياطي للأثاث</p></div></header>
-<main class="container">
-<div class="adminInfo"><div><b>المدير العام</b><small id="adminId"></small></div><span class="verified">✓ تم التحقق</span></div>
-<nav class="nav" id="nav">
-<button class="active" data-tab="overview">الرئيسية</button><button data-tab="members">الأعضاء</button><button data-tab="posts">المنشورات</button><button data-tab="ads">الإعلانات</button><button data-tab="shipping">شركات الشحن</button><button data-tab="reports">البلاغات</button><button data-tab="partners">الشركاء</button><button data-tab="featured">العروض المميزة</button><button data-tab="quality">جودة الأثاث</button><button data-tab="finance">التقارير المالية</button><button data-tab="admins">المشرفون</button><button data-tab="logs">سجل العمليات</button><button data-tab="settings">الإعدادات</button>
-</nav>
-<section class="panel active" id="tab-overview"><h3 class="sectionTitle">ملخص المنصة</h3><div class="grid">
-<div class="stat"><b id="countMembers">—</b><span>الأعضاء</span></div><div class="stat"><b id="countPosts">—</b><span>المنشورات</span></div><div class="stat"><b id="countAds">—</b><span>الإعلانات</span></div><div class="stat"><b id="countShipping">—</b><span>شركات الشحن</span></div><div class="stat"><b id="countReports">—</b><span>البلاغات</span></div><div class="stat"><b id="countAdmins">—</b><span>المشرفون</span></div></div><div class="box"><p class="muted">الأقسام متصلة بمصادر البيانات المسجلة في قاعدة دمياطي. لا توجد طلبات انضمام للمعارض.</p><button class="btn" onclick="refreshAll()">تحديث الملخص</button></div></section>
-<section class="panel" id="tab-members"><h3 class="sectionTitle">الأعضاء</h3><div class="toolbar"><input id="memberSearch" placeholder="ابحث بالاسم أو نوع الحساب أو المعرّف" oninput="filterMembers()"><button class="btn gold" onclick="loadMembers()">تحديث</button></div><div class="box"><div id="membersMessage" class="message">جاري التحميل...</div><div id="membersList"></div></div></section>
-<section class="panel" id="tab-posts"><h3 class="sectionTitle">المنشورات</h3><div class="toolbar"><button class="btn gold" onclick="loadPosts()">تحديث المنشورات</button></div><div class="box"><div id="postsMessage" class="message">جاري التحميل...</div><div id="postsList"></div></div></section>
-<section class="panel" id="tab-ads"><h3 class="sectionTitle">الإعلانات بالصور والفيديو</h3><div class="toolbar"><button class="btn" onclick="openAdModal()">＋ إضافة إعلان</button><button class="btn gold" onclick="loadAds()">تحديث</button></div><div class="box"><div id="adsMessage" class="message">جاري التحميل...</div><div id="adsList"></div></div></section>
-<section class="panel" id="tab-shipping"><h3 class="sectionTitle">شركات الشحن</h3><div class="toolbar"><button class="btn" onclick="openCreate('shipping')">إضافة شركة شحن</button><button class="btn gold" onclick="loadTable('shipping')">تحديث</button></div><div class="box"><div id="shippingMessage" class="message">جاري التحميل...</div><div id="shippingList"></div></div></section>
-<section class="panel" id="tab-reports"><h3 class="sectionTitle">البلاغات</h3><div class="toolbar"><button class="btn gold" onclick="loadTable('reports')">تحديث</button></div><div class="box"><div id="reportsMessage" class="message">جاري التحميل...</div><div id="reportsList"></div></div></section>
-<section class="panel" id="tab-partners"><h3 class="sectionTitle">الرعاة والشركاء</h3><div class="toolbar"><button class="btn" onclick="openCreate('partners')">إضافة شريك</button><button class="btn gold" onclick="loadTable('partners')">تحديث</button></div><div class="box"><div id="partnersMessage" class="message">جاري التحميل...</div><div id="partnersList"></div></div></section>
-<section class="panel" id="tab-featured"><h3 class="sectionTitle">العروض المميزة</h3><div class="toolbar"><button class="btn" onclick="openCreate('featured')">إضافة عرض</button><button class="btn gold" onclick="loadTable('featured')">تحديث</button></div><div class="box"><div id="featuredMessage" class="message">جاري التحميل...</div><div id="featuredList"></div></div></section>
-<section class="panel" id="tab-quality"><h3 class="sectionTitle">جودة الأثاث</h3><div class="toolbar"><button class="btn" onclick="openCreate('quality')">إضافة معيار</button><button class="btn gold" onclick="loadTable('quality')">تحديث</button></div><div class="box"><div id="qualityMessage" class="message">جاري التحميل...</div><div id="qualityList"></div></div></section>
-<section class="panel" id="tab-finance"><h3 class="sectionTitle">التقارير المالية</h3><div class="toolbar"><button class="btn" onclick="openCreate('finance')">إضافة حركة مالية</button><button class="btn gold" onclick="loadTable('finance')">تحديث</button></div><div class="box"><div id="financeMessage" class="message">جاري التحميل...</div><div id="financeList"></div></div></section>
-<section class="panel" id="tab-admins"><h3 class="sectionTitle">المشرفون</h3><div class="toolbar"><button class="btn gold" onclick="loadAdmins()">تحديث</button></div><div class="box"><div id="adminsMessage" class="message">جاري التحميل...</div><div id="adminsList"></div></div></section>
-<section class="panel" id="tab-logs"><h3 class="sectionTitle">سجل العمليات</h3><div class="toolbar"><button class="btn gold" onclick="loadTable('logs')">تحديث</button></div><div class="box"><div id="logsMessage" class="message">جاري التحميل...</div><div id="logsList"></div></div></section>
-<section class="panel" id="tab-settings"><h3 class="sectionTitle">إعدادات المنصة</h3><div class="toolbar"><button class="btn" onclick="openCreate('settings')">إضافة إعداد</button><button class="btn gold" onclick="loadTable('settings')">تحديث</button></div><div class="box"><div id="settingsMessage" class="message">جاري التحميل...</div><div id="settingsList"></div></div></section>
-</main><footer class="footer">DAMYATI © 2026 — جميع الحقوق محفوظة</footer></div>
-
-<div class="modal" id="editModal"><div class="modalCard"><div class="modalTop"><h3 id="modalTitle">إضافة سجل</h3><button class="btn red" onclick="closeModal()">إغلاق</button></div><div id="modalFields"></div><button class="btn" id="modalSave" onclick="saveModal()">حفظ</button></div></div>
-<div class="modal" id="adModal"><div class="modalCard"><div class="modalTop"><h3 id="adModalTitle">إضافة إعلان</h3><button class="btn red" onclick="closeAdModal()">إغلاق</button></div>
-<label>عنوان الإعلان</label><input id="adTitle"><label>الوصف</label><textarea id="adDescription" rows="3"></textarea>
-<label>نوع الإعلان</label><select id="adType" onchange="updateFileAccept()"><option value="image">صورة</option><option value="video">فيديو</option></select>
-<label>اختر الملف</label><input id="adFile" type="file" accept="image/jpeg,image/png,image/webp"><div id="fileHint" class="hint">الحد الأقصى 100 ميجابايت.</div>
-<label>رابط الوجهة (اختياري)</label><input id="adTarget" type="url"><label>بداية الإعلان</label><input id="adStart" type="datetime-local"><label>نهاية الإعلان</label><input id="adEnd" type="datetime-local"><label><input id="adActive" type="checkbox" checked style="width:auto"> نشط</label>
-<button class="btn" id="adSave" onclick="saveAd()">حفظ الإعلان</button><input type="hidden" id="editingAdId"></div></div>
-
+<header class="wa-header"><button class="h-btn" onclick="scrollToChats()" aria-label="محادثاتي">☰</button><img id="peerAvatar" class="wa-avatar" src="https://placehold.co/80x80/ebf3f2/14494c?text=D" alt=""><div class="wa-title-wrap"><div class="wa-title" id="peerName">محادثات دمياطي</div><div class="wa-sub" id="peerSub">محادثاتك الخاصة تظهر هنا</div></div><button class="h-btn" onclick="togglePeerBar()" aria-label="محادثة جديدة">👤</button><a class="wa-home" href="index.html">الرئيسية</a></header>
+<div class="wrap"><div class="peer-box" id="peerBar"><input id="receiverIdInput" placeholder="أدخل معرف الشخص (User ID)"><button class="wa-home" style="border:0;background:var(--petrol)" onclick="openTypedPeer()">فتح</button></div>
+<section class="chats-box" id="chatsBox"><div class="chats-head">محادثاتي<div class="chats-hint">اختر محادثة لعرض الرسائل</div></div><div class="chats-list" id="chatsList">جارٍ تحميل المحادثات...</div></section>
+<section class="chat-card"><div id="messagesArea" class="messages-area"><div class="empty-bubble">جارٍ التحقق من الحساب والمحادثات...</div></div><div id="errBox" class="err-msg"></div><div class="tray" id="stickerTray"><b>استيكرات دمياطي</b><div class="sticker-grid" id="stickerGrid"></div><b>إيموجي سريع</b><div class="emoji-list" id="emojiGrid"></div></div><div class="reply-compose" id="replyCompose"><span id="replyLabel">الرد على رسالة</span><button onclick="cancelReply()">×</button></div><div class="composer"><button class="emo-btn" onclick="toggleTray()">😊</button><textarea id="msgInput" class="msg-ta" rows="1" placeholder="اكتب رسالتك..." onkeydown="onEnter(event)"></textarea><button id="sendBtn" class="send-btn" onclick="sendText()">➤</button></div></section></div>
+<div class="message-menu-backdrop" id="messageMenuBackdrop" onclick="if(event.target===this)closeMessageMenu()"><div class="message-menu" role="dialog" aria-label="خيارات الرسالة"><div class="message-menu-title" id="messageMenuTitle">خيارات الرسالة</div><div class="message-menu-actions" id="messageMenuActions"></div></div></div>
+<nav class="bottom-nav"><a href="index.html"><span>🏠</span>الرئيسية</a><a href="reels.html"><span>🎬</span>الريلز</a><a href="messages.html" class="active"><span>💬</span>الرسائل</a><a href="profile.html"><span>👤</span>حسابي</a></nav>
 <script>
-"use strict";
-const $=id=>document.getElementById(id);
-const CONFIG={
- shipping:{table:"shipping_companies",title:"شركة شحن",fields:[["name","اسم الشركة"],["phone","رقم الهاتف"],["governorate","المحافظة"],["address","العنوان"],["description","وصف الخدمة"]],show:["name","phone","governorate","address","description"]},
- reports:{table:"platform_reports",title:"بلاغ",fields:[],show:["reporter_name","reporter_contact","category","details","status","created_at"]},
- partners:{table:"platform_partners",title:"شريك",fields:[["name","اسم الشريك"],["phone","رقم التواصل"],["description","الوصف"],["website","الموقع الإلكتروني"]],show:["name","phone","description","website"]},
- featured:{table:"featured_offers",title:"عرض مميز",fields:[["title","عنوان العرض"],["description","الوصف"],["owner_name","اسم المعرض/العضو"],["image_url","رابط الصورة"],["active","نشط (true/false)"]],show:["title","description","owner_name","image_url","active"]},
- quality:{table:"quality_standards",title:"معيار جودة",fields:[["title","اسم المعيار"],["description","التفاصيل"],["required","إلزامي (true/false)"]],show:["title","description","required"]},
- finance:{table:"financial_entries",title:"حركة مالية",fields:[["entry_type","النوع: income أو expense"],["category","التصنيف"],["amount","المبلغ"],["currency","العملة"],["notes","ملاحظات"],["entry_date","التاريخ YYYY-MM-DD"]],show:["entry_type","category","amount","currency","notes","entry_date"]},
- settings:{table:"site_settings",title:"إعداد",fields:[["setting_key","مفتاح الإعداد"],["setting_value","قيمة الإعداد"],["description","الوصف"]],show:["setting_key","setting_value","description"]},
- logs:{table:"admin_activity_logs",title:"عملية",fields:[],show:["admin_id","action","target_table","target_id","details","created_at"]}
-};
-let memberCache=[],adCache=[],createType=null;
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showDenied(m){$("loading").style.display="none";$("dashboard").style.display="none";$("denied").style.display="flex";$("deniedMessage").textContent=m;}
-function switchTab(t){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="tab-"+t));}
-$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)switchTab(b.dataset.tab);});
-function setMsg(id,msg,error=false){const el=$(id);el.style.display="block";el.className="message"+(error?" error":"");el.textContent=msg;}
-function hideMsg(id){$(id).style.display="none";}
-function safeDate(v){if(!v)return "غير محدد";const d=new Date(v);return isNaN(d)?"غير محدد":d.toLocaleString("ar-EG");}
+const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co",SUPABASE_KEY="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk",DEFAULT_AVATAR="https://placehold.co/80x80/ebf3f2/14494c?text=D";
+const STICKERS=["🪑 أثاث دمياطي أصيل","🪵 خشب زان طبيعي","✨ تشطيب فاخر من الورشة","🚚 توصيل متاح للمحافظات","💰 السعر قابل للتفاهم","📞 نتواصل تليفون للتفاصيل"],EMOJIS=["👍","❤️","😊","🙏","🔥","💯","🛋️","✨","👌","🤝"];
+let db=null,user=null,messages=[],partnerId="",replyToId=null,editMessageId=null;const contactsMeta=new Map();
+function el(id){return document.getElementById(id)}function safeText(v){return String(v??"")}function getContactInfo(id){return contactsMeta.get(id)||{name:"عضو ("+String(id||"").slice(0,6)+")",avatar:DEFAULT_AVATAR}}
+function chooseName(r){for(const k of ["showroom_name","full_name","display_name","user_name","name","store_name","business_name","username"]){if(typeof r?.[k]==="string"&&r[k].trim())return r[k].trim()}return ""}function chooseAvatar(r){for(const k of ["avatar_url","user_avatar","avatar","photo_url","image_url","profile_image"]){if(typeof r?.[k]==="string"&&r[k].trim())return r[k].trim()}return DEFAULT_AVATAR}
+function saveContact(id,r){if(!id||!r)return;const old=getContactInfo(id);contactsMeta.set(id,{name:chooseName(r)||old.name,avatar:chooseAvatar(r)!==DEFAULT_AVATAR?chooseAvatar(r):old.avatar})}
+async function loadKnownContacts(){if(!db)return;try{const [p,r]=await Promise.all([db.from("posts").select("user_id,user_name,user_avatar").limit(200),db.from("reels").select("user_id,user_name,user_avatar").limit(200)]);for(const x of [...(p.data||[]),...(r.data||[])])if(x.user_id)saveContact(x.user_id,x)}catch(e){console.warn(e)}}
+async function enrichContacts(ids){const unique=[...new Set(ids.filter(Boolean))];if(!unique.length)return;try{const {data,error}=await db.functions.invoke("get-chat-contacts",{body:{user_ids:unique}});if(error)throw error;(data?.contacts||[]).forEach(r=>{if(r.id)saveContact(r.id,{full_name:r.name,avatar_url:r.avatar_url})})}catch(e){console.error(e);showErr("تعذر جلب بعض أسماء الأعضاء. راجع وظيفة get-chat-contacts.")}}
+function showErr(t){el("errBox").textContent=t;el("errBox").classList.add("show")}function hideErr(){el("errBox").textContent="";el("errBox").classList.remove("show")}function clock(v){return v?new Date(v).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):""}
+function togglePeerBar(){el("peerBar").classList.toggle("open");if(el("peerBar").classList.contains("open"))el("receiverIdInput").focus()}function scrollToChats(){el("chatsBox").scrollIntoView({behavior:"smooth"})}function openTypedPeer(){const id=el("receiverIdInput").value.trim();if(!id)return showErr("أدخل معرف الشخص أولاً.");if(id===user?.id)return showErr("لا يمكنك مراسلة نفسك.");partnerId=id;el("peerBar").classList.remove("open");updatePeer();markCurrentRead()}
+function toggleTray(){el("stickerTray").classList.toggle("open")}function buildTray(){STICKERS.forEach(s=>{const b=document.createElement("button");b.className="sticker-btn";b.textContent=s;b.onclick=()=>sendPayload(s);el("stickerGrid").append(b)});EMOJIS.forEach(s=>{const b=document.createElement("button");b.className="emoji-chip";b.textContent=s;b.onclick=()=>{el("msgInput").value+=s;el("msgInput").focus()};el("emojiGrid").append(b)})}
+function updatePeer(){const av=el("peerAvatar");if(partnerId){const c=getContactInfo(partnerId);el("peerName").textContent=c.name;av.src=c.avatar;el("peerSub").textContent="محادثة خاصة"}else{el("peerName").textContent="محادثات دمياطي";av.src=DEFAULT_AVATAR;el("peerSub").textContent=user?"اختر محادثة من القائمة":"غير مسجل الدخول"}renderChats();renderStream()}
+function visibleToMe(m){return !(m.sender_id===user.id&&m.deleted_for_sender_at)&&!(m.receiver_id===user.id&&m.deleted_for_receiver_at)}
+function renderChats(){if(!user)return;const list=el("chatsList"),threads=new Map();messages.filter(visibleToMe).forEach(m=>{const other=m.sender_id===user.id?m.receiver_id:m.sender_id;if(!other||other===user.id)return;const old=threads.get(other);if(!old||new Date(m.created_at)>=new Date(old.lastTime))threads.set(other,{lastText:m.content,lastTime:m.created_at})});if(partnerId&&!threads.has(partnerId))threads.set(partnerId,{lastText:"محادثة جديدة",lastTime:""});list.innerHTML="";if(!threads.size){list.textContent="لا توجد محادثات بعد. ابدأ محادثة من ملف عضو أو أدخل معرفه من زر الشخص بالأعلى.";return}const sorted=[...threads.entries()].sort((a,b)=>new Date(b[1].lastTime||0)-new Date(a[1].lastTime||0));sorted.forEach(([pid,meta])=>{const c=getContactInfo(pid),row=document.createElement("button");row.className="chat-row"+(pid===partnerId?" active":"");const av=document.createElement("img");av.className="chat-mini-av";av.src=c.avatar;av.onerror=()=>av.src=DEFAULT_AVATAR;const txt=document.createElement("div");txt.className="chat-mini-txt";const top=document.createElement("div");top.className="chat-mini-top";const name=document.createElement("b");name.className="chat-mini-name";name.textContent=c.name;const time=document.createElement("span");time.className="chat-mini-time";time.textContent=clock(meta.lastTime);top.append(name,time);const last=document.createElement("div");last.className="chat-mini-last";last.textContent=meta.lastText||"رسالة";const unread=messages.filter(m=>m.sender_id===pid&&m.receiver_id===user.id&&!m.read_at&&visibleToMe(m)).length;if(unread){const badge=document.createElement("span");badge.className="unread-badge";badge.textContent=unread>99?"99+":unread;time.append(badge)}const latest=messages.filter(m=>(m.sender_id===user.id&&m.receiver_id===pid)||(m.sender_id===pid&&m.receiver_id===user.id)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];if(latest?.sender_id===user.id){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=latest.read_at?"✓✓":"✓";last.append(" ",mark)}txt.append(top,last);row.append(av,txt);row.onclick=async()=>{partnerId=pid;el("receiverIdInput").value=pid;hideErr();updatePeer();await markCurrentRead()};list.append(row)})}
+function renderStream(){const box=el("messagesArea");box.innerHTML="";if(!user){box.innerHTML='<div class="empty-bubble"><b>سجّل دخولك لفتح محادثاتك</b></div>';return}if(!partnerId){box.innerHTML='<div class="empty-bubble"><b>اختر محادثة</b><div class="empty-desc">قائمة محادثاتك ظاهرة بالأعلى.</div></div>';return}const thread=messages.filter(m=>((m.sender_id===user.id&&m.receiver_id===partnerId)||(m.sender_id===partnerId&&m.receiver_id===user.id))&&visibleToMe(m));if(!thread.length){box.innerHTML='<div class="empty-bubble"><b>ابدأ محادثتك مع '+escapeHtml(getContactInfo(partnerId).name)+'</b><div class="empty-desc">لا توجد رسائل بعد.</div></div>';return}thread.forEach(m=>{const mine=m.sender_id===user.id,row=document.createElement("div");row.className="m-row "+(mine?"me":"other");const bubble=document.createElement("div");bubble.className="m-bubble";if(m.reply_to_id){const original=messages.find(x=>String(x.id)===String(m.reply_to_id));const quote=document.createElement("div");quote.className="reply-quote";const who=document.createElement("strong");who.textContent=original?(original.sender_id===user.id?"أنت":"الطرف الآخر"):"رسالة";const qtext=document.createElement("span");qtext.textContent=original?(original.content||"رسالة محذوفة"):"لم تعد الرسالة الأصلية متاحة";quote.append(who,qtext);bubble.append(quote)}const body=document.createElement("div");body.textContent=m.content||"";bubble.append(body);if(m.edited_at){const edited=document.createElement("small");edited.textContent=" (تم التعديل)";edited.style.opacity=".75";body.append(edited)}const meta=document.createElement("div");meta.className="m-meta";const time=document.createElement("span");time.className="m-time";time.textContent=clock(m.created_at);meta.append(time);if(mine){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=m.read_at?"✓✓":"✓";mark.title=m.read_at?"تمت القراءة":"تم الإرسال";meta.append(mark)}row.append(bubble,meta);attachLongPress(row,bubble,m);box.append(row)});box.scrollTop=box.scrollHeight}
 
-async function loadMembers(){
- setMsg("membersMessage","جاري تحميل الأعضاء من المصدر الآمن...");$("membersList").innerHTML="";
- try{
-  memberCache=await DAMYATI_ADMIN.members();
-  $("countMembers").textContent=memberCache.length;
-  renderMembers(memberCache);
-  if(memberCache.length)hideMsg("membersMessage");else setMsg("membersMessage","لا توجد حسابات مسجلة لعرضها.");
- }catch(e){setMsg("membersMessage","تعذر تحميل الأعضاء: "+e.message,true);}
+let longPressTimer=null,longPressTriggered=false,menuMessage=null;
+function attachLongPress(row,bubble,message){
+  let startX=0,startY=0,lastX=0,pointerActive=false,swiping=false;
+  const start=(e)=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    longPressTriggered=false;clearTimeout(longPressTimer);
+    startX=e.clientX;startY=e.clientY;lastX=startX;pointerActive=true;swiping=false;
+    longPressTimer=setTimeout(()=>{
+      if(pointerActive&&!swiping){longPressTriggered=true;openMessageMenu(message,row)}
+    },480);
+  };
+  const move=(e)=>{
+    if(!pointerActive)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;lastX=e.clientX;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>12){
+      clearTimeout(longPressTimer);
+      if(dx>0){swiping=true;row.classList.add("swiping");bubble.style.transform=`translateX(${Math.min(58,dx)}px)`;}
+    }
+  };
+  const end=()=>{
+    if(!pointerActive)return;
+    pointerActive=false;clearTimeout(longPressTimer);
+    const dx=lastX-startX;
+    if(swiping&&dx>=58){
+      setReply(message);
+      row.classList.remove("swiping");bubble.style.transform="";
+      el("msgInput").focus();
+      el("replyCompose").scrollIntoView({behavior:"smooth",block:"nearest"});
+      longPressTriggered=true;
+    }else{
+      row.classList.remove("swiping");bubble.style.transform="";
+    }
+    swiping=false;
+  };
+  bubble.addEventListener("pointerdown",start);
+  bubble.addEventListener("pointermove",move);
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>bubble.addEventListener(ev,end));
+  bubble.addEventListener("contextmenu",e=>{e.preventDefault();clearTimeout(longPressTimer);longPressTriggered=true;openMessageMenu(message,row)});
+  bubble.addEventListener("click",e=>{if(longPressTriggered){e.preventDefault();e.stopPropagation();longPressTriggered=false}},true);
 }
-function renderMembers(rows){
- const list=$("membersList");list.innerHTML="";
- rows.forEach(u=>{
-  const name=u.full_name||u.showroom_name||"عضو دمياطي";
-  const type=u.account_type||"غير محدد";
-  const avatar=u.avatar_url||"";
-  const d=document.createElement("div");d.className="item";
-  const userId=u.id||u.user_id||"";
-  d.innerHTML=(avatar?'<img class="preview" style="width:72px;height:72px;object-fit:cover;border-radius:50%" src="'+esc(avatar)+'" alt="">':"")+
-   "<h4>"+esc(name)+"</h4><p><b>نوع الحساب:</b> "+esc(type)+"</p>"+
-   (u.showroom_name?("<p><b>اسم المعرض:</b> "+esc(u.showroom_name)+"</p>"):"")+
-   (u.bio?("<p>"+esc(u.bio)+"</p>"):"")+
-   "<p><b>تاريخ التسجيل:</b> "+esc(safeDate(u.created_at))+"</p>"+
-   '<div class="actions"><button class="btn red" data-delete-user '+(!userId||userId==="a6ec737d-7904-4323-a658-321e4d03cb3b"?"disabled":"")+'>حذف الحساب نهائياً</button></div>';
-  const deleteButton=d.querySelector("[data-delete-user]");
-  if(userId && userId!=="a6ec737d-7904-4323-a658-321e4d03cb3b") deleteButton.addEventListener("click",async()=>{
-   if(!confirm("تأكيد حذف حساب «"+name+"» نهائياً؟ سيتم حذف حساب تسجيل الدخول، وقد تُحذف بياناته المرتبطة حسب علاقات قاعدة البيانات. لا يمكن التراجع عن العملية."))return;
-   deleteButton.disabled=true;deleteButton.textContent="جاري الحذف...";
-   try{await DAMYATI_ADMIN.deleteUser(userId);alert("تم حذف الحساب بنجاح.");await loadMembers();}
-   catch(e){alert("تعذر حذف الحساب: "+e.message);deleteButton.disabled=false;deleteButton.textContent="حذف الحساب نهائياً";}
-  });
-  list.appendChild(d);
- });
+function openMessageMenu(message,row){
+  menuMessage=message;
+  document.querySelectorAll(".m-row.selected").forEach(x=>x.classList.remove("selected"));
+  if(row)row.classList.add("selected");
+  const title=el("messageMenuTitle");title.textContent=(message.content||"رسالة").slice(0,75);
+  const actions=el("messageMenuActions");actions.innerHTML="";
+  const add=(label,fn,danger=false)=>{const b=document.createElement("button");b.type="button";b.textContent=label;if(danger)b.className="danger";b.onclick=()=>{closeMessageMenu();fn(message)};actions.append(b)};
+  add("↩ رد",m=>setReply(m));
+  add("نسخ",m=>copyMessage(m.content));
+  if(message.sender_id===user.id)add("تعديل",m=>editMessage(m));
+  add("حذف لديّ",m=>deleteForMe(m),true);
+  if(message.sender_id===user.id)add("حذف لدى الجميع",m=>deleteEveryone(m),true);
+  el("messageMenuBackdrop").classList.add("open");
 }
-function filterMembers(){const q=$("memberSearch").value.trim().toLowerCase();renderMembers(memberCache.filter(u=>JSON.stringify([u.full_name,u.showroom_name,u.account_type,u.id]).join(" ").toLowerCase().includes(q)));}
-async function loadPosts(){
- setMsg("postsMessage","جاري تحميل المنشورات...");$("postsList").innerHTML="";
- try{
-  const rows=await DAMYATI_ADMIN.list("posts",200);$("countPosts").textContent=rows.length;
-  if(!rows.length){setMsg("postsMessage","تم الاتصال بجدول posts، ولا توجد منشورات ظاهرة.");return;}
-  hideMsg("postsMessage");
-  rows.forEach((r,i)=>{
-   const who=r.user_name||r.full_name||r.name||r.username||r.user_id||"عضو";
-   const txt=r.content||r.description||r.caption||r.text||r.body||"";
-   let media=r.image_url||r.photo_url||r.media_url||r.video_url||r.file_url||r.image||"";
-   if(Array.isArray(media))media=media[0]||"";
-   const isVideo=String(r.media_type||"").toLowerCase()==="video"||/\.(mp4|webm|mov)(\?|$)/i.test(String(media));
-   const mediaHtml=media? (isVideo?'<video class="preview" controls playsinline src="'+esc(media)+'"></video>':'<img class="preview" src="'+esc(media)+'" alt="مرفق المنشور">'):"";
-   const d=document.createElement("article");d.className="item";
-   d.innerHTML="<h4>منشور "+(i+1)+" — "+esc(who)+"</h4><p>"+esc(txt||"منشور بدون نص ظاهر")+"</p>"+mediaHtml+"<p class=\"muted\">"+esc(safeDate(r.created_at))+"</p><details><summary class=\"muted\">تفاصيل السجل</summary><div class=\"dataLine\">"+Object.entries(r).filter(([k,v])=>v!==null&&typeof v!=="object").map(([k,v])=>"<b>"+esc(k)+":</b> "+esc(v)).join("<br>")+"</div></details>";
-   $("postsList").appendChild(d);
-  });
- }catch(e){setMsg("postsMessage","تعذر تحميل المنشورات: "+e.message,true);}
-}
-async function loadAdmins(){
- setMsg("adminsMessage","جاري التحميل...");$("adminsList").innerHTML="";
- try{const rows=await DAMYATI_ADMIN.list("admin_users",100);$("countAdmins").textContent=rows.length;hideMsg("adminsMessage");
-  rows.forEach(a=>{const d=document.createElement("div");d.className="item";d.innerHTML="<b>معرّف المشرف:</b><p dir=\"ltr\">"+esc(a.user_id||a.id)+"</p><p class=\"muted\">"+esc(safeDate(a.created_at))+"</p>";$("adminsList").appendChild(d);});
-  if(!rows.length)setMsg("adminsMessage","لا توجد سجلات مشرفين.");
- }catch(e){setMsg("adminsMessage","تعذر تحميل المشرفين: "+e.message,true);}
-}
-async function loadTable(type){
- const c=CONFIG[type];if(!c)return;const msgId=type+"Message",listId=type+"List";
- setMsg(msgId,"جاري تحميل "+c.title+"...");$(listId).innerHTML="";
- try{
-  const rows=await DAMYATI_ADMIN.list(c.table,300);
-  if(type==="shipping")$("countShipping").textContent=rows.length;
-  if(type==="reports")$("countReports").textContent=rows.length;
-  if(!rows.length){setMsg(msgId,"لا توجد سجلات في هذا القسم حتى الآن.");return;}
-  hideMsg(msgId);
-  rows.forEach(row=>{
-   const heading=row.name||row.title||row.setting_key||row.category||c.title;
-   const d=document.createElement("div");d.className="item";
-   let html="<h4>"+esc(heading)+"</h4>";
-   c.show.forEach(k=>{if(row[k]!==undefined&&row[k]!==null)html+="<p><b>"+esc(k)+":</b> "+esc(typeof row[k]==="object"?JSON.stringify(row[k]):row[k])+"</p>";});
-   if(type==="reports")html+='<div class="actions"><button class="btn green" data-status="resolved">تمت المعالجة</button><button class="btn gold" data-status="reviewing">قيد المراجعة</button></div>';
-   if(c.fields.length)html+='<div class="actions"><button class="btn red" data-delete>حذف السجل</button></div>';
-   d.innerHTML=html;
-   if(type==="reports")d.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",async()=>{try{await DAMYATI_ADMIN.update(c.table,row.id,{status:b.dataset.status});await loadTable(type);}catch(e){alert("تعذر تحديث البلاغ: "+e.message);}}));
-   if(c.fields.length)d.querySelector("[data-delete]").addEventListener("click",async()=>{if(!confirm("تأكيد حذف هذا السجل؟"))return;try{await DAMYATI_ADMIN.remove(c.table,row.id);await loadTable(type);}catch(e){alert("تعذر الحذف: "+e.message);}});
-   $(listId).appendChild(d);
-  });
- }catch(e){setMsg(msgId,"تعذر تحميل "+c.title+": "+e.message,true);}
-}
-function openCreate(type){
- createType=type;const c=CONFIG[type];$("modalTitle").textContent="إضافة "+c.title;$("modalFields").innerHTML="";
- c.fields.forEach(([key,label])=>{
-  const wrap=document.createElement("div");const lab=document.createElement("label");lab.textContent=label;
-  const el=document.createElement(["description","notes","setting_value"].includes(key)?"textarea":"input");
-  el.dataset.key=key;el.placeholder=label;
-  if(["active","required"].includes(key))el.value="true";
-  if(key==="entry_date")el.type="date";
-  if(key==="amount")el.type="number";
-  wrap.append(lab,el);$("modalFields").appendChild(wrap);
- });
- $("editModal").style.display="block";
-}
-function closeModal(){$("editModal").style.display="none";}
-async function saveModal(){
- const c=CONFIG[createType],payload={};
- $("modalFields").querySelectorAll("[data-key]").forEach(el=>{
-  let v=el.value.trim();if(["active","required"].includes(el.dataset.key))v=v.toLowerCase()==="true";
-  if(el.dataset.key==="amount")v=Number(v);payload[el.dataset.key]=v===""?null:v;
- });
- $("modalSave").disabled=true;
- try{await DAMYATI_ADMIN.insert(c.table,payload);closeModal();await loadTable(createType);alert("تم الحفظ.");}
- catch(e){alert("تعذر الحفظ: "+e.message);}
- finally{$("modalSave").disabled=false;}
-}
-function updateFileAccept(){$("adFile").accept=$("adType").value==="video"?"video/mp4,video/webm":"image/jpeg,image/png,image/webp";}
-let editingAd=null;
-function openAdModal(ad=null){
- editingAd=ad;$("adModalTitle").textContent=ad?"تعديل الإعلان":"إضافة إعلان";
- $("editingAdId").value=ad?ad.id:"";$("adTitle").value=ad?.title||"";$("adDescription").value=ad?.description||"";
- $("adType").value=ad?.media_type||"image";$("adFile").value="";$("adTarget").value=ad?.target_url||"";
- $("adStart").value=toLocal(ad?.starts_at);$("adEnd").value=toLocal(ad?.ends_at);$("adActive").checked=ad?!!ad.active:true;
- $("fileHint").textContent=ad?"اترك اختيار الملف فارغًا للاحتفاظ بالملف الحالي.":"الحد الأقصى 100 ميجابايت.";
- updateFileAccept();$("adModal").style.display="block";
-}
-function toLocal(v){if(!v)return "";const d=new Date(v);if(isNaN(d))return "";const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());}
-function closeAdModal(){$("adModal").style.display="none";}
-async function loadAds(){
- setMsg("adsMessage","جاري تحميل الإعلانات...");$("adsList").innerHTML="";
- try{
-  adCache=await DAMYATI_ADMIN.list("platform_ads",300);$("countAds").textContent=adCache.length;
-  if(!adCache.length){setMsg("adsMessage","لا توجد إعلانات حتى الآن.");return;}
-  hideMsg("adsMessage");
-  adCache.forEach(ad=>{
-   const d=document.createElement("div");d.className="item";
-   const media=ad.image_url?(ad.media_type==="video"?'<video class="preview" controls playsinline src="'+esc(ad.image_url)+'"></video>':'<img class="preview" src="'+esc(ad.image_url)+'" alt="">'):"";
-   d.innerHTML="<h4>"+esc(ad.title||"إعلان")+"</h4>"+media+"<p>"+esc(ad.description||"")+"</p><p><b>الحالة:</b> "+(ad.active?"نشط":"متوقف")+"</p><p class=\"muted\">"+esc(safeDate(ad.starts_at))+" — "+esc(safeDate(ad.ends_at))+"</p><div class=\"actions\"><button class=\"btn gold\" data-edit>تعديل</button><button class=\"btn "+(ad.active?"red":"green")+'" data-toggle>'+(ad.active?"إيقاف":"تشغيل")+'</button><button class="btn red" data-delete>حذف</button></div>';
-   d.querySelector("[data-edit]").addEventListener("click",()=>openAdModal(ad));
-   d.querySelector("[data-toggle]").addEventListener("click",async()=>{try{await DAMYATI_ADMIN.update("platform_ads",ad.id,{active:!ad.active});await loadAds();}catch(e){alert(e.message);}});
-   d.querySelector("[data-delete]").addEventListener("click",async()=>{if(!confirm("حذف الإعلان؟"))return;try{await DAMYATI_ADMIN.remove("platform_ads",ad.id);await loadAds();}catch(e){alert(e.message);}});
-   $("adsList").appendChild(d);
-  });
- }catch(e){setMsg("adsMessage","تعذر تحميل الإعلانات: "+e.message,true);}
-}
-async function saveAd(){
- const title=$("adTitle").value.trim(),type=$("adType").value,file=$("adFile").files[0];
- if(!title){alert("اكتب عنوان الإعلان.");return;}
- if(!editingAd&&!file){alert("اختر صورة أو فيديو للإعلان.");return;}
- $("adSave").disabled=true;$("adSave").textContent="جاري الحفظ...";
- try{
-  let url=editingAd?editingAd.image_url:null;
-  if(file)url=await DAMYATI_ADMIN.uploadAd(file,type);
-  const payload={title,description:$("adDescription").value.trim()||null,image_url:url,target_url:$("adTarget").value.trim()||null,
-   starts_at:$("adStart").value?new Date($("adStart").value).toISOString():null,
-   ends_at:$("adEnd").value?new Date($("adEnd").value).toISOString():null,active:$("adActive").checked,media_type:type};
-  if(editingAd)await DAMYATI_ADMIN.update("platform_ads",editingAd.id,payload);else await DAMYATI_ADMIN.insert("platform_ads",payload);
-  closeAdModal();await loadAds();alert("تم حفظ الإعلان.");
- }catch(e){alert("تعذر حفظ الإعلان: "+e.message);}
- finally{$("adSave").disabled=false;$("adSave").textContent="حفظ الإعلان";}
-}
-async function refreshAll(){await Promise.all([loadMembers(),loadPosts(),loadAds(),loadAdmins(),loadTable("shipping"),loadTable("reports"),loadTable("partners"),loadTable("featured"),loadTable("quality"),loadTable("finance"),loadTable("logs"),loadTable("settings")]);}
-async function logout(){try{await DAMYATI_ADMIN.logout();}catch(e){alert("تعذر تسجيل الخروج: "+e.message);}}
-window.openCreate=openCreate;window.closeModal=closeModal;window.saveModal=saveModal;window.openAdModal=openAdModal;window.closeAdModal=closeAdModal;window.saveAd=saveAd;window.updateFileAccept=updateFileAccept;window.loadMembers=loadMembers;window.loadPosts=loadPosts;window.loadAds=loadAds;window.loadAdmins=loadAdmins;window.loadTable=loadTable;window.refreshAll=refreshAll;window.logout=logout;window.filterMembers=filterMembers;
-(async function start(){
- try{const auth=await DAMYATI_ADMIN.init();$("adminId").textContent=auth.userId;$("loading").style.display="none";$("dashboard").style.display="block";await refreshAll();}
- catch(e){showDenied(e.message||"تعذر التحقق من صلاحية الإدارة.");}
-})();
-</script>
-</body></html>
+function closeMessageMenu(){el("messageMenuBackdrop").classList.remove("open");document.querySelectorAll(".m-row.selected").forEach(x=>x.classList.remove("selected"));menuMessage=null}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMessageMenu()});
+function escapeHtml(s){return safeText(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function actionButton(label,fn,danger=false){const b=document.createElement("button");b.className="m-action";b.textContent=label;if(danger)b.style.color="var(--danger)";b.onclick=fn;return b}
+function setReply(m){editMessageId=null;replyToId=m.id;el("replyCompose").classList.remove("editing");el("replyLabel").textContent="الرد على: "+(m.content||"").slice(0,90);el("replyCompose").classList.add("show");el("msgInput").placeholder="اكتب ردك...";el("sendBtn").textContent="➤";el("msgInput").focus()}
+function cancelReply(){replyToId=null;editMessageId=null;el("replyCompose").classList.remove("show","editing");el("replyLabel").textContent="";el("msgInput").placeholder="اكتب رسالتك...";el("sendBtn").textContent="➤"}
+
+async function copyMessage(text){try{await navigator.clipboard.writeText(text||"");}catch(e){showErr("تعذر النسخ من المتصفح.")}}
+function editMessage(m){if(m.sender_id!==user?.id)return;replyToId=null;editMessageId=m.id;el("replyCompose").classList.add("show","editing");el("replyLabel").textContent="✏️ تعديل الرسالة";el("msgInput").value=m.content||"";el("msgInput").placeholder="عدّل رسالتك هنا...";el("sendBtn").textContent="✓";el("msgInput").focus();el("msgInput").setSelectionRange(el("msgInput").value.length,el("msgInput").value.length);el("messagesArea").scrollTop=el("messagesArea").scrollHeight}
+async function saveEditedMessage(){const value=el("msgInput").value.trim();if(!value)return showErr("اكتب نص الرسالة المعدّلة.");const id=editMessageId;try{el("sendBtn").disabled=true;const {data,error}=await db.rpc("edit_chat_message",{p_message_id:id,p_new_content:value});if(error)throw error;if(data!==true)throw new Error("لم يتم تعديل الرسالة؛ تأكد من أنك صاحبها.");el("msgInput").value="";cancelReply();hideErr();await fetchMessages()}catch(e){showErr("تعذر تعديل الرسالة: "+e.message)}finally{el("sendBtn").disabled=false}}
+async function deleteEveryone(m){if(!confirm("حذف الرسالة لدى الجميع؟ لا يمكن التراجع عن هذا الإجراء."))return;try{const {data,error}=await db.rpc("delete_chat_message_everyone",{p_message_id:m.id});if(error)throw error;if(data!==true)throw new Error("لا يمكن حذف هذه الرسالة.");await fetchMessages()}catch(e){showErr("تعذر الحذف لدى الجميع: "+e.message)}}
+async function deleteForMe(m){if(!confirm("إخفاء الرسالة من محادثتك؟"))return;try{const {data,error}=await db.rpc("delete_chat_message_me",{p_message_id:m.id});if(error)throw error;if(data!==true)throw new Error("تعذر إخفاء الرسالة.");await fetchMessages()}catch(e){showErr("تعذر الحذف: "+e.message)}}
+async function markCurrentRead(){if(!user||!partnerId)return;const unread=messages.some(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at&&!m.deleted_for_receiver_at);if(!unread)return;try{const {error}=await db.rpc("mark_messages_read",{p_sender_id:partnerId});if(error)throw error;const now=new Date().toISOString();messages=messages.map(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at?{...m,read_at:now}:m);renderChats();renderStream()}catch(e){console.warn("mark read",e)}}
+async function fetchMessages(){if(!user||!db)return;const {data,error}=await db.from("messages").select("*").or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order("created_at",{ascending:true}).limit(500);if(error){showErr("تعذر تحميل الرسائل: "+error.message);return}messages=data||[];const ids=messages.flatMap(m=>[m.sender_id,m.receiver_id]).filter(x=>x&&x!==user.id);await enrichContacts(ids);hideErr();updatePeer();await markCurrentRead()}
+async function sendPayload(raw){if(!user)return showErr("سجّل دخولك أولاً.");const to=partnerId||el("receiverIdInput").value.trim(),content=(raw||"").trim();if(!to)return togglePeerBar(),showErr("حدد الشخص أولاً.");if(to===user.id)return showErr("لا يمكنك مراسلة نفسك.");if(!content)return;el("sendBtn").disabled=true;hideErr();try{const row={sender_id:user.id,receiver_id:to,content};if(replyToId)row.reply_to_id=replyToId;const {error}=await db.from("messages").insert(row);if(error)throw error;partnerId=to;el("receiverIdInput").value=to;el("msgInput").value="";cancelReply();el("stickerTray").classList.remove("open");await fetchMessages()}catch(e){showErr("تعذر الإرسال: "+e.message)}finally{el("sendBtn").disabled=false}}
+function sendText(){if(editMessageId)return saveEditedMessage();sendPayload(el("msgInput").value)}function onEnter(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}}
+async function startChat(){buildTray();const to=(new URLSearchParams(location.search).get("to")||"").trim();if(to){partnerId=to;el("receiverIdInput").value=to}try{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data,error}=await db.auth.getSession();if(error)throw error;user=data?.session?.user||null;if(user){await loadKnownContacts();await fetchMessages()}else{el("peerSub").textContent="غير مسجل الدخول";renderStream()}}catch(e){showErr("تعذر الاتصال: "+e.message);renderStream()}}
+startChat();setInterval(()=>{if(user&&db)fetchMessages()},7000);
+</script></body></html>

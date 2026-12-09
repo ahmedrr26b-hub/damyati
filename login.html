@@ -4,49 +4,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تسجيل الدخول - دمياطي</title>
+  <meta name="theme-color" content="#103b3e">
+  <title>تسجيل الدخول | دمياطي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial;
-      background: #eef4fb;
-      text-align: center;
-      padding: 30px 15px;
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cairo", Arial, sans-serif;
+      background: #f5f6f8;
+      color: #1c2727;
     }
     .box {
-      background: white;
-      max-width: 380px;
-      margin: auto;
-      padding: 25px;
-      border-radius: 15px;
-    }
-    input, button {
       width: 100%;
-      box-sizing: border-box;
-      padding: 13px;
-      margin: 10px 0;
-      border-radius: 8px;
-      font-size: 16px;
+      max-width: 410px;
+      padding: 32px 25px;
+      background: #fff;
+      border: 1px solid #e5e8eb;
+      border-radius: 22px;
+      box-shadow: 0 15px 45px rgba(12,46,48,.08);
+      text-align: center;
     }
-    input { border: 1px solid #ccc; }
+    .logo {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: #14494c;
+      color: #c59b5f;
+      font-size: 27px;
+      font-weight: 800;
+    }
+    h2 {
+      margin: 0;
+      color: #14494c;
+      font-size: 25px;
+      font-weight: 800;
+    }
+    .subtitle {
+      margin: 8px 0 25px;
+      color: #6d7b7a;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      margin: 0 0 14px;
+      border: 1px solid #e5e8eb;
+      border-radius: 12px;
+      background: #fbfcfc;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      text-align: right;
+    }
+    input:focus {
+      border-color: #14494c;
+      box-shadow: 0 0 0 3px rgba(20,73,76,.08);
+    }
     button {
-      background: #1261a0;
-      color: white;
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
       border: 0;
+      border-radius: 12px;
+      background: #14494c;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    #message { color: #b00020; }
+    button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+    #message {
+      min-height: 25px;
+      margin: 16px 0 0;
+      color: #c93b32;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .footer {
+      margin-top: 20px;
+      color: #8a9695;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
 
 <div class="box">
+  <div class="logo">د</div>
   <h2>مرحبًا بك في دمياطي</h2>
-  <p>تسجيل الدخول إلى حسابك</p>
+  <p class="subtitle">سجّل الدخول وتابع عالم الأثاث والورش</p>
 
-  <input id="email" type="email" placeholder="البريد الإلكتروني">
-  <input id="password" type="password" placeholder="كلمة المرور">
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="البريد الإلكتروني"
+      autocomplete="email" required>
+    <input id="password" type="password" placeholder="كلمة المرور"
+      autocomplete="current-password" required>
+    <button id="loginButton" type="submit">دخول إلى حسابك</button>
+  </form>
 
-  <button onclick="login()">دخول</button>
-  <p id="message"></p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div class="footer">دمياطي · سوق الأثاث والورش</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -56,39 +128,63 @@ const SUPABASE_KEY = "sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// السماح فقط بصفحات التحويل المحددة
 const params = new URLSearchParams(window.location.search);
 const requestedPage = params.get("next");
 
-const allowedPages = ["admin.html", "market.html", "index.html", "profile.html"];
+const allowedPages = [
+  "admin.html",
+  "market.html",
+  "index.html",
+  "profile.html"
+];
 
 const destination = allowedPages.includes(requestedPage)
   ? requestedPage
   : "market.html";
 
-async function login() {
+document.getElementById("loginForm").addEventListener("submit", login);
+
+async function login(event) {
+  event.preventDefault();
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("message");
+  const button = document.getElementById("loginButton");
 
   if (!email || !password) {
-    message.textContent = "اكتب البريد الإلكتروني وكلمة المرور";
+    message.textContent = "اكتب البريد الإلكتروني وكلمة المرور.";
     return;
   }
 
-  message.textContent = "جارٍ تسجيل الدخول...";
+  button.disabled = true;
+  button.textContent = "جارٍ تسجيل الدخول...";
+  message.style.color = "#6d7b7a";
+  message.textContent = "يرجى الانتظار...";
 
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if (error) {
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error("لم يتم العثور على بيانات الحساب.");
+    }
+
+    message.style.color = "#14494c";
+    message.textContent = "تم تسجيل الدخول بنجاح.";
+
+    window.location.replace(destination);
+
+  } catch (error) {
+    message.style.color = "#c93b32";
     message.textContent = "تعذر الدخول: " + error.message;
-    return;
+    button.disabled = false;
+    button.textContent = "دخول إلى حسابك";
   }
-
-  window.location.href = destination;
 }
 </script>
 

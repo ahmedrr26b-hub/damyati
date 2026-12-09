@@ -1,265 +1,43 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#0c2e30">
-<title>الرسائل | دمياطي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#0c2e30"><title>الرسائل | دمياطي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--petrol:#14494c;--petrol-dark:#0c2e30;--petrol-soft:#ebf3f2;--gold:#c59b5f;--gold-soft:#fbf6ee;--bg:#efeae2;--surface:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;--danger:#c93b32}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:#f2f4f6;color:var(--text);padding-bottom:88px}
-button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
-.wa-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--petrol-dark),var(--petrol));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 12px rgba(12,46,48,.16)}
-.h-btn{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:17px;display:grid;place-items:center;flex-shrink:0}
-.wa-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.16);border:1.5px solid var(--gold);color:#f7e4c4;display:grid;place-items:center;font-weight:900;font-size:16px;flex-shrink:0}
-.wa-title-wrap{flex:1;min-width:0}.wa-title{font-size:15px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wa-sub{font-size:11px;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wa-home{text-decoration:none;color:#fff;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;flex-shrink:0}
-.wrap{max-width:650px;margin:10px auto 0;padding:0 10px}
-.peer-box{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;gap:8px;align-items:center}
-.peer-box.open{display:flex}.peer-box input{flex:1;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;background:#f8f9fa;outline:none}.peer-box input:focus{border-color:var(--petrol);background:#fff}
-.chats-box{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 16px rgba(12,46,48,.07)}
-.chats-head{display:flex;align-items:center;justify-content:space-between;font-weight:900;color:var(--petrol-dark);font-size:14px;margin-bottom:8px}
-.chats-hint{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
-.chats-list{display:flex;flex-direction:column;gap:7px;max-height:310px;overflow:auto}
-.chat-row{width:100%;border:1px solid var(--line);background:#f9fafb;text-align:right;padding:9px 11px;border-radius:14px;display:flex;align-items:center;gap:10px}
-.chat-row.active,.chat-row:hover{background:var(--petrol-soft);border-color:var(--petrol)}
-.chat-mini-av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--petrol-soft);color:var(--petrol-dark);border:1px solid var(--gold);display:grid;place-items:center;font-weight:900;font-size:15px;flex-shrink:0}
-.chat-mini-txt{flex:1;min-width:0}.chat-mini-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.chat-mini-name{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-mini-time{font-size:10.5px;color:var(--muted);flex-shrink:0}
-.chat-mini-last{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.unread-badge{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--gold);color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-right:6px}.read-mark{color:#8fd4d0;font-weight:900;margin-right:5px}
-.chat-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(12,46,48,.07)}
-.messages-area{min-height:340px;max-height:56vh;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background-color:var(--bg);background-image:radial-gradient(rgba(20,73,76,.06) 1px,transparent 0);background-size:18px 18px}
-.empty-bubble{margin:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:center;max-width:320px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.empty-title{font-weight:900;color:var(--petrol-dark);font-size:14.5px;margin-bottom:4px}.empty-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
-.empty-cta{display:inline-block;margin-top:10px;text-decoration:none;background:var(--petrol);color:#fff;padding:8px 18px;border-radius:11px;font-size:12.5px;font-weight:800}
-.m-row{display:flex;flex-direction:column;max-width:82%}.m-row.me{align-self:flex-start}.m-row.other{align-self:flex-end}
-.m-bubble{padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.m-row.me .m-bubble{background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));color:#fff;border-top-right-radius:4px}.m-row.other .m-bubble{background:#fff;color:var(--text);border-top-left-radius:4px}
-.m-sticker{background:var(--gold-soft)!important;color:#66420e!important;border:1.5px solid #e4c898;font-weight:800;font-size:14.5px}
-.m-time{font-size:10px;color:#5d6c6a;margin-top:2px;padding:0 4px}.m-row.me .m-time{align-self:flex-start}.m-row.other .m-time{align-self:flex-end}
-.err-msg{display:none;margin:8px 10px 0;padding:8px 12px;border-radius:11px;background:#fdecea;color:var(--danger);font-size:12px;font-weight:700;text-align:center}.err-msg.show{display:block}
-.tray{display:none;background:#fafbfc;border-top:1px solid var(--line);padding:10px 12px;max-height:190px;overflow:auto}.tray.open{display:block}
-.tray-lbl{font-size:11.5px;font-weight:800;color:var(--petrol-dark);margin-bottom:6px}.sticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.sticker-btn{border:1px solid #e4c898;background:var(--gold-soft);color:#66420e;border-radius:11px;padding:7px 9px;font-size:12px;font-weight:800;text-align:right}
-.sticker-btn:hover{background:#f5e4c3}.emoji-list{display:flex;flex-wrap:wrap;gap:6px}.emoji-chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 8px;font-size:17px;line-height:1.25}
-.composer{background:#f7f8fa;border-top:1px solid var(--line);padding:8px 10px;display:flex;align-items:flex-end;gap:7px}
-.emo-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px;display:grid;place-items:center;flex-shrink:0}
-.msg-ta{flex:1;min-width:0;min-height:40px;max-height:100px;resize:none;border:1px solid var(--line);border-radius:20px;padding:9px 14px;background:#fff;color:var(--text);font-size:13.5px;line-height:1.45;outline:none}
-.msg-ta:focus{border-color:var(--petrol)}.send-btn{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));color:#fff;font-size:17px;display:grid;place-items:center;flex-shrink:0}
-.bottom-nav{position:fixed;bottom:10px;left:12px;right:12px;z-index:30;max-width:560px;margin:0 auto;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(12,46,48,.12);padding:7px 6px}
-.bottom-nav a{flex:1;color:var(--muted);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:4px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom-nav a span{font-size:18px;line-height:1.1}.bottom-nav a.active,.bottom-nav a:hover{color:var(--petrol);background:var(--petrol-soft)}
-@media(min-width:700px){.wrap{margin-top:16px}.messages-area{max-height:62vh}}
-</style>
-</head>
+:root{--petrol:#14494c;--dark:#0c2e30;--soft:#ebf3f2;--gold:#c59b5f;--bg:#efeae2;--surface:#fff;--text:#1c2727;--muted:#6d7b7a;--line:#e5e8eb;--danger:#c93b32}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:#f2f4f6;color:var(--text);padding-bottom:85px}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55}.wa-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--dark),var(--petrol));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 12px #0c2e3029}.h-btn{width:38px;height:38px;border:0;border-radius:50%;background:#ffffff26;color:white;font-size:18px}.wa-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:var(--soft)}.wa-title-wrap{flex:1;min-width:0}.wa-title{font-size:15px;font-weight:900}.wa-sub{font-size:11px;color:#ffffffc9}.wa-home{color:#fff;text-decoration:none;background:#ffffff26;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:800}.wrap{max-width:680px;margin:10px auto;padding:0 10px}.peer-box{display:none;background:white;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;gap:8px}.peer-box.open{display:flex}.peer-box input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px}.chats-box,.chat-card{background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;box-shadow:0 4px 16px #0c2e3010}.chats-box{padding:12px}.chats-head{font-weight:900;color:var(--dark);margin-bottom:8px}.chats-hint{font-size:11px;color:var(--muted);font-weight:600}.chats-list{display:flex;flex-direction:column;gap:7px;max-height:280px;overflow:auto}.chat-row{width:100%;border:1px solid var(--line);background:#f9fafb;text-align:right;padding:9px 11px;border-radius:13px;display:flex;align-items:center;gap:10px}.chat-row.active{background:var(--soft);border-color:var(--petrol)}.chat-mini-av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:var(--soft)}.chat-mini-txt{flex:1;min-width:0}.chat-mini-top{display:flex;justify-content:space-between;gap:6px}.chat-mini-name{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-mini-time,.m-time{font-size:10px;color:var(--muted)}.chat-mini-last{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.unread-badge{min-width:21px;height:21px;padding:0 6px;border-radius:20px;background:var(--gold);color:white;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-right:5px}.read-mark{color:#8fd4d0;font-weight:900;margin-right:5px}.messages-area{min-height:340px;max-height:58vh;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px;background-color:var(--bg);background-image:radial-gradient(#14494c0f 1px,transparent 0);background-size:18px 18px}.empty-bubble{margin:auto;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;max-width:320px}.empty-title{font-weight:900;color:var(--dark)}.empty-desc{font-size:12px;color:var(--muted)}.m-row{display:flex;flex-direction:column;max-width:86%;position:relative}.m-row.me{align-self:flex-start}.m-row.other{align-self:flex-end}.m-bubble{padding:9px 12px;border-radius:15px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 1px 2px #00000012;white-space:pre-wrap}.m-row.me .m-bubble{background:linear-gradient(135deg,var(--petrol),var(--dark));color:white;border-top-right-radius:4px}.m-row.other .m-bubble{background:white;color:var(--text);border-top-left-radius:4px}.m-bubble.deleted{font-style:italic;opacity:.75}.reply-quote{border-right:3px solid var(--gold);background:#0000000c;border-radius:8px;padding:5px 8px;margin-bottom:6px;font-size:11px;max-width:100%;overflow:hidden}.m-row.me .reply-quote{background:#ffffff18}.reply-quote strong{display:block;font-size:10px;margin-bottom:2px}.m-meta{display:flex;align-items:center;gap:8px;margin-top:3px;padding:0 4px}.m-actions{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}.m-action{border:1px solid var(--line);background:white;color:var(--petrol);border-radius:9px;padding:3px 8px;font-size:10px;font-weight:800}.m-row.me .m-action{background:#f5f8f8}.err-msg{display:none;margin:8px;padding:8px;border-radius:10px;background:#fdecea;color:var(--danger);font-size:12px;text-align:center}.err-msg.show{display:block}.tray{display:none;background:#fafbfc;border-top:1px solid var(--line);padding:10px;max-height:180px;overflow:auto}.tray.open{display:block}.sticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}.sticker-btn,.emoji-chip{border:1px solid #e4c898;background:#fbf6ee;border-radius:10px;padding:7px;font-size:12px}.emoji-list{display:flex;flex-wrap:wrap;gap:5px}.emoji-chip{font-size:18px;background:white;border-color:var(--line)}.composer{background:#f7f8fa;border-top:1px solid var(--line);padding:8px;display:flex;align-items:flex-end;gap:7px}.emo-btn,.send-btn{width:41px;height:41px;border-radius:50%;border:1px solid var(--line);background:white;font-size:19px;flex-shrink:0}.send-btn{background:linear-gradient(135deg,var(--petrol),var(--dark));color:white;border:0}.msg-ta{flex:1;min-width:0;min-height:41px;max-height:100px;resize:none;border:1px solid var(--line);border-radius:20px;padding:9px 13px;background:white;font-size:13px;outline:none}.reply-compose{display:none;padding:7px 12px;background:var(--gold-soft,#fbf6ee);border-top:1px solid var(--line);font-size:11px}.reply-compose.show{display:flex;align-items:center;gap:8px}.reply-compose span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reply-compose button{border:0;background:transparent;font-size:18px}.bottom-nav{position:fixed;bottom:9px;left:12px;right:12px;z-index:30;max-width:560px;margin:auto;display:flex;justify-content:space-around;background:#fffffff2;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:7px}.bottom-nav a{flex:1;color:var(--muted);text-decoration:none;text-align:center;font-size:11px;font-weight:700;padding:4px;display:flex;flex-direction:column;gap:2px}.bottom-nav a span{font-size:18px}.bottom-nav a.active{color:var(--petrol);background:var(--soft);border-radius:10px}@media(min-width:700px){.messages-area{max-height:62vh}}
+</style></head>
 <body>
-<header class="wa-header">
-  <button type="button" class="h-btn" onclick="scrollToChats()" title="محادثاتي" aria-label="محادثاتي">☰</button>
-  <img id="peerAvatar" class="wa-avatar" src="https://placehold.co/80x80/ebf3f2/14494c?text=D" alt="">
-  <div class="wa-title-wrap"><div class="wa-title" id="peerName">محادثات دمياطي</div><div class="wa-sub" id="peerSub">محادثاتك الخاصة تظهر هنا</div></div>
-  <button type="button" class="h-btn" onclick="togglePeerBar()" title="بدء محادثة جديدة" aria-label="بدء محادثة جديدة">👤</button>
-  <a class="wa-home" href="index.html">الرئيسية</a>
-</header>
-
-<div class="wrap">
-  <div class="peer-box" id="peerBar">
-    <input id="receiverIdInput" type="text" placeholder="أدخل معرف الشخص (User ID) لفتح محادثته الخاصة" oninput="updatePeer()">
-    <button type="button" class="wa-home" style="border:0;background:var(--petrol)" onclick="openTypedPeer()">فتح</button>
-  </div>
-
-  <section class="chats-box" id="chatsBox">
-    <div class="chats-head"><div><div>محادثاتي</div><div class="chats-hint">اختر محادثة لعرض الرسائل</div></div></div>
-    <div class="chats-list" id="chatsList"><div class="chat-mini-last" style="padding:6px">جارٍ تحميل المحادثات...</div></div>
-  </section>
-
-  <section class="chat-card">
-    <div id="messagesArea" class="messages-area">
-      <div class="empty-bubble"><div class="empty-title">مرحباً بك في رسائل دمياطي</div><div class="empty-desc">جارٍ التحقق من الحساب والمحادثات الخاصة...</div></div>
-    </div>
-    <div id="errBox" class="err-msg"></div>
-    <div class="tray" id="stickerTray"><div class="tray-lbl">✦ استيكرات دمياطي الجاهزة</div><div class="sticker-grid" id="stickerGrid"></div><div class="tray-lbl">إيموجي سريع</div><div class="emoji-list" id="emojiGrid"></div></div>
-    <div class="composer">
-      <button type="button" class="emo-btn" onclick="toggleTray()" title="الاستيكرات" aria-label="الاستيكرات">😊</button>
-      <textarea id="msgInput" class="msg-ta" rows="1" placeholder="اكتب رسالتك في هذه المحادثة الخاصة..." onkeydown="onEnter(event)"></textarea>
-      <button type="button" id="sendBtn" class="send-btn" onclick="sendText()" title="إرسال" aria-label="إرسال">➤</button>
-    </div>
-  </section>
-</div>
-
-<nav class="bottom-nav">
-  <a href="index.html"><span>🏠</span>الرئيسية</a><a href="reels.html"><span>🎬</span>الريلز</a><a href="messages.html" class="active"><span>💬</span>الرسائل</a><a href="profile.html"><span>👤</span>حسابي</a>
-</nav>
-
+<header class="wa-header"><button class="h-btn" onclick="scrollToChats()" aria-label="محادثاتي">☰</button><img id="peerAvatar" class="wa-avatar" src="https://placehold.co/80x80/ebf3f2/14494c?text=D" alt=""><div class="wa-title-wrap"><div class="wa-title" id="peerName">محادثات دمياطي</div><div class="wa-sub" id="peerSub">محادثاتك الخاصة تظهر هنا</div></div><button class="h-btn" onclick="togglePeerBar()" aria-label="محادثة جديدة">👤</button><a class="wa-home" href="index.html">الرئيسية</a></header>
+<div class="wrap"><div class="peer-box" id="peerBar"><input id="receiverIdInput" placeholder="أدخل معرف الشخص (User ID)"><button class="wa-home" style="border:0;background:var(--petrol)" onclick="openTypedPeer()">فتح</button></div>
+<section class="chats-box" id="chatsBox"><div class="chats-head">محادثاتي<div class="chats-hint">اختر محادثة لعرض الرسائل</div></div><div class="chats-list" id="chatsList">جارٍ تحميل المحادثات...</div></section>
+<section class="chat-card"><div id="messagesArea" class="messages-area"><div class="empty-bubble">جارٍ التحقق من الحساب والمحادثات...</div></div><div id="errBox" class="err-msg"></div><div class="tray" id="stickerTray"><b>استيكرات دمياطي</b><div class="sticker-grid" id="stickerGrid"></div><b>إيموجي سريع</b><div class="emoji-list" id="emojiGrid"></div></div><div class="reply-compose" id="replyCompose"><span id="replyLabel">الرد على رسالة</span><button onclick="cancelReply()">×</button></div><div class="composer"><button class="emo-btn" onclick="toggleTray()">😊</button><textarea id="msgInput" class="msg-ta" rows="1" placeholder="اكتب رسالتك..." onkeydown="onEnter(event)"></textarea><button id="sendBtn" class="send-btn" onclick="sendText()">➤</button></div></section></div>
+<nav class="bottom-nav"><a href="index.html"><span>🏠</span>الرئيسية</a><a href="reels.html"><span>🎬</span>الريلز</a><a href="messages.html" class="active"><span>💬</span>الرسائل</a><a href="profile.html"><span>👤</span>حسابي</a></nav>
 <script>
-const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co";
-const SUPABASE_KEY="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk";
-const DEFAULT_AVATAR="https://placehold.co/80x80/ebf3f2/14494c?text=D";
-const STICKERS=["🪑 أثاث دمياطي أصيل","🪵 خشب زان طبيعي","✨ تشطيب فاخر من الورشة","🚚 توصيل متاح للمحافظات","💰 السعر قابل للتفاهم","📞 نتواصل تليفون للتفاصيل"];
-const EMOJIS=["👍","❤️","😊","🙏","🔥","💯","🛋️","✨","👌","🤝"];
-let db=null,user=null,messages=[],partnerId="";
-const contactsMeta=new Map();
-
-function getContactInfo(id){
-  return contactsMeta.get(id)||{name:"عضو ("+String(id||"").slice(0,6)+")",avatar:DEFAULT_AVATAR};
-}
-async function markCurrentThreadRead(){
-  if(!user||!db||!partnerId||partnerId===user.id)return;
-  const hasUnread=messages.some(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at);
-  if(!hasUnread)return;
-  try{
-    const {error}=await db.rpc("mark_messages_read",{p_sender_id:partnerId});
-    if(error)throw error;
-    const now=new Date().toISOString();
-    messages=messages.map(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at?{...m,read_at:now}:m);
-    renderChatsList();renderStream();
-  }catch(err){console.error("mark_messages_read:",err);}
-}
-function chooseName(row){
-  const keys=["showroom_name","full_name","display_name","user_name","name","store_name","business_name","username"];
-  for(const k of keys){const v=row?.[k];if(typeof v==="string"&&v.trim())return v.trim();}
-  return "";
-}
-function chooseAvatar(row){
-  const keys=["avatar_url","user_avatar","avatar","photo_url","image_url","profile_image"];
-  for(const k of keys){const v=row?.[k];if(typeof v==="string"&&v.trim())return v.trim();}
-  return DEFAULT_AVATAR;
-}
-function saveContact(id,row){
-  if(!id||!row)return;
-  const old=getContactInfo(id),name=chooseName(row),avatar=chooseAvatar(row);
-  contactsMeta.set(id,{name:name||old.name,avatar:avatar!==DEFAULT_AVATAR?avatar:old.avatar});
-}
-async function loadKnownContacts(){
-  if(!db)return;
-  try{
-    const [pRes,rRes]=await Promise.all([
-      db.from("posts").select("user_id,user_name,user_avatar").limit(200),
-      db.from("reels").select("user_id,user_name,user_avatar").limit(200)
-    ]);
-    for(const r of [...(pRes.data||[]),...(rRes.data||[])])if(r.user_id)saveContact(r.user_id,{user_name:r.user_name,user_avatar:r.user_avatar});
-  }catch(_){}
-}
-async function enrichContactsFromProfiles(ids){
-  const unique=[...new Set((ids||[]).filter(Boolean))];
-  if(!unique.length||!db)return;
-  // الاسم والصورة محفوظان في بيانات Auth وليس في جدول profiles.
-  try{
-    const {data,error}=await db.functions.invoke("get-chat-contacts",{body:{user_ids:unique}});
-    if(error)throw error;
-    const rows=Array.isArray(data?.contacts)?data.contacts:[];
-    rows.forEach(row=>{
-      if(!row?.id)return;
-      const name=String(row.name||row.full_name||row.showroom_name||row.display_name||"").trim();
-      const avatar=String(row.avatar_url||row.avatar||"").trim();
-      const old=getContactInfo(row.id);
-      contactsMeta.set(row.id,{name:name||old.name,avatar:avatar||old.avatar});
-    });
-  }catch(err){
-    console.error("get-chat-contacts:",err);
-    showErr("تعذر جلب أسماء الأعضاء. تأكد من نشر وظيفة get-chat-contacts في Supabase.");
-  }
-}
-
-function buildTray(){
-  const sBox=document.getElementById("stickerGrid"),eBox=document.getElementById("emojiGrid");sBox.innerHTML="";
-  STICKERS.forEach(st=>{const b=document.createElement("button");b.type="button";b.className="sticker-btn";b.textContent=st;b.addEventListener("click",()=>sendPayload(st));sBox.appendChild(b);});
-  eBox.innerHTML="";EMOJIS.forEach(em=>{const b=document.createElement("button");b.type="button";b.className="emoji-chip";b.textContent=em;b.addEventListener("click",()=>{const inp=document.getElementById("msgInput");inp.value+=em;inp.focus();});eBox.appendChild(b);});
-}
-function toggleTray(force){const t=document.getElementById("stickerTray");t.classList.toggle("open",typeof force==="boolean"?force:!t.classList.contains("open"));}
-function togglePeerBar(force){const p=document.getElementById("peerBar"),open=typeof force==="boolean"?force:!p.classList.contains("open");p.classList.toggle("open",open);if(open)document.getElementById("receiverIdInput").focus();}
-function scrollToChats(){document.getElementById("chatsBox").scrollIntoView({behavior:"smooth",block:"start"});}
-function openTypedPeer(){const id=document.getElementById("receiverIdInput").value.trim();if(!id){showErr("أدخل معرف الشخص أولاً.");return;}partnerId=id;updatePeer();togglePeerBar(false);renderStream();}
-function showErr(msg){const el=document.getElementById("errBox");el.textContent=msg;el.classList.add("show");}
-function hideErr(){const el=document.getElementById("errBox");el.textContent="";el.classList.remove("show");}
-function formatClock(iso){if(!iso)return"";try{return new Date(iso).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});}catch(_){return"";}}
-function updatePeer(){
-  const input=document.getElementById("receiverIdInput");if(input&&input.value.trim()!==partnerId&&document.activeElement!==input)input.value=partnerId;
-  const av=document.getElementById("peerAvatar");
-  if(partnerId){const info=getContactInfo(partnerId);document.getElementById("peerName").textContent=info.name;av.src=info.avatar;document.getElementById("peerSub").textContent="محادثة خاصة";}
-  else{document.getElementById("peerName").textContent="محادثات دمياطي";av.src=DEFAULT_AVATAR;document.getElementById("peerSub").textContent=user?"اختر محادثة من القائمة الظاهرة بالأسفل":"غير مسجل الدخول";}
-  renderChatsList();renderStream();
-}
-function renderChatsList(){
-  const list=document.getElementById("chatsList");if(!user)return;
-  const threads=new Map();
-  messages.forEach(m=>{
-    const other=m.sender_id===user.id?m.receiver_id:m.sender_id;if(!other||other===user.id)return;
-    const previous=threads.get(other);
-    if(!previous||new Date(m.created_at||0)>=new Date(previous.lastTime||0))threads.set(other,{lastText:m.content||"",lastTime:m.created_at||""});
-  });
-  if(partnerId&&partnerId!==user.id&&!threads.has(partnerId))threads.set(partnerId,{lastText:"محادثة جديدة",lastTime:""});
-  if(!threads.size){list.innerHTML='<div class="chat-mini-last" style="padding:8px">لا توجد محادثات بعد. ابدأ محادثة من ملف عضو أو منشور أو أدخل معرفه من زر الشخص بالأعلى.</div>';return;}
-  list.innerHTML="";
-  [...threads.entries()].sort((a,b)=>new Date(b[1].lastTime||0)-new Date(a[1].lastTime||0)).forEach(([pid,meta])=>{
-    const contact=getContactInfo(pid),row=document.createElement("button");row.type="button";row.className="chat-row"+(pid===partnerId?" active":"");
-    const av=document.createElement("img");av.className="chat-mini-av";av.src=contact.avatar;av.alt="";av.onerror=()=>{av.src=DEFAULT_AVATAR;};
-    const txt=document.createElement("div");txt.className="chat-mini-txt";
-    const top=document.createElement("div");top.className="chat-mini-top";
-    const nm=document.createElement("div");nm.className="chat-mini-name";nm.textContent=contact.name;
-    const tm=document.createElement("div");tm.className="chat-mini-time";tm.textContent=formatClock(meta.lastTime);
-    const pv=document.createElement("div");pv.className="chat-mini-last";pv.textContent=meta.lastText;
-    const unread=messages.filter(m=>m.sender_id===pid&&m.receiver_id===user.id&&!m.read_at).length;
-    if(unread){const badge=document.createElement("span");badge.className="unread-badge";badge.textContent=unread>99?"99+":String(unread);tm.appendChild(badge);}
-    const lastMessage=messages.filter(m=>(m.sender_id===user.id&&m.receiver_id===pid)||(m.sender_id===pid&&m.receiver_id===user.id)).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
-    if(lastMessage&&lastMessage.sender_id===user.id){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=lastMessage.read_at?"✓✓":"✓";pv.textContent="";pv.append(document.createTextNode(meta.lastText),mark);}
-    top.append(nm,tm);txt.append(top,pv);row.append(av,txt);
-    row.addEventListener("click",async()=>{partnerId=pid;document.getElementById("receiverIdInput").value=pid;hideErr();updatePeer();await markCurrentThreadRead();});
-    list.appendChild(row);
-  });
-}
-function renderStream(){
-  const box=document.getElementById("messagesArea");
-  if(!user){box.innerHTML='<div class="empty-bubble"><div class="empty-title">سجّل دخولك لفتح محادثاتك</div><div class="empty-desc">كل شخص له محادثة خاصة مستقلة مع الورش والمعارض والأعضاء.</div><a href="index.html" class="empty-cta">الذهاب إلى الرئيسية</a></div>';return;}
-  if(!partnerId){box.innerHTML='<div class="empty-bubble"><div class="empty-title">اختر محادثة شخصية</div><div class="empty-desc">قائمة محادثاتك ظاهرة أعلى هذه المساحة. اضغط على أي عضو لفتح المحادثة.</div></div>';return;}
-  const threadMsgs=messages.filter(m=>(m.sender_id===user.id&&m.receiver_id===partnerId)||(m.sender_id===partnerId&&m.receiver_id===user.id));
-  if(!threadMsgs.length){const contact=getContactInfo(partnerId);box.innerHTML="";const empty=document.createElement("div");empty.className="empty-bubble";const title=document.createElement("div");title.className="empty-title";title.textContent="محادثة خاصة مع "+contact.name;const desc=document.createElement("div");desc.className="empty-desc";desc.textContent="لا توجد رسائل بعد في هذه المحادثة. ابدأ الرسالة الأولى أو اختر استيكر من 😊";empty.append(title,desc);box.appendChild(empty);return;}
-  box.innerHTML="";
-  threadMsgs.forEach(m=>{const mine=m.sender_id===user.id,row=document.createElement("div");row.className="m-row "+(mine?"me":"other");const bubble=document.createElement("div");bubble.className="m-bubble"+(STICKERS.includes(m.content)?" m-sticker":"");bubble.textContent=m.content||"";const time=document.createElement("div");time.className="m-time";time.textContent=formatClock(m.created_at);if(mine){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=m.read_at?" ✓✓":" ✓";mark.title=m.read_at?"تمت القراءة":"تم الإرسال";time.appendChild(mark);}row.append(bubble,time);box.appendChild(row);});
-  box.scrollTop=box.scrollHeight;
-}
-async function fetchMessages(){
-  if(!user||!db)return;
-  const {data,error}=await db.from("messages").select("*").or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order("created_at",{ascending:true}).limit(300);
-  if(error){showErr("تعذر تحميل الرسائل: "+error.message);return;}
-  hideErr();messages=data||[];
-  const ids=messages.flatMap(m=>[m.sender_id,m.receiver_id]).filter(id=>id&&id!==user.id);
-  await enrichContactsFromProfiles(ids);
-  updatePeer();
-  await markCurrentThreadRead();
-}
-async function sendPayload(rawText){
-  if(!user||!db){showErr("سجّل دخولك أولاً لإرسال الرسائل.");return;}
-  const to=partnerId||document.getElementById("receiverIdInput").value.trim(),text=(rawText||"").trim();
-  if(!to){togglePeerBar(true);showErr("حدد الشخص أولاً.");return;}
-  if(to===user.id){showErr("لا يمكنك مراسلة نفسك.");return;}if(!text)return;
-  const btn=document.getElementById("sendBtn");btn.disabled=true;hideErr();
-  try{
-    const {error}=await db.from("messages").insert({sender_id:user.id,receiver_id:to,content:text});
-    if(error)throw error;partnerId=to;document.getElementById("receiverIdInput").value=to;document.getElementById("msgInput").value="";toggleTray(false);await fetchMessages();
-  }catch(err){showErr("تعذر الإرسال: "+(err.message||"خطأ غير معروف"));}
-  finally{btn.disabled=false;}
-}
-function sendText(){sendPayload(document.getElementById("msgInput").value);}
-function onEnter(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText();}}
-async function startChat(){
-  buildTray();const params=new URLSearchParams(location.search),to=(params.get("to")||"").trim();
-  if(to){partnerId=to;document.getElementById("receiverIdInput").value=to;}
-  try{
-    if(!window.supabase){document.getElementById("peerSub").textContent="تعذر تحميل مكتبة الاتصال";renderStream();return;}
-    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    const {data,error}=await db.auth.getSession();if(error)throw error;user=data?.session?.user||null;
-    if(user){await loadKnownContacts();await fetchMessages();}
-    else{document.getElementById("peerSub").textContent="غير مسجل الدخول";renderStream();}
-  }catch(err){document.getElementById("peerSub").textContent="تنبيه اتصال";renderStream();showErr("ملاحظة: "+(err.message||"تعذر الاتصال بقاعدة البيانات"));}
-}
-startChat();
-// تحديث المحادثات دوريًا لإظهار الرسائل الجديدة وحالة القراءة دون إعادة تحميل الصفحة.
-setInterval(()=>{if(user&&db)fetchMessages();},7000);
-</script>
-</body>
-</html>
+const SUPABASE_URL="https://lytlefegtvcjgfvfbwnu.supabase.co",SUPABASE_KEY="sb_publishable_sIBXEfGZV73j0kDb27oykw_KsPcD0dk",DEFAULT_AVATAR="https://placehold.co/80x80/ebf3f2/14494c?text=D";
+const STICKERS=["🪑 أثاث دمياطي أصيل","🪵 خشب زان طبيعي","✨ تشطيب فاخر من الورشة","🚚 توصيل متاح للمحافظات","💰 السعر قابل للتفاهم","📞 نتواصل تليفون للتفاصيل"],EMOJIS=["👍","❤️","😊","🙏","🔥","💯","🛋️","✨","👌","🤝"];
+let db=null,user=null,messages=[],partnerId="",replyToId=null;const contactsMeta=new Map();
+function el(id){return document.getElementById(id)}function safeText(v){return String(v??"")}function getContactInfo(id){return contactsMeta.get(id)||{name:"عضو ("+String(id||"").slice(0,6)+")",avatar:DEFAULT_AVATAR}}
+function chooseName(r){for(const k of ["showroom_name","full_name","display_name","user_name","name","store_name","business_name","username"]){if(typeof r?.[k]==="string"&&r[k].trim())return r[k].trim()}return ""}function chooseAvatar(r){for(const k of ["avatar_url","user_avatar","avatar","photo_url","image_url","profile_image"]){if(typeof r?.[k]==="string"&&r[k].trim())return r[k].trim()}return DEFAULT_AVATAR}
+function saveContact(id,r){if(!id||!r)return;const old=getContactInfo(id);contactsMeta.set(id,{name:chooseName(r)||old.name,avatar:chooseAvatar(r)!==DEFAULT_AVATAR?chooseAvatar(r):old.avatar})}
+async function loadKnownContacts(){if(!db)return;try{const [p,r]=await Promise.all([db.from("posts").select("user_id,user_name,user_avatar").limit(200),db.from("reels").select("user_id,user_name,user_avatar").limit(200)]);for(const x of [...(p.data||[]),...(r.data||[])])if(x.user_id)saveContact(x.user_id,x)}catch(e){console.warn(e)}}
+async function enrichContacts(ids){const unique=[...new Set(ids.filter(Boolean))];if(!unique.length)return;try{const {data,error}=await db.functions.invoke("get-chat-contacts",{body:{user_ids:unique}});if(error)throw error;(data?.contacts||[]).forEach(r=>{if(r.id)saveContact(r.id,{full_name:r.name,avatar_url:r.avatar_url})})}catch(e){console.error(e);showErr("تعذر جلب بعض أسماء الأعضاء. راجع وظيفة get-chat-contacts.")}}
+function showErr(t){el("errBox").textContent=t;el("errBox").classList.add("show")}function hideErr(){el("errBox").textContent="";el("errBox").classList.remove("show")}function clock(v){return v?new Date(v).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):""}
+function togglePeerBar(){el("peerBar").classList.toggle("open");if(el("peerBar").classList.contains("open"))el("receiverIdInput").focus()}function scrollToChats(){el("chatsBox").scrollIntoView({behavior:"smooth"})}function openTypedPeer(){const id=el("receiverIdInput").value.trim();if(!id)return showErr("أدخل معرف الشخص أولاً.");if(id===user?.id)return showErr("لا يمكنك مراسلة نفسك.");partnerId=id;el("peerBar").classList.remove("open");updatePeer();markCurrentRead()}
+function toggleTray(){el("stickerTray").classList.toggle("open")}function buildTray(){STICKERS.forEach(s=>{const b=document.createElement("button");b.className="sticker-btn";b.textContent=s;b.onclick=()=>sendPayload(s);el("stickerGrid").append(b)});EMOJIS.forEach(s=>{const b=document.createElement("button");b.className="emoji-chip";b.textContent=s;b.onclick=()=>{el("msgInput").value+=s;el("msgInput").focus()};el("emojiGrid").append(b)})}
+function updatePeer(){const av=el("peerAvatar");if(partnerId){const c=getContactInfo(partnerId);el("peerName").textContent=c.name;av.src=c.avatar;el("peerSub").textContent="محادثة خاصة"}else{el("peerName").textContent="محادثات دمياطي";av.src=DEFAULT_AVATAR;el("peerSub").textContent=user?"اختر محادثة من القائمة":"غير مسجل الدخول"}renderChats();renderStream()}
+function visibleToMe(m){return !(m.sender_id===user.id&&m.deleted_for_sender_at)&&!(m.receiver_id===user.id&&m.deleted_for_receiver_at)}
+function renderChats(){if(!user)return;const list=el("chatsList"),threads=new Map();messages.filter(visibleToMe).forEach(m=>{const other=m.sender_id===user.id?m.receiver_id:m.sender_id;if(!other||other===user.id)return;const old=threads.get(other);if(!old||new Date(m.created_at)>=new Date(old.lastTime))threads.set(other,{lastText:m.content,lastTime:m.created_at})});if(partnerId&&!threads.has(partnerId))threads.set(partnerId,{lastText:"محادثة جديدة",lastTime:""});list.innerHTML="";if(!threads.size){list.textContent="لا توجد محادثات بعد. ابدأ محادثة من ملف عضو أو أدخل معرفه من زر الشخص بالأعلى.";return}const sorted=[...threads.entries()].sort((a,b)=>new Date(b[1].lastTime||0)-new Date(a[1].lastTime||0));sorted.forEach(([pid,meta])=>{const c=getContactInfo(pid),row=document.createElement("button");row.className="chat-row"+(pid===partnerId?" active":"");const av=document.createElement("img");av.className="chat-mini-av";av.src=c.avatar;av.onerror=()=>av.src=DEFAULT_AVATAR;const txt=document.createElement("div");txt.className="chat-mini-txt";const top=document.createElement("div");top.className="chat-mini-top";const name=document.createElement("b");name.className="chat-mini-name";name.textContent=c.name;const time=document.createElement("span");time.className="chat-mini-time";time.textContent=clock(meta.lastTime);top.append(name,time);const last=document.createElement("div");last.className="chat-mini-last";last.textContent=meta.lastText||"رسالة";const unread=messages.filter(m=>m.sender_id===pid&&m.receiver_id===user.id&&!m.read_at&&visibleToMe(m)).length;if(unread){const badge=document.createElement("span");badge.className="unread-badge";badge.textContent=unread>99?"99+":unread;time.append(badge)}const latest=messages.filter(m=>(m.sender_id===user.id&&m.receiver_id===pid)||(m.sender_id===pid&&m.receiver_id===user.id)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];if(latest?.sender_id===user.id){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=latest.read_at?"✓✓":"✓";last.append(" ",mark)}txt.append(top,last);row.append(av,txt);row.onclick=async()=>{partnerId=pid;el("receiverIdInput").value=pid;hideErr();updatePeer();await markCurrentRead()};list.append(row)})}
+function renderStream(){const box=el("messagesArea");box.innerHTML="";if(!user){box.innerHTML='<div class="empty-bubble"><b>سجّل دخولك لفتح محادثاتك</b></div>';return}if(!partnerId){box.innerHTML='<div class="empty-bubble"><b>اختر محادثة</b><div class="empty-desc">قائمة محادثاتك ظاهرة بالأعلى.</div></div>';return}const thread=messages.filter(m=>((m.sender_id===user.id&&m.receiver_id===partnerId)||(m.sender_id===partnerId&&m.receiver_id===user.id))&&visibleToMe(m));if(!thread.length){box.innerHTML='<div class="empty-bubble"><b>ابدأ محادثتك مع '+escapeHtml(getContactInfo(partnerId).name)+'</b><div class="empty-desc">لا توجد رسائل بعد.</div></div>';return}thread.forEach(m=>{const mine=m.sender_id===user.id,row=document.createElement("div");row.className="m-row "+(mine?"me":"other");const bubble=document.createElement("div");bubble.className="m-bubble";if(m.reply_to_id){const original=messages.find(x=>String(x.id)===String(m.reply_to_id));const quote=document.createElement("div");quote.className="reply-quote";const who=document.createElement("strong");who.textContent=original?(original.sender_id===user.id?"أنت":"الطرف الآخر"):"رسالة";const qtext=document.createElement("span");qtext.textContent=original?(original.content||"رسالة محذوفة"):"لم تعد الرسالة الأصلية متاحة";quote.append(who,qtext);bubble.append(quote)}const body=document.createElement("div");body.textContent=m.content||"";bubble.append(body);if(m.edited_at){const edited=document.createElement("small");edited.textContent=" (تم التعديل)";edited.style.opacity=".75";body.append(edited)}const meta=document.createElement("div");meta.className="m-meta";const time=document.createElement("span");time.className="m-time";time.textContent=clock(m.created_at);meta.append(time);if(mine){const mark=document.createElement("span");mark.className="read-mark";mark.textContent=m.read_at?"✓✓":"✓";mark.title=m.read_at?"تمت القراءة":"تم الإرسال";meta.append(mark)}const actions=document.createElement("div");actions.className="m-actions";actions.append(actionButton("رد",()=>setReply(m)),actionButton("نسخ",()=>copyMessage(m.content)));if(mine){actions.append(actionButton("تعديل",()=>editMessage(m)),actionButton("حذف لدى الجميع",()=>deleteEveryone(m),true))}actions.append(actionButton("حذف لديّ",()=>deleteForMe(m),true));row.append(bubble,meta,actions);box.append(row)});box.scrollTop=box.scrollHeight}
+function escapeHtml(s){return safeText(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function actionButton(label,fn,danger=false){const b=document.createElement("button");b.className="m-action";b.textContent=label;if(danger)b.style.color="var(--danger)";b.onclick=fn;return b}
+function setReply(m){replyToId=m.id;el("replyLabel").textContent="الرد على: "+(m.content||"").slice(0,90);el("replyCompose").classList.add("show");el("msgInput").focus()}function cancelReply(){replyToId=null;el("replyCompose").classList.remove("show")}
+async function copyMessage(text){try{await navigator.clipboard.writeText(text||"");}catch(e){showErr("تعذر النسخ من المتصفح.")}}
+async function editMessage(m){const value=prompt("عدّل رسالتك:",m.content||"");if(value===null||!value.trim()||value.trim()===m.content)return;try{const {data,error}=await db.rpc("edit_chat_message",{p_message_id:m.id,p_new_content:value.trim()});if(error)throw error;if(data!==true)throw new Error("لم يتم تعديل الرسالة؛ تأكد من أنك صاحبها.");await fetchMessages()}catch(e){showErr("تعذر تعديل الرسالة: "+e.message)}}
+async function deleteEveryone(m){if(!confirm("حذف الرسالة لدى الجميع؟ لا يمكن التراجع عن هذا الإجراء."))return;try{const {data,error}=await db.rpc("delete_chat_message_everyone",{p_message_id:m.id});if(error)throw error;if(data!==true)throw new Error("لا يمكن حذف هذه الرسالة.");await fetchMessages()}catch(e){showErr("تعذر الحذف لدى الجميع: "+e.message)}}
+async function deleteForMe(m){if(!confirm("إخفاء الرسالة من محادثتك؟"))return;try{const {data,error}=await db.rpc("delete_chat_message_me",{p_message_id:m.id});if(error)throw error;if(data!==true)throw new Error("تعذر إخفاء الرسالة.");await fetchMessages()}catch(e){showErr("تعذر الحذف: "+e.message)}}
+async function markCurrentRead(){if(!user||!partnerId)return;const unread=messages.some(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at&&!m.deleted_for_receiver_at);if(!unread)return;try{const {error}=await db.rpc("mark_messages_read",{p_sender_id:partnerId});if(error)throw error;const now=new Date().toISOString();messages=messages.map(m=>m.sender_id===partnerId&&m.receiver_id===user.id&&!m.read_at?{...m,read_at:now}:m);renderChats();renderStream()}catch(e){console.warn("mark read",e)}}
+async function fetchMessages(){if(!user||!db)return;const {data,error}=await db.from("messages").select("*").or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order("created_at",{ascending:true}).limit(500);if(error){showErr("تعذر تحميل الرسائل: "+error.message);return}messages=data||[];const ids=messages.flatMap(m=>[m.sender_id,m.receiver_id]).filter(x=>x&&x!==user.id);await enrichContacts(ids);hideErr();updatePeer();await markCurrentRead()}
+async function sendPayload(raw){if(!user)return showErr("سجّل دخولك أولاً.");const to=partnerId||el("receiverIdInput").value.trim(),content=(raw||"").trim();if(!to)return togglePeerBar(),showErr("حدد الشخص أولاً.");if(to===user.id)return showErr("لا يمكنك مراسلة نفسك.");if(!content)return;el("sendBtn").disabled=true;hideErr();try{const row={sender_id:user.id,receiver_id:to,content};if(replyToId)row.reply_to_id=replyToId;const {error}=await db.from("messages").insert(row);if(error)throw error;partnerId=to;el("receiverIdInput").value=to;el("msgInput").value="";cancelReply();el("stickerTray").classList.remove("open");await fetchMessages()}catch(e){showErr("تعذر الإرسال: "+e.message)}finally{el("sendBtn").disabled=false}}
+function sendText(){sendPayload(el("msgInput").value)}function onEnter(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}}
+async function startChat(){buildTray();const to=(new URLSearchParams(location.search).get("to")||"").trim();if(to){partnerId=to;el("receiverIdInput").value=to}try{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data,error}=await db.auth.getSession();if(error)throw error;user=data?.session?.user||null;if(user){await loadKnownContacts();await fetchMessages()}else{el("peerSub").textContent="غير مسجل الدخول";renderStream()}}catch(e){showErr("تعذر الاتصال: "+e.message);renderStream()}}
+startChat();setInterval(()=>{if(user&&db)fetchMessages()},7000);
+</script></body></html>
